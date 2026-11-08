@@ -68,3 +68,7 @@ NVIDIA TensorRT Edge-LLM의 [지원표](https://github.com/NVIDIA/TensorRT-Edge-
 5. **GLM 후속:** Qwen이 끝난 뒤 mHC capture가 있는 엔진에서 GLM 동일 IQ1 본체+MTP/off/DFlash2를 비교한다. ik로 변경하면 ik 안에서 대조군을 새로 만든다. DSpark preview는 대응 loader·정밀도·SM110 커널·메모리 검증 이후 별도 후보로 둔다.
 
 현재의 실측 선택과 통합 방법은 [Round5 최종 가이드](ROUND5-FINAL-GUIDE.md)를 따른다. 새 후보의 우승·실행 성공·메모리 적합성은 이 조사에서 확인하지 않았다.
+
+## 후속 실제 비교
+
+위 조사는 작성 시점의 기록이다. 이후 같은 Thor에서 Qwen·GLM의 off/MTP/DFlash2를 실제 비교했고, 결과와 설정은 [Round6 결과](ROUND6-RESULTS.md)와 [최종 가이드](ROUND6-FINAL-GUIDE.md)에 별도로 남겼다. 외부 atdev 수치와 이번 로컬 수치를 같은 조건의 속도 배수로 계산하지 않는다.

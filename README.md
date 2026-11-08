@@ -1,118 +1,82 @@
-# Jetson Thor one-shot: Qwen3.8-Flash-Next vs GLM-5.3-Flash
+# Jetson Thor: Qwen3.8-Flash-Next / GLM-5.3-Flash 벤치마크
 
-처음 확인할 문서는 [Round5 최종 가이드: 설정·선택 이유·코딩·연동](docs/ROUND5-FINAL-GUIDE.md)입니다.
-후속 조사: [atdev 벤치 방식과 비교 한계](docs/ATDEV-BENCHMARK-REVIEW.md),
-[MTP·DFlash2와 후속 디코딩 후보](docs/DECODING-METHODS-REVIEW.md),
-2026-11-08 Qwen 우선·GLM 후속 검증은 **20개 벤치 서버·218회 측정 호출**을 완료했습니다.
-[설정과 재현 명령](docs/ROUND5-SETTINGS.md), [원문 기반 결과](docs/ROUND5-RESULTS.md),
-[코딩 에이전트 연동](runs/round5-20261108-independent/CODING-AGENT-INTEGRATION.md),
-[최종 환경 복원 확인](runs/round5-20261108-independent/final-environment.json)을 확인하세요.
-독립 Qwen IQ3/MTP1은 고정 길이24.4779 tok/s·코딩3/3, GLM IQ1/MTP4는16.4578 tok/s입니다.
-GLM은 별도 budget0 설정에서 코딩3/3이지만 대화 회귀6/12와 본문 오류가 남아 일반 대화용 권장으로 승격하지 않았습니다.
-같은 로컬 코딩3과제의 준비 후 평가 시간은 Nemo Qwen51.93초, 독립 Qwen90.30초, GLM budget0 160.05초였습니다.
-각1회·작은 과제의 관측이며 SWE-bench 점수나 일반 코딩 능력 순위가 아닙니다. OpenCode는 양 모델의 텍스트 연결까지 검증했습니다.
+Jetson AGX Thor 한 대에서 두 모델을 돌리고, 초안 없이 생성할 때와 MTP·DFlash2를 사용할 때를 비교했다. 같은 계열에서는 본체 가중치와 실행 환경을 고정하고 초안 방식·정밀도·개수만 바꿨다. 2026년 11월 8일 측정한 Round6 결과다.
 
-기존 속도 기준선은 [Round4 최종 가이드](docs/FINAL-GUIDE.md), [Round4 설정·벤치 목록](docs/ROUND4-SETTINGS.md),
-[결과](docs/ROUND4-RESULTS.md), [고정 환경과 재현 명령](runs/round4-20261107/REPRODUCIBILITY.md)을 확인하세요.
-현재 고정 길이 C1 권장은 CPU 최소2601 MHz + CUTLASS + MTP4이며, 세 재시작 중앙값은37.8825 tok/s입니다.
-MTP5 thinking-off 대화는 세 재시작 중앙값64.9063 tok/s로, 작업별 장단점이 있는 별도 선택지입니다.
-Round4의13서버·208요청은 이번 Round5 집계와 별개이며 고정 길이40 tok/s 목표는 여전히 미달입니다.
-이전 CUTLASS·CPU 검증과 실패 복구 이력은 [Round3 설정](docs/ROUND3-SETTINGS.md)과 [결과](docs/ROUND3-RESULTS.md)에 있습니다.
-전체 모델 비교·실패 경로 재시도와 기존 긴 문맥/C4 결과는 [Round2 설정](docs/ROUND2-SETTINGS.md),
-[결과](docs/ROUND2-RESULTS.md), [실측 표](runs/round2-20261107/report.md)에 있습니다.
-[추천 목록](docs/BENCHMARK-RECOMMENDATION.md)은 첫 분석 시점의 근거이고,
-[실험 설계](docs/ROUND2-PLAN.md)는 후속 재측정의 조건입니다.
-아래 one-shot은 초기 llama.cpp 캠페인용이며, 새 NemoClaw 프로필 재현에는 위 Round4 명령을 사용합니다.
-아래 NVFP4·vLLM 지원 제한도 초기 llama.cpp 실험 범위에 해당합니다.
-후속 NemoClaw의 PLE mmap·FP8 hybrid 경로는 실제 실행에 성공했습니다.
+MTP와 DFlash2는 초안을 먼저 제안하고 본체가 검증하는 생성 가속 방식이다. 아래 표의 n은 한 번에 제안하는 초안 토큰 수의 상한이다. IQ3·IQ1은 본체의 양자화이고, Q4·Q8은 초안의 양자화다.
 
-명령 하나로 **GPU 검사 → RAM에 맞는 양자화 선택 → (백그라운드) 다운로드 → 벤치 → 리포트**까지
-진행합니다. 목표는 단일 요청 **40 tok/s 이상**인 설정을 찾는 것입니다.
+이번에 돌려본 독립 llama.cpp 설정 중에서는 **Qwen IQ3_XXS + DFlash2 Q8 초안 2**가 가장 쓰기 좋은 선택이었다. 속도는 24.98 tok/s였고, 정해 둔 답변 검사와 코딩 과제를 통과했다. GLM IQ1_S는 **DFlash2 Q8 초안 5**에서 17.15 tok/s를 기록했다. 코딩 과제는 통과했지만 일반 답변의 형식과 정답에 문제가 남았다.
 
-```bash
-scripts/oneshot.sh smoke     # 가벼운 검사: GPU kernel + llama-server 이미지 + tiny 모델 (수 분)
-scripts/oneshot.sh start     # 전체 실행. 터미널과 분리되어 SSH가 끊겨도 계속 진행
-scripts/oneshot.sh status    # 실행 여부, 다운로드 상태(downloads.json), 로그 끝부분
-scripts/oneshot.sh logs      # 로그 따라보기
-scripts/oneshot.sh stop      # 정상 종료(현재 서버 종료, 컨테이너 제거). 다시 start하면 이어서 실행
-scripts/oneshot.sh plan      # 무엇을 받을지 선택만 (GPU, 다운로드 없음)
-```
+## 결과
 
-결과는 `runs/oneshot/report.md`에 남습니다. 중간에 끊겨도 **같은 명령으로 다시 실행하면 이어서** 진행합니다.
-다운로드 파일은 `~/.cache/thorbench/models`에 보관하며 자동으로 지우지 않습니다.
+속도는 입력 512·출력 256토큰, 동시 요청 1개에서 측정했다. 요청을 보낸 시점부터 응답이 끝날 때까지의 시간으로 계산하므로 첫 토큰 대기도 포함한다. 표의 속도는 새 서버 3회의 중앙값이다. 코딩 시간은 별도 서버에서 세 과제를 한 번씩 수행한 전체 시간이며, 서버 기동은 제외하고 파일 수정·테스트는 포함한다.
 
-## 누가 무엇을 실행하나
+| 본체 | 초안 설정 | 속도, tok/s | 답변 검사 12개 | 코딩 3과제 | 코딩 완료시간 |
+|---|---|---:|---:|---:|---:|
+| Qwen IQ3_XXS | 없음 | 20.20 | 12/12 | 3/3 | 110.31초 |
+| Qwen IQ3_XXS | MTP Q8, n1 | 24.12 | 12/12 | 3/3 | 87.70초 |
+| Qwen IQ3_XXS | **DFlash2 Q8, n2** | **24.98** | **12/12** | **3/3** | **82.17초** |
+| GLM IQ1_S | 없음 | 11.74 | 4/12 | 3/3 | 185.30초 |
+| GLM IQ1_S | MTP Q4, n4 | 16.43 | 6/12 | 3/3 | 160.44초 |
+| GLM IQ1_S | **DFlash2 Q8, n5** | **17.15** | 6/12 | **3/3** | **106.99초** |
 
-- **nix**: Python 오케스트레이터(httpx, huggingface_hub)와 docker CLI를 버전 고정해서 띄우는 역할만 합니다.
-- **Docker**: `runtime/Dockerfile`로 CUDA 13.0 + llama.cpp(커밋 고정, SM110)를 빌드하고,
-  호스트 NVIDIA 드라이버/런타임으로 실행합니다. 호스트 드라이버, 데몬, swap, 전원 모드는 바꾸지 않습니다.
+정보 추출 2문항은 Qwen 세 설정이 모두 2/2, GLM 세 설정이 모두 1/2였다. 코드·이야기 생성 4문항은 응답을 보존했지만 정답 점수에 합치지 않았다. 코딩 과제는 통계 함수 버그 수정, 한국어 slug 기능 추가, 장바구니 여러 파일 수정이다. 각 과제에서 실제 파일을 읽고 고친 뒤 공개 4개·숨김 5개 테스트를 실행했다. 작은 로컬 과제이며 SWE-bench 점수는 아니다.
 
-## 실행 순서
+Qwen에서 DFlash의 고정 길이 중앙값은 MTP보다 3.6% 높았다. 다만 반복 범위가 DFlash 24.08–25.67, MTP 23.76–24.59 tok/s로 겹쳤고, 짧은 이야기 생성에서는 MTP가 더 빠른 경우도 있었다. 이 정도 차이를 모든 작업의 확실한 우위로 보기는 어렵다.
 
-1. 호스트 검사 + CUDA probe(실제 kernel/할당/복사).
-2. 양자화 선택(`selection.json`). 선택 직후 **다운로드가 백그라운드에서 시작**합니다.
-3. llama-server 이미지 빌드 → tiny 모델로 실제 서버 프로토콜과 GPU offload 확인.
-4. 벤치. **서버는 항상 하나만 실행**합니다. 실험마다 시작 → 측정 → 종료 후,
-   컨테이너가 사라지고 사용 가능 RAM이 시작 전 수준(허용 오차 3 GiB)으로 돌아온 것을 확인해야
-   다음 서버를 띄웁니다. 확인되지 않으면 서버를 겹쳐 띄우지 않고 실행을 멈춥니다.
-   - `<model>-1-options`: 기준 양자화에서 옵션 하나씩 변경
-   - `<model>-2-quants`: RAM에 맞는 다른 양자화를 기준 설정으로 비교
-   - `<model>-3-full-*`: 기준 설정과 가장 빠른 설정을 긴 입력과 동시 요청으로 검증
-5. `report.md`: 모델별 상태, 가장 빠른 설정 순위, 각 단계 리포트 링크, 실행하지 않은 항목과 이유.
+GLM의 고정 길이 차이는 4.3%였다. 코딩 완료시간은 더 크게 줄었지만, DFlash가 한국어 slug 과제의 첫 테스트를 통과하면서 재수정이 줄어든 영향도 있었다. MTP는 16회 요청·2,347토큰, DFlash는 12회·1,437토큰을 생성했다. **코딩 시간이 33% 줄었다고 디코더 자체가 33% 빨라졌다고 해석하면 안 된다.**
 
-다운로드 순서는 단계가 필요로 하는 순서입니다: Qwen 기준 → Qwen MTP → GLM 기준 → GLM MTP → 대체 양자화.
-Qwen 옵션 벤치가 도는 동안 GLM과 대체 양자화를 받습니다. 다운로드는 최대 5번 재시도하고
-SHA256을 검증합니다. 긴 벤치(3단계) 전에 모든 다운로드가 끝나므로 최종 측정은 다운로드와 겹치지 않습니다.
+GLM의 일반 답변에서는 JSON만 요구했는데 설명이나 도구 호출처럼 보이는 문자열이 섞였고, 일부 응답은 출력 상한에서 잘렸다. 그래서 이번 GLM 구성은 일반 대화용 기본값으로 권하지 않는다. 이 결과는 여기서 사용한 IQ1 본체·런타임·정책의 관측이며 GLM 계열 전체의 능력을 평가한 것은 아니다.
 
-## 양자화 선택 (이 장비: MemAvailable 약 99 GiB)
+[전체 결과와 원문 근거](docs/ROUND6-RESULTS.md) · [JSON 집계](runs/round6-20261108-dflash/results-summary.json)
 
-선택 기준: 파일 크기 + 8 GiB ≤ MemAvailable. 실험마다 다시 하는 검사는 + 6 GiB이며,
-실행 중 MemAvailable이 4 GiB 밑으로 떨어지면 서버를 종료합니다.
+## 어떤 설정을 쓰면 되나
 
-| 모델 | 기준 | MTP draft | 대체 양자화 | 제외 |
-|---|---|---|---|---|
-| Qwen | UD-IQ3_XXS 76.3 GiB | Q8_0 3.9 GiB | UD-Q2_K_XL 73.5, UD-IQ4_XS 87.3 | UD-Q4_K_XL 103.7 |
-| GLM | UD-IQ1_S 86.7 GiB | Q4_0 4.6 GiB (ggml-org) | UD-IQ1_M 90.9 | UD-IQ2_XXS 94.9 이상 |
+NemoClaw 없이 일반 작업과 코딩을 함께 쓸 목적이면 `qwen-dflash-q8-n2`부터 시작하면 된다. 이미 MTP1을 쓰고 있다면 이번 차이가 작다는 점을 감안해도 된다. GLM을 꼭 써야 하는 코딩 실험에는 `glm-dflash-q8-n5`가 이번 비교에서 가장 짧은 시간을 기록했지만, 일반 답변의 품질 문제는 그대로 남는다.
 
-다운로드 합계 약 423 GiB입니다. 디스크 여유 20 GiB를 남기지 못하면 대체 양자화부터 제외합니다.
-**NVFP4는 실행하지 않습니다.** 체크포인트가 Qwen 123.6 GiB, GLM 190.4 GiB로 물리 RAM(122 GiB)보다 크고,
-약 4.5비트로 고정된 형식이라 RAM에 맞게 줄일 수 없습니다. vLLM PLE paging 패치도 이 장비(SM110)에 없습니다.
+기존 측정에서 고정 길이 속도가 가장 높았던 것은 여전히 **Nemo FP8 hybrid / CUTLASS / MTP4 / CPU 최소 2601MHz의 37.88 tok/s**다. 이것은 Round4의 과거 결과로 엔진·양자화·CPU 정책이 다르다. 이번 DFlash와 같은 조건의 대조군으로 묶지는 않았다. NemoClaw-Thor는 기존 설정을 참고하는 기준으로 사용했고, 이번 실행은 별도의 llama.cpp 경로로 진행했다. 고정 길이 40 tok/s 목표는 아직 달성하지 못했다.
 
-## 실험 목록 (llama.cpp, 기준에서 한 축씩 변경)
+- [지금 사용할 설정과 선택 이유](docs/ROUND6-FINAL-GUIDE.md)
+- [정확한 설정 파일·모델 revision·실행 명령](docs/ROUND6-SETTINGS.md)
+- [기존 Nemo 설정과 결과](docs/FINAL-GUIDE.md)
 
-| suffix | 변경 |
+## 장비와 측정 방법
+
+| 항목 | 조건 |
 |---|---|
-| `baseline` | GPU layers 999, `--fit off`, mmap, lazy off, KV f16, FA on, ubatch 512, threads=코어 수 |
-| `kv-q8`, `kv-q4` | KV cache q8_0 / q4_0 |
-| `no-mmap` | `--load-mode none` |
-| `ple-lazy` (Qwen) | `--lazy-mode on`: PLE 같은 큰 tensor를 필요한 row만 디스크에서 읽음 |
-| `flash-off` | Flash Attention off |
-| `moe-cpu`, `moe-first8`, `moe-cache` | 전체 / 앞 8개 층 expert CPU, CPU expert + GPU 캐시 4 GiB |
-| `ubatch128`, `threads8` | prefill 배치 / CPU 스레드 |
-| `mtp3` | MTP draft로 speculative decoding, draft 3 토큰, draft도 전부 GPU |
-| `<quant>` | 대체 양자화 (기준 설정 그대로) |
+| 장비 | NVIDIA Jetson AGX Thor, 128GB급 통합 메모리 |
+| 전원·CPU | 120 W 모드, schedutil 972–2601 MHz, threads 14 |
+| 실행 환경 | Linux aarch64, CUDA 13, llama.cpp `13ec8f6` |
+| Qwen 본체 | Qwen3.8-Flash-Next UD-IQ3_XXS, mmap |
+| GLM 본체 | GLM-5.3-Flash UD-IQ1_S, dio |
+| 공통 설정 | KV f16, Flash Attention on, fit off, batch 2048 / ubatch 512 |
+| 속도 측정 | context 1024, P512/O256/C1, seed 20261104, temperature 0, ignore EOS |
+| 답변·코딩 | 자연 종료, 답변 context 4096 / 코딩 context 16384, 동시 요청 1개 |
 
-설정마다 서버를 3번 새로 띄워 측정합니다. 짧은 벤치는 입력 512 / 출력 256 / 동시 1이고,
-긴 벤치는 2048/512, 8192/256, 32768/256 (동시 1)과 512/256, 2048/256 (동시 4)를 추가합니다.
+고정 길이 속도 측정은 서버마다 워밍업 2회 뒤 6개 요청을 실행했다. 선별한 세 방식은 각각 새 서버 3회로 확인했고, 추가 반복은 순서를 교대했다. Qwen을 마치고 자원 반환을 확인한 뒤 GLM을 시작했다. 모델 서버는 항상 하나씩 실행했으며 성능 측정과 다운로드·빌드를 겹치지 않았다.
 
-## 판정과 읽는 법
+GLM DFlash에는 초안이 참조하는 다섯 층의 특징을 전달하는 작은 패치가 필요했다. 공정하게 비교하기 위해 GLM의 off·MTP·DFlash 모두 같은 패치 이미지에서 다시 측정했다. [패치와 실행 확인](docs/ROUND6-GLM-PATCH.md)에 코드를 남겼다.
 
-- `e2e_tps_median`(출력 토큰 / 요청~stream 종료, TTFT 포함)이 **3회 모두 40 이상**이어야 YES입니다.
-  출력·입력 토큰 수가 정확하지 않거나, stream이 끊기거나, 반복이 실패하면 통과로 보지 않습니다.
-- `summary.csv`의 `concurrent_download=True`는 백그라운드 다운로드와 겹쳐 측정된 실행입니다.
-  GPU에 올라간 가중치는 영향이 없지만(Thor에서 llama.cpp는 가중치를 GPU 버퍼로 복사),
-  `moe-cpu`, `no-mmap`, `ple-lazy`처럼 디스크를 읽는 실험은 영향을 받을 수 있습니다.
-- `gpu_layers`, `fa_on_cpu`는 서버 로그에서 읽은 실제 배치입니다. `fa_on_cpu=True`면 llama.cpp가 그 설정에서
-  Flash Attention을 CPU로 돌렸다는 뜻입니다(예: 지원되지 않는 head size + KV 양자화 조합).
-- 입력은 고정 seed의 합성 숫자 레코드이고 속도만 잽니다. **IQ1/IQ2와 KV q4의 정확도는 따로 확인하세요.**
-- 결과가 YES여도 종료 코드만 보지 말고 `report.md`를 읽으세요. 모든 모델이 measured일 때만 종료 코드가 0입니다.
+총 **벤치 서버 34개, 측정 모델 요청 320개**를 기록했다. 워밍업·연결 확인은 별도다. 같은 설정의 반복 출력 해시는 같았지만 방식 사이의 출력은 달랐다. 초안 방식의 순수 계산비용만 분리한 실험이나 모든 출력의 동일성을 증명한 결과는 아니다. 선별에 사용한 첫 실행도 세 반복에 포함돼 있으며, 탐색 범위와 변경 이유는 [실험 계획](docs/ROUND6-PLAN.md)에 공개했다.
 
-## 개발
+## 코딩 에이전트에 연결하기
 
-```bash
-nix develop -c python -m pytest --cov=thorbench   # 단위, fake server 통합, 파이프라인 E2E (모델 성능 증거 아님)
-nix flake check                                   # 같은 테스트를 nix sandbox에서
-```
+선택한 profile을 [서비스 실행 명령](docs/ROUND6-FINAL-GUIDE.md#실행과-확인)으로 띄우고 다음 값으로 연결한다.
 
-출처: [docs/RESEARCH.md](docs/RESEARCH.md). 설계: [docs/ONESHOT-PLAN.md](docs/ONESHOT-PLAN.md).
-이전 수동 하네스(CLI, vLLM/NVFP4 경로, configs)는 `runs/backup-before-oneshot-only-20261104.tar.gz`에 보관했습니다.
+| 항목 | 값 |
+|---|---|
+| OpenAI 호환 base URL | `http://127.0.0.1:18080/v1` |
+| model | Qwen은 `qwen`, GLM은 `glm` |
+| context / output | 16384 / 2048 |
+| OpenCode provider/model | `thor-local/qwen` 또는 `thor-local/glm` |
+
+양 모델 모두 자체 native 도구 평가기로 실제 코드 수정·테스트를 실행했다. GLM DFlash는 별도 상주 서비스의 모델 조회와 도구 호출 응답도 확인했다. Qwen의 추가 상주 서비스 검사는 시간 예산 때문에 생략했다. Round6에서 OpenCode 앱 자체를 다시 실행한 것은 아니다.
+
+[OpenCode 설정 예시](runs/round5-20261108-independent/opencode-coding-project-example/opencode.json)와 [연동 범위·주의점](docs/ROUND6-FINAL-GUIDE.md#코딩-에이전트-연결)을 함께 보면 된다. 서비스 사용 후에는 Ctrl+C로 종료하고 로그의 메모리 반환·정책 복원 결과를 확인한다.
+
+## 기록과 재현
+
+실행 후 GPU·CPU·메모리 정책을 복원했고 벤치 컨테이너도 모두 정리했다. 기존 `agent-app`만 남았다. 추가 하네스의 CPU 테스트 153개가 통과했으며 커버리지는 94.34%다. CPU 테스트 통과와 모델 답변 품질은 별개의 결과다.
+
+- [환경 복원 기록](runs/round6-20261108-dflash/final-environment.json), [하네스 검증](runs/round6-20261108-dflash/harness/final-validation.json)
+- [이전 독립 모델 비교와 실패 이력](docs/ROUND5-RESULTS.md)
+- [atdev 벤치 검토](docs/ATDEV-BENCHMARK-REVIEW.md), [디코딩 방식 조사](docs/DECODING-METHODS-REVIEW.md)

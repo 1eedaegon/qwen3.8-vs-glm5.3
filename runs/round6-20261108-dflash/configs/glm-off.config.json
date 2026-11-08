@@ -1,0 +1,57 @@
+{
+  "runtimes": {
+    "llama": {
+      "command": [
+        "/nix/store/jfx4azjqw2faq3fqdxn18nz6llbcj5pf-python3-3.13.12-env/bin/python",
+        "-m",
+        "thorbench.containers",
+        "--image",
+        "sha256:123c19851215489496d52dcc6bf16d515f8edb85662280bfa66ea2ea41bb8797",
+        "--store",
+        "/home/benchmark/.cache/thorbench"
+      ]
+    }
+  },
+  "models": {
+    "glm": {
+      "name": "GLM-5.3-Flash",
+      "baseline_artifact": "iq1",
+      "artifacts": {
+        "iq1": "/home/benchmark/.cache/thorbench/models/glm/iq1/a38483c8cd5df544f53d70fb281afe97369d5ab6/UD-IQ1_S/GLM-5.3-Flash-UD-IQ1_S-00001-of-00003.gguf",
+        "mtp": "/home/benchmark/.cache/thorbench/models/glm/mtp/119034bc3d9d76eb41f91508e6f9fb19fde42672/mtp-GLM-5.3-Flash-Q4_0.gguf"
+      },
+      "load_mode": "dio"
+    }
+  },
+  "limits": {
+    "startup_timeout_s": 1800,
+    "request_timeout_s": 600,
+    "stop_timeout_s": 45,
+    "cooldown_s": 5,
+    "reserve_gib": 6,
+    "min_available_gib": 4,
+    "release_tolerance_gib": 3,
+    "release_timeout_s": 600,
+    "release_settle_s": 20,
+    "idle_unaccounted_bytes": 1856172032,
+    "drop_caches": true,
+    "max_runs": 1,
+    "max_hours": 2
+  },
+  "benchmark": {
+    "repeats": 1,
+    "warmups": 2,
+    "requests_per_slot": 6,
+    "target_tps": 40,
+    "target_metric": "e2e",
+    "seed": 20261104,
+    "prompt_file": null,
+    "fixed_seed": true,
+    "fresh_connections": true
+  },
+  "round6_speculation": {
+    "method": "none",
+    "draft_path": null,
+    "draft_sha256": null
+  }
+}

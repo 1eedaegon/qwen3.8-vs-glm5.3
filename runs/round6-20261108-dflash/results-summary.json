@@ -1,0 +1,796 @@
+{
+  "schema": "thorbench.round6.results.v1",
+  "generated_at": 1794130177.289,
+  "scope": "Same-target off/MTP/DFlash comparison on one Thor; Qwen then GLM; conditional best measured profiles, no global optimum claim",
+  "families": {
+    "qwen": {
+      "profiles": [
+        {
+          "profile": "qwen-off",
+          "screen_fresh_servers": 3,
+          "screen_request_medians_tps": [
+            19.898974399995303,
+            20.235568568444677,
+            20.202042046072883
+          ],
+          "screen_median_of_server_medians_tps": 20.202042046072883,
+          "screen_median_aggregate_tps": 20.015856358115837,
+          "quality12_passed": 12,
+          "extraction2_passed": 2,
+          "chat18_quality_passed": true,
+          "coding": {
+            "completion_tokens": 2029,
+            "elapsed_s": 110.31202735495754,
+            "execution_complete": true,
+            "expected_tasks": 3,
+            "interrupted": false,
+            "model_requests": 13,
+            "passed_tasks": 3,
+            "prompt_tokens": 14333,
+            "quality_passed": true,
+            "task_count": 3
+          },
+          "config": "configs/qwen-off.config.json",
+          "native_case": "configs/qwen-off.native.json"
+        },
+        {
+          "profile": "qwen-mtp1",
+          "screen_fresh_servers": 3,
+          "screen_request_medians_tps": [
+            24.58819761429735,
+            24.11505169113355,
+            23.761021288666484
+          ],
+          "screen_median_of_server_medians_tps": 24.11505169113355,
+          "screen_median_aggregate_tps": 24.294756602158788,
+          "quality12_passed": 12,
+          "extraction2_passed": 2,
+          "chat18_quality_passed": true,
+          "coding": {
+            "completion_tokens": 1973,
+            "elapsed_s": 87.69968311401317,
+            "execution_complete": true,
+            "expected_tasks": 3,
+            "interrupted": false,
+            "model_requests": 13,
+            "passed_tasks": 3,
+            "prompt_tokens": 14332,
+            "quality_passed": true,
+            "task_count": 3
+          },
+          "config": "configs/qwen-mtp1.config.json",
+          "native_case": "configs/qwen-mtp1.native.json"
+        },
+        {
+          "profile": "qwen-dflash-q8-n2",
+          "screen_fresh_servers": 3,
+          "screen_request_medians_tps": [
+            24.98331165416472,
+            25.671553668656532,
+            24.076925291627795
+          ],
+          "screen_median_of_server_medians_tps": 24.98331165416472,
+          "screen_median_aggregate_tps": 25.349255187385022,
+          "quality12_passed": 12,
+          "extraction2_passed": 2,
+          "chat18_quality_passed": true,
+          "coding": {
+            "completion_tokens": 2076,
+            "elapsed_s": 82.17431223898893,
+            "execution_complete": true,
+            "expected_tasks": 3,
+            "interrupted": false,
+            "model_requests": 12,
+            "passed_tasks": 3,
+            "prompt_tokens": 13162,
+            "quality_passed": true,
+            "task_count": 3
+          },
+          "config": "configs/qwen-dflash-q8-n2.config.json",
+          "native_case": "configs/qwen-dflash-q8-n2.native.json"
+        }
+      ],
+      "benchmark_servers": 17,
+      "measured_model_requests": 158,
+      "by_mode": {
+        "screen": {
+          "servers": 11,
+          "requests": 66
+        },
+        "chat": {
+          "servers": 3,
+          "requests": 54
+        },
+        "coding": {
+          "servers": 3,
+          "requests": 38
+        }
+      }
+    },
+    "glm": {
+      "profiles": [
+        {
+          "profile": "glm-off",
+          "screen_fresh_servers": 3,
+          "screen_request_medians_tps": [
+            11.481194746175394,
+            11.742831536679137,
+            11.785789036079851
+          ],
+          "screen_median_of_server_medians_tps": 11.742831536679137,
+          "screen_median_aggregate_tps": 11.764778348741045,
+          "quality12_passed": 4,
+          "extraction2_passed": 1,
+          "chat18_quality_passed": false,
+          "coding": {
+            "completion_tokens": 2102,
+            "elapsed_s": 185.2957282460411,
+            "execution_complete": true,
+            "expected_tasks": 3,
+            "interrupted": false,
+            "model_requests": 14,
+            "passed_tasks": 3,
+            "prompt_tokens": 13426,
+            "quality_passed": true,
+            "task_count": 3
+          },
+          "config": "configs/glm-off.config.json",
+          "native_case": "configs/glm-off.native.json"
+        },
+        {
+          "profile": "glm-mtp4",
+          "screen_fresh_servers": 3,
+          "screen_request_medians_tps": [
+            16.16047736108613,
+            16.4331789921886,
+            16.482055137605286
+          ],
+          "screen_median_of_server_medians_tps": 16.4331789921886,
+          "screen_median_aggregate_tps": 15.863070874418003,
+          "quality12_passed": 6,
+          "extraction2_passed": 1,
+          "chat18_quality_passed": false,
+          "coding": {
+            "completion_tokens": 2347,
+            "elapsed_s": 160.4384335129871,
+            "execution_complete": true,
+            "expected_tasks": 3,
+            "interrupted": false,
+            "model_requests": 16,
+            "passed_tasks": 3,
+            "prompt_tokens": 17794,
+            "quality_passed": true,
+            "task_count": 3
+          },
+          "config": "configs/glm-mtp4.config.json",
+          "native_case": "configs/glm-mtp4.native.json"
+        },
+        {
+          "profile": "glm-dflash-q8-n5",
+          "screen_fresh_servers": 3,
+          "screen_request_medians_tps": [
+            17.082477325196777,
+            17.14545911050353,
+            17.204814007159285
+          ],
+          "screen_median_of_server_medians_tps": 17.14545911050353,
+          "screen_median_aggregate_tps": 17.170764563432044,
+          "quality12_passed": 6,
+          "extraction2_passed": 1,
+          "chat18_quality_passed": false,
+          "coding": {
+            "completion_tokens": 1437,
+            "elapsed_s": 106.99021556600928,
+            "execution_complete": true,
+            "expected_tasks": 3,
+            "interrupted": false,
+            "model_requests": 12,
+            "passed_tasks": 3,
+            "prompt_tokens": 9831,
+            "quality_passed": true,
+            "task_count": 3
+          },
+          "config": "configs/glm-dflash-q8-n5.config.json",
+          "native_case": "configs/glm-dflash-q8-n5.native.json"
+        }
+      ],
+      "benchmark_servers": 17,
+      "measured_model_requests": 162,
+      "by_mode": {
+        "screen": {
+          "servers": 11,
+          "requests": 66
+        },
+        "chat": {
+          "servers": 3,
+          "requests": 54
+        },
+        "coding": {
+          "servers": 3,
+          "requests": 42
+        }
+      }
+    }
+  },
+  "total_benchmark_servers": 34,
+  "total_measured_model_requests": 320,
+  "additional_service_servers": 1,
+  "service_model_generation_requests": 1,
+  "counts_exclude": [
+    "screen warmups",
+    "protocol smoke",
+    "service smoke",
+    "startup"
+  ],
+  "all_benchmark_executions_complete_and_released": true,
+  "quality_failed_chat_stages": [
+    "glm-dflash-q8-n5-chat-r1",
+    "glm-mtp4-chat-r1",
+    "glm-off-chat-r1"
+  ],
+  "stages": [
+    {
+      "stage": "qwen-dflash-q4-n3-screen-r1",
+      "mode": "screen",
+      "measured_model_requests": 6,
+      "completion": {
+        "execution_complete": true,
+        "all_released": true,
+        "quality_passed": null,
+        "coding_quality_passed": null,
+        "expected_restarts": 1,
+        "recorded_restarts": 1,
+        "scope": "Chat32 and coding API turns are separate stages; screen quality ungraded. CPU frequency unchanged.",
+        "error": null,
+        "returncode": 0
+      }
+    },
+    {
+      "stage": "qwen-dflash-q8-n2-chat-r1",
+      "mode": "chat",
+      "measured_model_requests": 18,
+      "completion": {
+        "execution_complete": true,
+        "all_released": true,
+        "quality_passed": true,
+        "coding_quality_passed": null,
+        "expected_restarts": 1,
+        "recorded_restarts": 1,
+        "scope": "Chat32 and coding API turns are separate stages; screen quality ungraded. CPU frequency unchanged.",
+        "error": null,
+        "returncode": 0
+      }
+    },
+    {
+      "stage": "qwen-dflash-q8-n2-coding-r1",
+      "mode": "coding",
+      "measured_model_requests": 12,
+      "completion": {
+        "execution_complete": true,
+        "all_released": true,
+        "quality_passed": true,
+        "coding_quality_passed": true,
+        "expected_restarts": 1,
+        "recorded_restarts": 1,
+        "scope": "Chat32 and coding API turns are separate stages; screen quality ungraded. CPU frequency unchanged.",
+        "error": null,
+        "returncode": 0
+      }
+    },
+    {
+      "stage": "qwen-dflash-q8-n2-screen-r1",
+      "mode": "screen",
+      "measured_model_requests": 6,
+      "completion": {
+        "execution_complete": true,
+        "all_released": true,
+        "quality_passed": null,
+        "coding_quality_passed": null,
+        "expected_restarts": 1,
+        "recorded_restarts": 1,
+        "scope": "Chat32 and coding API turns are separate stages; screen quality ungraded. CPU frequency unchanged.",
+        "error": null,
+        "returncode": 0
+      }
+    },
+    {
+      "stage": "qwen-dflash-q8-n2-screen-r2",
+      "mode": "screen",
+      "measured_model_requests": 6,
+      "completion": {
+        "execution_complete": true,
+        "all_released": true,
+        "quality_passed": null,
+        "coding_quality_passed": null,
+        "expected_restarts": 1,
+        "recorded_restarts": 1,
+        "scope": "Chat32 and coding API turns are separate stages; screen quality ungraded. CPU frequency unchanged.",
+        "error": null,
+        "returncode": 0
+      }
+    },
+    {
+      "stage": "qwen-dflash-q8-n2-screen-r3",
+      "mode": "screen",
+      "measured_model_requests": 6,
+      "completion": {
+        "execution_complete": true,
+        "all_released": true,
+        "quality_passed": null,
+        "coding_quality_passed": null,
+        "expected_restarts": 1,
+        "recorded_restarts": 1,
+        "scope": "Chat32 and coding API turns are separate stages; screen quality ungraded. CPU frequency unchanged.",
+        "error": null,
+        "returncode": 0
+      }
+    },
+    {
+      "stage": "qwen-dflash-q8-n3-screen-r1",
+      "mode": "screen",
+      "measured_model_requests": 6,
+      "completion": {
+        "execution_complete": true,
+        "all_released": true,
+        "quality_passed": null,
+        "coding_quality_passed": null,
+        "expected_restarts": 1,
+        "recorded_restarts": 1,
+        "scope": "Chat32 and coding API turns are separate stages; screen quality ungraded. CPU frequency unchanged.",
+        "error": null,
+        "returncode": 0
+      }
+    },
+    {
+      "stage": "qwen-mtp1-chat-r1",
+      "mode": "chat",
+      "measured_model_requests": 18,
+      "completion": {
+        "execution_complete": true,
+        "all_released": true,
+        "quality_passed": true,
+        "coding_quality_passed": null,
+        "expected_restarts": 1,
+        "recorded_restarts": 1,
+        "scope": "Chat32 and coding API turns are separate stages; screen quality ungraded. CPU frequency unchanged.",
+        "error": null,
+        "returncode": 0
+      }
+    },
+    {
+      "stage": "qwen-mtp1-coding-r1",
+      "mode": "coding",
+      "measured_model_requests": 13,
+      "completion": {
+        "execution_complete": true,
+        "all_released": true,
+        "quality_passed": true,
+        "coding_quality_passed": true,
+        "expected_restarts": 1,
+        "recorded_restarts": 1,
+        "scope": "Chat32 and coding API turns are separate stages; screen quality ungraded. CPU frequency unchanged.",
+        "error": null,
+        "returncode": 0
+      }
+    },
+    {
+      "stage": "qwen-mtp1-screen-r1",
+      "mode": "screen",
+      "measured_model_requests": 6,
+      "completion": {
+        "execution_complete": true,
+        "all_released": true,
+        "quality_passed": null,
+        "coding_quality_passed": null,
+        "expected_restarts": 1,
+        "recorded_restarts": 1,
+        "scope": "Chat32 and coding API turns are separate stages; screen quality ungraded. CPU frequency unchanged.",
+        "error": null,
+        "returncode": 0
+      }
+    },
+    {
+      "stage": "qwen-mtp1-screen-r2",
+      "mode": "screen",
+      "measured_model_requests": 6,
+      "completion": {
+        "execution_complete": true,
+        "all_released": true,
+        "quality_passed": null,
+        "coding_quality_passed": null,
+        "expected_restarts": 1,
+        "recorded_restarts": 1,
+        "scope": "Chat32 and coding API turns are separate stages; screen quality ungraded. CPU frequency unchanged.",
+        "error": null,
+        "returncode": 0
+      }
+    },
+    {
+      "stage": "qwen-mtp1-screen-r3",
+      "mode": "screen",
+      "measured_model_requests": 6,
+      "completion": {
+        "execution_complete": true,
+        "all_released": true,
+        "quality_passed": null,
+        "coding_quality_passed": null,
+        "expected_restarts": 1,
+        "recorded_restarts": 1,
+        "scope": "Chat32 and coding API turns are separate stages; screen quality ungraded. CPU frequency unchanged.",
+        "error": null,
+        "returncode": 0
+      }
+    },
+    {
+      "stage": "qwen-off-chat-r1",
+      "mode": "chat",
+      "measured_model_requests": 18,
+      "completion": {
+        "execution_complete": true,
+        "all_released": true,
+        "quality_passed": true,
+        "coding_quality_passed": null,
+        "expected_restarts": 1,
+        "recorded_restarts": 1,
+        "scope": "Chat32 and coding API turns are separate stages; screen quality ungraded. CPU frequency unchanged.",
+        "error": null,
+        "returncode": 0
+      }
+    },
+    {
+      "stage": "qwen-off-coding-r1",
+      "mode": "coding",
+      "measured_model_requests": 13,
+      "completion": {
+        "execution_complete": true,
+        "all_released": true,
+        "quality_passed": true,
+        "coding_quality_passed": true,
+        "expected_restarts": 1,
+        "recorded_restarts": 1,
+        "scope": "Chat32 and coding API turns are separate stages; screen quality ungraded. CPU frequency unchanged.",
+        "error": null,
+        "returncode": 0
+      }
+    },
+    {
+      "stage": "qwen-off-screen-r1",
+      "mode": "screen",
+      "measured_model_requests": 6,
+      "completion": {
+        "execution_complete": true,
+        "all_released": true,
+        "quality_passed": null,
+        "coding_quality_passed": null,
+        "expected_restarts": 1,
+        "recorded_restarts": 1,
+        "scope": "Chat32 and coding API turns are separate stages; screen quality ungraded. CPU frequency unchanged.",
+        "error": null,
+        "returncode": 0
+      }
+    },
+    {
+      "stage": "qwen-off-screen-r2",
+      "mode": "screen",
+      "measured_model_requests": 6,
+      "completion": {
+        "execution_complete": true,
+        "all_released": true,
+        "quality_passed": null,
+        "coding_quality_passed": null,
+        "expected_restarts": 1,
+        "recorded_restarts": 1,
+        "scope": "Chat32 and coding API turns are separate stages; screen quality ungraded. CPU frequency unchanged.",
+        "error": null,
+        "returncode": 0
+      }
+    },
+    {
+      "stage": "qwen-off-screen-r3",
+      "mode": "screen",
+      "measured_model_requests": 6,
+      "completion": {
+        "execution_complete": true,
+        "all_released": true,
+        "quality_passed": null,
+        "coding_quality_passed": null,
+        "expected_restarts": 1,
+        "recorded_restarts": 1,
+        "scope": "Chat32 and coding API turns are separate stages; screen quality ungraded. CPU frequency unchanged.",
+        "error": null,
+        "returncode": 0
+      }
+    },
+    {
+      "stage": "glm-dflash-q4-n3-screen-r1",
+      "mode": "screen",
+      "measured_model_requests": 6,
+      "completion": {
+        "execution_complete": true,
+        "all_released": true,
+        "quality_passed": null,
+        "coding_quality_passed": null,
+        "expected_restarts": 1,
+        "recorded_restarts": 1,
+        "scope": "Chat32 and coding API turns are separate stages; screen quality ungraded. CPU frequency unchanged.",
+        "error": null,
+        "returncode": 0
+      }
+    },
+    {
+      "stage": "glm-dflash-q8-n3-screen-r1",
+      "mode": "screen",
+      "measured_model_requests": 6,
+      "completion": {
+        "execution_complete": true,
+        "all_released": true,
+        "quality_passed": null,
+        "coding_quality_passed": null,
+        "expected_restarts": 1,
+        "recorded_restarts": 1,
+        "scope": "Chat32 and coding API turns are separate stages; screen quality ungraded. CPU frequency unchanged.",
+        "error": null,
+        "returncode": 0
+      }
+    },
+    {
+      "stage": "glm-dflash-q8-n5-chat-r1",
+      "mode": "chat",
+      "measured_model_requests": 18,
+      "completion": {
+        "execution_complete": true,
+        "all_released": true,
+        "quality_passed": false,
+        "coding_quality_passed": null,
+        "expected_restarts": 1,
+        "recorded_restarts": 1,
+        "scope": "Chat32 and coding API turns are separate stages; screen quality ungraded. CPU frequency unchanged.",
+        "error": null,
+        "returncode": 0
+      }
+    },
+    {
+      "stage": "glm-dflash-q8-n5-coding-r1",
+      "mode": "coding",
+      "measured_model_requests": 12,
+      "completion": {
+        "execution_complete": true,
+        "all_released": true,
+        "quality_passed": true,
+        "coding_quality_passed": true,
+        "expected_restarts": 1,
+        "recorded_restarts": 1,
+        "scope": "Chat32 and coding API turns are separate stages; screen quality ungraded. CPU frequency unchanged.",
+        "error": null,
+        "returncode": 0
+      }
+    },
+    {
+      "stage": "glm-dflash-q8-n5-screen-r1",
+      "mode": "screen",
+      "measured_model_requests": 6,
+      "completion": {
+        "execution_complete": true,
+        "all_released": true,
+        "quality_passed": null,
+        "coding_quality_passed": null,
+        "expected_restarts": 1,
+        "recorded_restarts": 1,
+        "scope": "Chat32 and coding API turns are separate stages; screen quality ungraded. CPU frequency unchanged.",
+        "error": null,
+        "returncode": 0
+      }
+    },
+    {
+      "stage": "glm-dflash-q8-n5-screen-r2",
+      "mode": "screen",
+      "measured_model_requests": 6,
+      "completion": {
+        "execution_complete": true,
+        "all_released": true,
+        "quality_passed": null,
+        "coding_quality_passed": null,
+        "expected_restarts": 1,
+        "recorded_restarts": 1,
+        "scope": "Chat32 and coding API turns are separate stages; screen quality ungraded. CPU frequency unchanged.",
+        "error": null,
+        "returncode": 0
+      }
+    },
+    {
+      "stage": "glm-dflash-q8-n5-screen-r3",
+      "mode": "screen",
+      "measured_model_requests": 6,
+      "completion": {
+        "execution_complete": true,
+        "all_released": true,
+        "quality_passed": null,
+        "coding_quality_passed": null,
+        "expected_restarts": 1,
+        "recorded_restarts": 1,
+        "scope": "Chat32 and coding API turns are separate stages; screen quality ungraded. CPU frequency unchanged.",
+        "error": null,
+        "returncode": 0
+      }
+    },
+    {
+      "stage": "glm-mtp4-chat-r1",
+      "mode": "chat",
+      "measured_model_requests": 18,
+      "completion": {
+        "execution_complete": true,
+        "all_released": true,
+        "quality_passed": false,
+        "coding_quality_passed": null,
+        "expected_restarts": 1,
+        "recorded_restarts": 1,
+        "scope": "Chat32 and coding API turns are separate stages; screen quality ungraded. CPU frequency unchanged.",
+        "error": null,
+        "returncode": 0
+      }
+    },
+    {
+      "stage": "glm-mtp4-coding-r1",
+      "mode": "coding",
+      "measured_model_requests": 16,
+      "completion": {
+        "execution_complete": true,
+        "all_released": true,
+        "quality_passed": true,
+        "coding_quality_passed": true,
+        "expected_restarts": 1,
+        "recorded_restarts": 1,
+        "scope": "Chat32 and coding API turns are separate stages; screen quality ungraded. CPU frequency unchanged.",
+        "error": null,
+        "returncode": 0
+      }
+    },
+    {
+      "stage": "glm-mtp4-screen-r1",
+      "mode": "screen",
+      "measured_model_requests": 6,
+      "completion": {
+        "execution_complete": true,
+        "all_released": true,
+        "quality_passed": null,
+        "coding_quality_passed": null,
+        "expected_restarts": 1,
+        "recorded_restarts": 1,
+        "scope": "Chat32 and coding API turns are separate stages; screen quality ungraded. CPU frequency unchanged.",
+        "error": null,
+        "returncode": 0
+      }
+    },
+    {
+      "stage": "glm-mtp4-screen-r2",
+      "mode": "screen",
+      "measured_model_requests": 6,
+      "completion": {
+        "execution_complete": true,
+        "all_released": true,
+        "quality_passed": null,
+        "coding_quality_passed": null,
+        "expected_restarts": 1,
+        "recorded_restarts": 1,
+        "scope": "Chat32 and coding API turns are separate stages; screen quality ungraded. CPU frequency unchanged.",
+        "error": null,
+        "returncode": 0
+      }
+    },
+    {
+      "stage": "glm-mtp4-screen-r3",
+      "mode": "screen",
+      "measured_model_requests": 6,
+      "completion": {
+        "execution_complete": true,
+        "all_released": true,
+        "quality_passed": null,
+        "coding_quality_passed": null,
+        "expected_restarts": 1,
+        "recorded_restarts": 1,
+        "scope": "Chat32 and coding API turns are separate stages; screen quality ungraded. CPU frequency unchanged.",
+        "error": null,
+        "returncode": 0
+      }
+    },
+    {
+      "stage": "glm-off-chat-r1",
+      "mode": "chat",
+      "measured_model_requests": 18,
+      "completion": {
+        "execution_complete": true,
+        "all_released": true,
+        "quality_passed": false,
+        "coding_quality_passed": null,
+        "expected_restarts": 1,
+        "recorded_restarts": 1,
+        "scope": "Chat32 and coding API turns are separate stages; screen quality ungraded. CPU frequency unchanged.",
+        "error": null,
+        "returncode": 0
+      }
+    },
+    {
+      "stage": "glm-off-coding-r1",
+      "mode": "coding",
+      "measured_model_requests": 14,
+      "completion": {
+        "execution_complete": true,
+        "all_released": true,
+        "quality_passed": true,
+        "coding_quality_passed": true,
+        "expected_restarts": 1,
+        "recorded_restarts": 1,
+        "scope": "Chat32 and coding API turns are separate stages; screen quality ungraded. CPU frequency unchanged.",
+        "error": null,
+        "returncode": 0
+      }
+    },
+    {
+      "stage": "glm-off-screen-r1",
+      "mode": "screen",
+      "measured_model_requests": 6,
+      "completion": {
+        "execution_complete": true,
+        "all_released": true,
+        "quality_passed": null,
+        "coding_quality_passed": null,
+        "expected_restarts": 1,
+        "recorded_restarts": 1,
+        "scope": "Chat32 and coding API turns are separate stages; screen quality ungraded. CPU frequency unchanged.",
+        "error": null,
+        "returncode": 0
+      }
+    },
+    {
+      "stage": "glm-off-screen-r2",
+      "mode": "screen",
+      "measured_model_requests": 6,
+      "completion": {
+        "execution_complete": true,
+        "all_released": true,
+        "quality_passed": null,
+        "coding_quality_passed": null,
+        "expected_restarts": 1,
+        "recorded_restarts": 1,
+        "scope": "Chat32 and coding API turns are separate stages; screen quality ungraded. CPU frequency unchanged.",
+        "error": null,
+        "returncode": 0
+      }
+    },
+    {
+      "stage": "glm-off-screen-r3",
+      "mode": "screen",
+      "measured_model_requests": 6,
+      "completion": {
+        "execution_complete": true,
+        "all_released": true,
+        "quality_passed": null,
+        "coding_quality_passed": null,
+        "expected_restarts": 1,
+        "recorded_restarts": 1,
+        "scope": "Chat32 and coding API turns are separate stages; screen quality ungraded. CPU frequency unchanged.",
+        "error": null,
+        "returncode": 0
+      }
+    }
+  ],
+  "service": {
+    "glm": "glm-dflash-q8-n5-service-smoke/completion.json",
+    "qwen": "qwen-dflash-q8-n2-service-smoke.execution.json",
+    "opencode_round6": "not run; Round5 text-only smoke remains historical"
+  },
+  "final_environment": "final-environment.json",
+  "recommendation": {
+    "independent_qwen": "qwen-dflash-q8-n2",
+    "glm_coding_candidate": "glm-dflash-q8-n5",
+    "glm_general_chat_recommended": false,
+    "historical_fastest_fixed_length": "Nemo FP8 hybrid CUTLASS MTP4, CPU min2601MHz,37.8825e2etok/s; different configuration and round"
+  },
+  "limitations": [
+    "Three screen restarts; adaptive selection includes initial run",
+    "Chat and coding each one fresh server per profile",
+    "Coding uses three small local tasks, not SWE-bench",
+    "Different outputs and tool trajectories; task time is not pure decoder speedup",
+    "Prior Nemo figures are historical, with different engine, target quantization and CPU policy"
+  ]
+}

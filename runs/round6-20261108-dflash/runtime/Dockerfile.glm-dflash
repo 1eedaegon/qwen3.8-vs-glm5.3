@@ -1,0 +1,27 @@
+# Verify this local tag resolves to the base_image_id in provenance.json before building.
+# No registry pull is needed; /src and its CUDA 13 / SM110 build cache are retained.
+ARG BASE_IMAGE=thorbench-server:8b9324a05a59
+FROM ${BASE_IMAGE}
+
+ARG BUILD_JOBS=2
+LABEL org.opencontainers.image.source="https://github.com/ggml-org/llama.cpp"
+LABEL org.opencontainers.image.revision="13ec8f614cfef964fe97bbf872bc436dbc484a1f+glm-dflash-capture"
+COPY glm5-next-dflash-capture.patch /opt/thorbench/glm5-next-dflash-capture.patch
+
+RUN test "$(git -C /src rev-parse HEAD)" = "13ec8f614cfef964fe97bbf872bc436dbc484a1f" \
+    && test -z "$(git -C /src status --porcelain --untracked-files=no)" \
+    && grep -Eq '^CMAKE_CUDA_ARCHITECTURES:[^=]+=110$' /src/build/CMakeCache.txt \
+    && printf '%s  %s\n' \
+       'b7f0ed37be4b054f9db04a8e4c21c8b8d4e0e728051abe2b3029fb10f95040fd' \
+       '/src/src/models/glm5-next.cpp' | sha256sum -c -
+
+RUN git -C /src apply --check /opt/thorbench/glm5-next-dflash-capture.patch \
+    && git -C /src apply /opt/thorbench/glm5-next-dflash-capture.patch \
+    && git -C /src diff --check \
+    && printf '%s  %s\n' \
+       'b09a2aab9521b3940b2d58986fde7af5e450f4b4daca23bb668ecea73012328e' \
+       '/src/src/models/glm5-next.cpp' | sha256sum -c -
+
+RUN cmake --build /src/build --target llama-server -j "${BUILD_JOBS}"
+
+ENTRYPOINT ["/src/build/bin/llama-server"]

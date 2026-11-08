@@ -1,0 +1,23 @@
+[
+  {
+    "model": "qwen",
+    "artifact": "iq3",
+    "kv": "f16",
+    "load": "mmap",
+    "lazy": "off",
+    "flash": "on",
+    "moe": "gpu",
+    "ubatch": 512,
+    "threads": 14,
+    "mtp": 2,
+    "id": "qwen-r6-dflash-q8-n2",
+    "spec_method": "dflash",
+    "reasoning_parser": "template-native",
+    "tool_call_parser": "template-native",
+    "server_args": [
+      "--jinja",
+      "--reasoning",
+      "off"
+    ]
+  }
+]

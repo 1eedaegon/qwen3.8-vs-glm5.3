@@ -1,0 +1,25 @@
+[
+  {
+    "model": "glm",
+    "artifact": "iq1",
+    "kv": "f16",
+    "load": "mmap",
+    "lazy": "off",
+    "flash": "on",
+    "moe": "gpu",
+    "ubatch": 512,
+    "threads": 14,
+    "mtp": 4,
+    "id": "glm-r6-mtp4",
+    "spec_method": "mtp",
+    "reasoning_parser": "template-native",
+    "tool_call_parser": "template-native",
+    "server_args": [
+      "--jinja",
+      "--reasoning",
+      "off",
+      "--reasoning-budget",
+      "0"
+    ]
+  }
+]

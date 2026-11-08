@@ -1,0 +1,16 @@
+[
+  {
+    "model": "qwen",
+    "artifact": "iq3",
+    "kv": "f16",
+    "load": "mmap",
+    "lazy": "off",
+    "flash": "on",
+    "moe": "gpu",
+    "ubatch": 512,
+    "threads": 14,
+    "mtp": 3,
+    "id": "qwen-r6-dflash-q8-n3",
+    "spec_method": "dflash"
+  }
+]
