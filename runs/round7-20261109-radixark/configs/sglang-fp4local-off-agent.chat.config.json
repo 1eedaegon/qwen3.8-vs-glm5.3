@@ -1,0 +1,128 @@
+{
+  "runtimes": {
+    "llama": {
+      "command": [
+        "/nix/store/jfx4azjqw2faq3fqdxn18nz6llbcj5pf-python3-3.13.12-env/bin/python",
+        "-m",
+        "thorbench.containers",
+        "--image",
+        "sha256:68b923110f886bb17d54349c430d94cd029de5525859f0ec751cef3cc5de3412",
+        "--store",
+        "/home/benchmark/.cache/thorbench"
+      ]
+    }
+  },
+  "models": {
+    "qwen": {
+      "name": "Qwen3.8-Flash-Next",
+      "baseline_artifact": "fp4-local",
+      "artifacts": {
+        "fp4-local": "/home/benchmark/.cache/thorbench/models/qwen/fp4-local/b9ce18a6887e18c089fdea8509a33e63429a3300-flat-round5"
+      }
+    }
+  },
+  "limits": {
+    "startup_timeout_s": 1800,
+    "request_timeout_s": 600,
+    "stop_timeout_s": 45,
+    "cooldown_s": 5,
+    "reserve_gib": 6,
+    "min_available_gib": 4,
+    "release_tolerance_gib": 3,
+    "release_timeout_s": 600,
+    "release_settle_s": 20,
+    "idle_unaccounted_bytes": 1993289728,
+    "drop_caches": true,
+    "max_runs": 1,
+    "max_hours": 2
+  },
+  "benchmark": {
+    "repeats": 1,
+    "warmups": 2,
+    "requests_per_slot": 6,
+    "target_tps": 40,
+    "target_metric": "e2e",
+    "seed": 20261104,
+    "prompt_file": null,
+    "fresh_connections": true,
+    "fixed_seed": true
+  },
+  "engines": {
+    "sglang-r7": {
+      "kind": "sglang",
+      "image": "sha256:30011d0eb7c9ce905eca2e71f0bdf6b7580ecc041c48ed1184e9876c58472f5b",
+      "args": [
+        "--load-format",
+        "safetensors",
+        "--ple-offload-embedding",
+        "--ple-offload-backend",
+        "pinned",
+        "--fp8-gemm-backend",
+        "flashinfer_cutlass",
+        "--fp4-gemm-backend",
+        "flashinfer_cutlass",
+        "--moe-runner-backend",
+        "flashinfer_cutlass",
+        "--attention-backend",
+        "triton",
+        "--linear-attn-backend",
+        "triton",
+        "--mamba-backend",
+        "triton",
+        "--mamba-ssm-dtype",
+        "bfloat16",
+        "--disable-radix-cache",
+        "--max-total-tokens",
+        "4096",
+        "--max-mamba-cache-size",
+        "4",
+        "--chunked-prefill-size",
+        "512",
+        "--cuda-graph-max-bs-decode",
+        "1",
+        "--cuda-graph-max-bs-prefill",
+        "512",
+        "--random-seed",
+        "20261104",
+        "--stream-interval",
+        "1",
+        "--model-loader-extra-config",
+        "{\"enable_multithread_load\": false}",
+        "--cuda-graph-backend-prefill",
+        "disabled",
+        "--reasoning-parser",
+        "qwen3",
+        "--cuda-graph-backend-decode",
+        "full"
+      ],
+      "env": [
+        "HF_HUB_OFFLINE=1",
+        "TRANSFORMERS_OFFLINE=1",
+        "CUTE_DSL_ARCH=sm_110a",
+        "TORCH_CUDA_ARCH_LIST=11.0a",
+        "PYTORCH_CUDA_ALLOC_CONF=expandable_segments:False,pinned_max_round_threshold_mb:1024"
+      ],
+      "cache": "/home/benchmark/.cache/thorbench/engine-cache/sglang-round7"
+    }
+  },
+  "engine_store": "/home/benchmark/.cache/thorbench",
+  "engine_cache": "/home/benchmark/.cache/thorbench/engine-cache",
+  "round7_checkpoint_identity": {
+    "source": "preparation/checkpoint-reverified.json",
+    "index_sha256": "6f58461833ac2d5de7dbebc8836d36463bade563f824961f01acffe5ebf26ab8",
+    "weights": "Unchanged verified NVIDIA FP4-Local; distinct from RadixArk FP8 hybrid and IQ3 GGUF"
+  },
+  "round7_memory_estimate": {
+    "resident_gib": 106,
+    "basis": "95.17GiB serialized +3.34GiB CSF expansion +7.49GiB estimated runtime/loader margin; live guard remains4GiB; max-total-tokens2048 and mamba slots4"
+  },
+  "round7_retry_reason": "Native allocator screen succeeded but minimum host available4.3766GiB leaves only.3766GiB above guard. Log reports prefill graphs2.10GiB/decode.02GiB. Disable only prefill graphs, retain decode graph, to evaluate a configuration with room for coding; exact memory/performance impact must be measured.",
+  "round7_memory_repair": {
+    "patch": "runtime/memory-repair/sglang-cutlass-deferred-scales.patch",
+    "sha256": "c16bd583dd80811926e99a75547fba5ea189b11f6a5b37a4039ceacf100e589d",
+    "estimated_preload_bytes_avoided": 7549747200,
+    "limit": "one additional compatibility attempt before any successful-config repeats"
+  },
+  "round7_sglang_static_fraction": 0.94,
+  "round7_eval_note": "Separate native evaluation startup with prefill graphs disabled; cache capacity equals evaluation context, all physical guards retained. Not yet executed."
+}

@@ -1,12 +1,52 @@
 # Jetson Thor: Qwen3.8-Flash-Next / GLM-5.3-Flash 벤치마크
 
+저는 엣지 머신의 통합 메모리에서 추론이 실제로 어떻게 돌아가는지 들여다보는 데 꽤 많은 시간을 썼습니다. CPU와 GPU가 같은 물리 메모리를 공유할 때의 실행을 다룬 [Ghidorah](https://arxiv.org/abs/2505.23219), 모델 적재 비용을 줄이는 [UMLoad](https://arxiv.org/abs/2611.04253), prefill과 decoding의 간섭을 분석한 [DistServe](https://arxiv.org/abs/2401.09670)를 함께 읽었습니다. 이 논문들의 실험 장비와 조건은 아래 Thor 측정과 다릅니다.
+
+제가 살펴본 모델 계열 가운데 여러 분야의 지식을 다루는 방식이 특히 흥미로웠던 것은 [Qwen3.8](https://qwen.ai/blog?id=qwen3.8)과 DeepSeek였습니다. [DeepSeekMoE](https://arxiv.org/abs/2401.06066)의 expert 분할부터 [V4.1-Flash 기술보고서](https://arxiv.org/abs/2609.19969)(2026년 9월)의 KV 압축까지 살펴봤습니다. 그중에서도 [Qwen3.8-Flash-Next](https://github.com/QwenLM/Qwen3.8-Flash-Next)의 attention과 N-gram embedding 설계는 제게 많은 아이디어를 줬습니다.
+
+지금은 Jetson AGX Thor 한 대로 prefill과 decoding을 나눠 측정하고 있습니다. [NemoClaw-Thor](https://github.com/pastoriomarco/NemoClaw-Thor)의 설정도 참고했습니다. 이 경험을 바탕으로 새 도구를 구상 중입니다. 준비가 되면 이곳에 이어서 공개하겠습니다.
+
+Prefill은 대체로 예상한 범위였지만 decoding에는 생각보다 많은 변수가 있었습니다. 이번에는 같은 초안 길이 n3에서 **DFlash 초안의 Q4와 Q8**을 비교했을 때 속도 차이가 약 0.4~0.5%에 그쳤습니다. 각각 한 번의 탐색 결과이며, 본체 모델의 양자화까지 차이가 없다는 뜻은 아닙니다.
+
+TTFT도 입력 길이만으로 설명하기는 어렵습니다. 문헌을 보면 요청 대기와 배칭, [prefill을 나누는 방식](https://arxiv.org/abs/2403.02310), prefix·KV 캐시 재사용, 메모리 배치와 복사, 커널과 CPU·GPU 실행 경로를 함께 봐야 합니다. 이 요인을 이번 실험에서 하나씩 검증한 것은 아닙니다. 모델을 처음 불러오는 비용도 이미 기동한 서버의 TTFT와 따로 구분합니다.
+
+관심은 자연스럽게 코딩 에이전트로 이어졌습니다. **과제를 빨리 끝냈다고 디코딩 자체가 그만큼 빨라진 것은 아닙니다.** 이번 GLM 세 과제에서 DFlash는 MTP보다 고정 길이 생성 속도가 4.3% 높았지만 완료시간은 33.3% 짧았습니다. 생성 토큰과 재수정 횟수도 함께 줄었습니다. 이번에는 [RadixArk](https://www.radixark.com/)의 추론 스택인 [SGLang](https://arxiv.org/abs/2312.07104)으로도 같은 길이의 요청을 실행해 비교했습니다. 양자화와 캐시 설정도 달라 구성 전체의 차이로 해석했습니다.
+
+## Round7: SGLang으로도 실행했다
+
+2026년 11월 9일, 초안 없는 두 구성을 새 서버에서 각각 세 번 비교했다. **SGLang FP4-Local은 21.94 tok/s로 NemoClaw FP8 hybrid의 18.51 tok/s보다 18.50% 높았다.** TTFT는 26.41% 짧았다. 별도로 한 번 측정한 Nemo MTP4는 36.58 tok/s로 더 빨랐다.
+
+| 구성 | 새 서버 | e2e 속도 | TTFT p50 |
+|---|---:|---:|---:|
+| SGLang FP4-Local, 초안 없음 | 3회 | 21.94 tok/s | 366.43 ms |
+| NemoClaw FP8 hybrid, 초안 없음 | 3회 | 18.51 tok/s | 497.96 ms |
+| NemoClaw FP8 hybrid, MTP4 참고 | 1회 | 36.58 tok/s | 558.91 ms |
+
+입력 512·출력 256토큰, C1, 서버마다 워밍업 2회 뒤 6개 요청이다. 표는 서버별 중앙값의 중앙값이며 e2e 속도에는 첫 토큰 대기도 포함한다. 양자화·가중치·cache 정책·backend·PLE 경로가 다른 구성 전체의 비교다. SGLang radix cache는 껐고 Nemo prefix cache는 켰으므로, 18.50%를 엔진만의 효과나 stock RadixAttention의 가속률로 해석하지 않는다.
+
+실행까지 NVFP4 PLE·CSF 지원 패치, 초기 메모리 할당 수정, KV 예산·allocator 조정이 필요했다. prefill graph를 끄고 decode graph를 유지한 SGLang 설정에서 최소 메모리 여유는 6.99–7.03GiB였다. 다섯 번의 실패도 보존했다.
+
+실제 파일 수정·테스트가 포함된 로컬 코딩 3과제는 두 구성 모두 통과했다. **SGLang은 102.56초, Nemo off는 98.34초**로 고정 길이 속도와 순위가 달랐다. 각각 한 번의 평가이며 요청 수와 생성 토큰, 요청 중 JIT 비용도 함께 봐야 한다. SGLang의 고정 답변 12문항도 통과했다.
+
+다만 같은 seed·temperature0에서도 세 번 모두 출력 해시가 같았던 입력은 SGLang 0/6, Nemo off 6/6이었다. SGLang에는 QSA prefill 관련 정적 데이터레이스 경고도 남았다. 두 현상의 인과는 확인하지 않았으며, 속도 측정과 제한된 과제 통과만으로 일반 운영을 권하지 않고 연구용 구성으로 남긴다.
+
+Chat32도 완료했다. 채점한 것은 위 12문항이고, 나머지 20개는 응답 관찰이다. 기본 정책에서는 4개가 최종 본문 없이 길이 제한에 도달했고, thinking-off에서도 긴 코드 1개가 잘렸다. 이를 32문항 정답 통과로 세지 않는다.
+
+SGLang은 이번 패치에서 초안 없이 본체만 실행했다. SGLang MTP/EAGLE·prefix cache는 미측정이므로 이 값을 엔진의 최대 속도로 보지는 않는다.
+
+모델 서버 기동은 16회(준비 실패 5회 포함), 측정 요청은 105개다. 모두 종료·자원 반환을 확인했고, 최종 하네스 236개 테스트가 통과했다(문장·분기 합산 coverage 96.75%). 별도 foreground 서비스와 OpenCode 앱 자체는 실행하지 않았다. [환경 복원 기록](runs/round7-20261109-radixark/final-environment.json), [최종 하네스 검증](runs/round7-20261109-radixark/harness/final-validation.json)
+
+[설정 선택 가이드](docs/ROUND7-FINAL-GUIDE.md) · [실제 결과·실패 원인](docs/ROUND7-RESULTS.md) · [패치·재현 명령](docs/ROUND7-SETTINGS.md) · [JSON 집계](runs/round7-20261109-radixark/results-summary.json)
+
+## Round6: MTP와 DFlash2 비교
+
 Jetson AGX Thor 한 대에서 두 모델을 돌리고, 초안 없이 생성할 때와 MTP·DFlash2를 사용할 때를 비교했다. 같은 계열에서는 본체 가중치와 실행 환경을 고정하고 초안 방식·정밀도·개수만 바꿨다. 2026년 11월 8일 측정한 Round6 결과다.
 
 MTP와 DFlash2는 초안을 먼저 제안하고 본체가 검증하는 생성 가속 방식이다. 아래 표의 n은 한 번에 제안하는 초안 토큰 수의 상한이다. IQ3·IQ1은 본체의 양자화이고, Q4·Q8은 초안의 양자화다.
 
 이번에 돌려본 독립 llama.cpp 설정 중에서는 **Qwen IQ3_XXS + DFlash2 Q8 초안 2**가 가장 쓰기 좋은 선택이었다. 속도는 24.98 tok/s였고, 정해 둔 답변 검사와 코딩 과제를 통과했다. GLM IQ1_S는 **DFlash2 Q8 초안 5**에서 17.15 tok/s를 기록했다. 코딩 과제는 통과했지만 일반 답변의 형식과 정답에 문제가 남았다.
 
-## 결과
+### 결과
 
 속도는 입력 512·출력 256토큰, 동시 요청 1개에서 측정했다. 요청을 보낸 시점부터 응답이 끝날 때까지의 시간으로 계산하므로 첫 토큰 대기도 포함한다. 표의 속도는 새 서버 3회의 중앙값이다. 코딩 시간은 별도 서버에서 세 과제를 한 번씩 수행한 전체 시간이며, 서버 기동은 제외하고 파일 수정·테스트는 포함한다.
 
@@ -29,17 +69,17 @@ GLM의 일반 답변에서는 JSON만 요구했는데 설명이나 도구 호출
 
 [전체 결과와 원문 근거](docs/ROUND6-RESULTS.md) · [JSON 집계](runs/round6-20261108-dflash/results-summary.json)
 
-## 어떤 설정을 쓰면 되나
+### 어떤 설정을 쓰면 되나
 
 NemoClaw 없이 일반 작업과 코딩을 함께 쓸 목적이면 `qwen-dflash-q8-n2`부터 시작하면 된다. 이미 MTP1을 쓰고 있다면 이번 차이가 작다는 점을 감안해도 된다. GLM을 꼭 써야 하는 코딩 실험에는 `glm-dflash-q8-n5`가 이번 비교에서 가장 짧은 시간을 기록했지만, 일반 답변의 품질 문제는 그대로 남는다.
 
-기존 측정에서 고정 길이 속도가 가장 높았던 것은 여전히 **Nemo FP8 hybrid / CUTLASS / MTP4 / CPU 최소 2601MHz의 37.88 tok/s**다. 이것은 Round4의 과거 결과로 엔진·양자화·CPU 정책이 다르다. 이번 DFlash와 같은 조건의 대조군으로 묶지는 않았다. NemoClaw-Thor는 기존 설정을 참고하는 기준으로 사용했고, 이번 실행은 별도의 llama.cpp 경로로 진행했다. 고정 길이 40 tok/s 목표는 아직 달성하지 못했다.
+기존 측정에서 고정 길이 속도가 가장 높았던 것은 여전히 **Nemo FP8 hybrid / CUTLASS / MTP4 / CPU 최소 2601MHz의 37.88 tok/s**다. 이것은 Round4의 과거 결과로 엔진·양자화·CPU 정책이 다르다. 이번 DFlash와 같은 조건의 대조군으로 묶지는 않았다. NemoClaw-Thor는 기존 설정을 참고하는 기준으로 사용했고, Round6 실행은 별도의 llama.cpp 경로로 진행했다. 고정 길이 40 tok/s 목표는 아직 달성하지 못했다.
 
 - [지금 사용할 설정과 선택 이유](docs/ROUND6-FINAL-GUIDE.md)
 - [정확한 설정 파일·모델 revision·실행 명령](docs/ROUND6-SETTINGS.md)
 - [기존 Nemo 설정과 결과](docs/FINAL-GUIDE.md)
 
-## 장비와 측정 방법
+### 장비와 측정 방법
 
 | 항목 | 조건 |
 |---|---|
@@ -56,9 +96,9 @@ NemoClaw 없이 일반 작업과 코딩을 함께 쓸 목적이면 `qwen-dflash-
 
 GLM DFlash에는 초안이 참조하는 다섯 층의 특징을 전달하는 작은 패치가 필요했다. 공정하게 비교하기 위해 GLM의 off·MTP·DFlash 모두 같은 패치 이미지에서 다시 측정했다. [패치와 실행 확인](docs/ROUND6-GLM-PATCH.md)에 코드를 남겼다.
 
-총 **벤치 서버 34개, 측정 모델 요청 320개**를 기록했다. 워밍업·연결 확인은 별도다. 같은 설정의 반복 출력 해시는 같았지만 방식 사이의 출력은 달랐다. 초안 방식의 순수 계산비용만 분리한 실험이나 모든 출력의 동일성을 증명한 결과는 아니다. 선별에 사용한 첫 실행도 세 반복에 포함돼 있으며, 탐색 범위와 변경 이유는 [실험 계획](docs/ROUND6-PLAN.md)에 공개했다.
+Round6에는 총 **벤치 서버 34개, 측정 모델 요청 320개**를 기록했다. Round7은 이 수에 포함하지 않는다. 워밍업·연결 확인은 별도다. Round6의 같은 설정에서는 반복 출력 해시가 같았지만 방식 사이의 출력은 달랐다. 초안 방식의 순수 계산비용만 분리한 실험이나 모든 출력의 동일성을 증명한 결과는 아니다. 선별에 사용한 첫 실행도 세 반복에 포함돼 있으며, 탐색 범위와 변경 이유는 [실험 계획](docs/ROUND6-PLAN.md)에 공개했다.
 
-## 코딩 에이전트에 연결하기
+### 코딩 에이전트에 연결하기
 
 선택한 profile을 [서비스 실행 명령](docs/ROUND6-FINAL-GUIDE.md#실행과-확인)으로 띄우고 다음 값으로 연결한다.
 
@@ -73,10 +113,17 @@ GLM DFlash에는 초안이 참조하는 다섯 층의 특징을 전달하는 작
 
 [OpenCode 설정 예시](runs/round5-20261108-independent/opencode-coding-project-example/opencode.json)와 [연동 범위·주의점](docs/ROUND6-FINAL-GUIDE.md#코딩-에이전트-연결)을 함께 보면 된다. 서비스 사용 후에는 Ctrl+C로 종료하고 로그의 메모리 반환·정책 복원 결과를 확인한다.
 
-## 기록과 재현
+### 기록과 재현
 
-실행 후 GPU·CPU·메모리 정책을 복원했고 벤치 컨테이너도 모두 정리했다. 기존 `agent-app`만 남았다. 추가 하네스의 CPU 테스트 153개가 통과했으며 커버리지는 94.34%다. CPU 테스트 통과와 모델 답변 품질은 별개의 결과다.
+Round6 실행 후 GPU·CPU·메모리 정책을 복원했고 해당 벤치 컨테이너도 모두 정리했다. 당시 기존 `agent-app`만 남았다. Round6 추가 하네스의 CPU 테스트 153개가 통과했으며 커버리지는 94.34%다. CPU 테스트 통과와 모델 답변 품질은 별개의 결과다.
 
 - [환경 복원 기록](runs/round6-20261108-dflash/final-environment.json), [하네스 검증](runs/round6-20261108-dflash/harness/final-validation.json)
 - [이전 독립 모델 비교와 실패 이력](docs/ROUND5-RESULTS.md)
 - [atdev 벤치 검토](docs/ATDEV-BENCHMARK-REVIEW.md), [디코딩 방식 조사](docs/DECODING-METHODS-REVIEW.md)
+
+
+## 공개 코딩 벤치는 왜 아직 없나
+
+지금까지는 실행 설정을 비교하고 도구 연결을 확인하는 데 집중해 코딩 평가를 작은 로컬 3과제로 제한했다. EvalPlus나 SWE-bench를 실행하다 디스크 부족으로 실패한 것은 아니다. 공개 평가까지 진행하지 않은 범위 선택이었다.
+
+Round7 종료 뒤 디스크 여유는 약 51.1GB(47.6GiB)다. SWE-bench가 안내하는 여유 공간 120GB에는 못 미치지만, 기존 모델 서버를 쓰는 EvalPlus까지 같은 공간이 필요한 것은 아니다. 데이터셋보다 저장소별 테스트 이미지와 캐시가 공간을 많이 쓴다. Thor의 ARM64 환경도 함께 확인해야 한다. 다음 공개 평가는 작은 호환성 검사 후 고정한 전체 HumanEval+ 과제로 진행하는 것이 현실적이다. [벤치별 자원·이전 미실행 이유·재현 조건](docs/PUBLIC-BENCHMARK-RESOURCES.md)에 근거를 정리했다.

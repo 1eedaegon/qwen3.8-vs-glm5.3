@@ -1,0 +1,1958 @@
+diff --git a/docs/docs/advanced_features/quantization.mdx b/docs/docs/advanced_features/quantization.mdx
+--- a/docs/docs/advanced_features/quantization.mdx
++++ b/docs/docs/advanced_features/quantization.mdx
+@@ -566,6 +566,9 @@
+         --quantization modelopt_fp4 \
+         --port 30000
+     ```
++
++* **Mixed-precision models with CSF-compressed scales:**
++    Some ModelOpt `MIXED_PRECISION` checkpoints, such as `nvidia/Qwen3.8-Flash-Next-FP4-Local`, mark NVFP4 layers with `"weight_scale_encoding": "csf"` in `quantized_layers`. Those layers store their E4M3 block scales losslessly as a `weight_scale.nvfp4_csf_fixed` and `weight_scale.nvfp4_csf_exceptions` pair instead of `weight_scale`. SGLang decodes each pair back to the plain `weight_scale` while loading, so every NVFP4 kernel and tensor-parallel size works unchanged, and the scales take the same GPU memory as an uncompressed checkpoint. No extra flag is needed; the checkpoint resolves to `modelopt_mixed`. Shards stored in a subfolder that `model.safetensors.index.json` names, as in this checkpoint, are found automatically. For Qwen4-Exp checkpoints such as this one, the vision tower's MXFP8 and `W4A16_NVFP4` linears are dequantized to BF16 while loading, since the tower runs in BF16, and the MTP draft reads only the shards that hold its own tensors.
+ 
+ ##### Creating Your Own Quantized Checkpoints
+ 
+diff --git a/python/sglang/srt/layers/quantization/dequantization.py b/python/sglang/srt/layers/quantization/dequantization.py
+--- a/python/sglang/srt/layers/quantization/dequantization.py
++++ b/python/sglang/srt/layers/quantization/dequantization.py
+@@ -2,13 +2,16 @@
+ Utilities to manage the dequantization of weights.
+ """
+ 
+-from typing import Optional
++from typing import Callable, Dict, Iterable, Iterator, Optional, Tuple
+ 
+ import torch
+ 
+ from sglang.srt.layers.quantization.fp8_utils import (
+     block_quant_dequant,
+     inverse_transform_scale_ue8m0,
++)
++from sglang.srt.layers.quantization.mxfp8_block_convert import (
++    dequant_mxfp8_2d_to_bf16,
+ )
+ from sglang.srt.utils import set_weight_attrs
+ 
+@@ -34,6 +37,15 @@
+     ],
+     dtype=torch.float32,
+ )
++
++# The checkpoint tensors each dequantized recipe needs, by name after the layer prefix
++BF16_RECIPE_PARTS = {
++    "MXFP8": ("weight", "weight_scale"),
++    "W4A16_NVFP4": ("weight", "weight_scale", "weight_scale_2"),
++}
++
++# The name the MXFP8 block-scale rename gives `weight_scale` before load_weights
++MXFP8_RENAMED_SCALE = "weight_scale_inv"
+ 
+ 
+ def copy_missing_attrs(old: torch.Tensor, new: torch.Tensor) -> None:
+@@ -98,3 +110,49 @@
+         scale = scale * w_s2.to(torch.float32)
+     scale = scale.repeat_interleave(NVFP4_BLOCK_SIZE, dim=-1)
+     return (deq * scale).to(out_dtype)
++
++
++def bf16_weight_of(recipe: str, parts: Dict[str, torch.Tensor]) -> torch.Tensor:
++    """The BF16 weight of a layer from the PARTS its RECIPE stores."""
++    if recipe == "MXFP8":
++        return dequant_mxfp8_2d_to_bf16(parts["weight"], parts["weight_scale"])
++    return dequantize_nvfp4(
++        parts["weight"], parts["weight_scale"], parts["weight_scale_2"]
++    )
++
++
++def dequantize_layers_to_bf16(
++    weights: Iterable[Tuple[str, torch.Tensor]],
++    prefix: str,
++    quant_algo_of: Callable[[str], Optional[str]],
++) -> Iterator[Tuple[str, torch.Tensor]]:
++    """WEIGHTS with each MXFP8 or W4A16_NVFP4 layer under PREFIX as one BF16 `weight`.
++
++    For a model that builds those layers in BF16. Every other tensor, biases
++    included, passes through unchanged. A layer missing a part at the end raises.
++    """
++    waiting: Dict[str, Dict[str, torch.Tensor]] = {}
++    for name, tensor in weights:
++        layer, _, part = name.rpartition(".")
++        recipe = quant_algo_of(layer) if name.startswith(prefix) else None
++        if part == MXFP8_RENAMED_SCALE and recipe == "MXFP8":
++            part = "weight_scale"
++        if recipe not in BF16_RECIPE_PARTS or part not in BF16_RECIPE_PARTS[recipe]:
++            yield name, tensor
++            continue
++
++        parts = waiting.setdefault(layer, {})
++        parts[part] = tensor
++        if len(parts) < len(BF16_RECIPE_PARTS[recipe]):
++            continue
++        del waiting[layer]
++        yield f"{layer}.weight", bf16_weight_of(recipe, parts)
++
++    if waiting:
++        incomplete = [
++            f"{layer} ({', '.join(parts)})" for layer, parts in waiting.items()
++        ]
++        raise ValueError(
++            f"{len(waiting)} quantized layer(s) under {prefix!r} are missing parts, "
++            f"e.g. {incomplete[:4]}; the checkpoint is incomplete."
++        )
+diff --git a/python/sglang/srt/layers/quantization/fp8.py b/python/sglang/srt/layers/quantization/fp8.py
+--- a/python/sglang/srt/layers/quantization/fp8.py
++++ b/python/sglang/srt/layers/quantization/fp8.py
+@@ -815,6 +815,8 @@
+         elif self.use_mxfp8:
+             # MXFP8 (e4m3fn + UE8M0) must NOT be fnuz-normalized; check before
+             # the fnuz branch since is_fp8_fnuz() is also True on gfx942.
++            if self._dequantize_mxfp8_small_shape_to_bf16(layer):
++                return
+             if not self.is_checkpoint_fp8_serialized:
+                 self._quantize_mxfp8_weights(layer)
+                 return
+@@ -1170,6 +1172,39 @@
+         layer.weight_scale_inv.format_ue8m0 = True
+         self._process_mxfp8_linear_weight_scale(layer)
+         layer.input_scale = None
++
++    def _dequantize_mxfp8_small_shape_to_bf16(self, layer: Module) -> bool:
++        """Run an MXFP8 layer whose GEMM shape is too small as a bf16 GEMM.
++
++        Every MXFP8 dense backend requires ``n >= 128`` and ``k >= 128`` and
++        raises on the first forward otherwise. Weights below that are
++        dequantized once at load time instead; :meth:`apply` then skips the
++        MXFP8 path entirely. Returns whether the layer was handled here.
++        """
++        n, k = layer.weight.shape
++        if n >= 128 and k >= 128:
++            return False
++        logger.warning_once(
++            "MXFP8 dense kernels need n >= 128 and k >= 128; smaller MXFP8 "
++            "layers run as a bf16 linear instead of an MXFP8 GEMM."
++        )
++        if self.is_checkpoint_fp8_serialized:
++            from sglang.srt.layers.quantization.mxfp8_block_convert import (
++                dequant_mxfp8_2d_to_bf16,
++            )
++
++            layer.weight = Parameter(
++                dequant_mxfp8_2d_to_bf16(
++                    layer.weight.data, layer.weight_scale_inv.data
++                ),
++                requires_grad=False,
++            )
++            # UE8M0 scales are folded into the bf16 weight.
++            layer.weight_scale_inv = None
++        # Online MXFP8 keeps the bf16 checkpoint weight, so skipping the
++        # quantization is the same fallback as dequantizing a serialized one.
++        layer.dequantized_bf16 = True
++        return True
+ 
+     def process_weights_after_loading(self, layer: Module) -> None:
+         if self.block_quant:
+@@ -1342,6 +1377,12 @@
+         x: torch.Tensor,
+         bias: Optional[torch.Tensor] = None,
+     ) -> torch.Tensor:
++        if getattr(layer, "dequantized_bf16", False):
++            # This MXFP8 layer's shape is below the dense kernels' minimum
++            # (n >= 128 and k >= 128); see
++            # _dequantize_mxfp8_small_shape_to_bf16.
++            return F.linear(x, layer.weight, bias)
++
+         if self.use_marlin:
+             return torch.ops.sglang.apply_fp8_marlin_linear(
+                 input=x,
+diff --git a/python/sglang/srt/layers/quantization/modelopt_quant.py b/python/sglang/srt/layers/quantization/modelopt_quant.py
+--- a/python/sglang/srt/layers/quantization/modelopt_quant.py
++++ b/python/sglang/srt/layers/quantization/modelopt_quant.py
+@@ -56,6 +56,7 @@
+ from sglang.srt.layers.quantization.marlin_utils_fp8 import (
+     prepare_fp8_layer_for_marlin,
+ )
++from sglang.srt.layers.quantization.nvfp4_csf import CSF_ENCODING
+ from sglang.srt.layers.quantization.unquant import UnquantizedLinearMethod
+ from sglang.srt.layers.quantization.utils import (
+     convert_to_channelwise,
+@@ -802,6 +803,37 @@
+ # per-block ``weight_scale_inv``) ``FP8_BLOCK_SCALES``; keep it as an alias.
+ _BLOCK_FP8_ALGOS = ("FP8_PB_WO", "FP8_BLOCK_SCALES")
+ 
++# The quant algos whose scales may carry a `weight_scale_encoding`, and their group size
++_CSF_QUANT_ALGOS = ("NVFP4", "W4A16_NVFP4")
++_CSF_GROUP_SIZE = 16
++
++
++def _validate_weight_scale_encodings(
++    quantized_layers: Dict[str, Dict[str, Any]],
++) -> None:
++    """Raise, naming the layer, for a `weight_scale_encoding` SGLang cannot decode."""
++    for layer_name, info in quantized_layers.items():
++        encoding = info.get("weight_scale_encoding")
++        if encoding is None:
++            continue
++        if encoding != CSF_ENCODING:
++            raise ValueError(
++                f"{layer_name}: unknown weight_scale_encoding {encoding!r}; "
++                f"only {CSF_ENCODING!r} is supported."
++            )
++        quant_algo = info.get("quant_algo", "").upper()
++        if quant_algo not in _CSF_QUANT_ALGOS:
++            raise ValueError(
++                f"{layer_name}: weight_scale_encoding {encoding!r} needs quant_algo "
++                f"in {_CSF_QUANT_ALGOS}, got {quant_algo!r}."
++            )
++        group_size = int(info.get("group_size", _CSF_GROUP_SIZE))
++        if group_size != _CSF_GROUP_SIZE:
++            raise ValueError(
++                f"{layer_name}: weight_scale_encoding {encoding!r} needs group_size "
++                f"{_CSF_GROUP_SIZE}, got {group_size}."
++            )
++
+ 
+ class ModelOptMixedPrecisionConfig(ModelOptQuantConfig):
+     """Configuration for ModelOpt MIXED_PRECISION checkpoints."""
+@@ -819,7 +851,12 @@
+         fp8_block_config: Fp8Config,
+     ) -> None:
+         super().__init__(kv_cache_quant_algo, exclude_modules, packed_modules_mapping)
++        _validate_weight_scale_encodings(quantized_layers)
+         self.quantized_layers = quantized_layers
++        self.has_csf_scales = any(
++            info.get("weight_scale_encoding") == CSF_ENCODING
++            for info in quantized_layers.values()
++        )
+         self.fp8_config = fp8_config
+         self.mxfp8_config = mxfp8_config
+         self.fp8_block_config = fp8_block_config
+@@ -1023,6 +1060,14 @@
+                 "language_model.model." + prefix[len("model.language_model.") :]
+             )
+             candidates.append("model." + prefix[len("model.language_model.") :])
++        elif prefix.startswith("visual."):
++            # QAD checkpoints key the vision tower `model.visual.*` while some
++            # VL models (bailing_mm_v3 et al.) pass `visual.*` to get_quant_method.
++            candidates.append("model." + prefix)
++        elif prefix.startswith("model.visual."):
++            # QAD packages key the vision tower either way; the loader resolves
++            # `model.visual.*` scale names through this candidate.
++            candidates.append(prefix[len("model.") :])
+         elif prefix.startswith("model."):
+             # VL models such as Qwen4-Exp name the text stack `model.layers.*`
+             # while ModelOpt keys it `model.language_model.layers.*`.
+@@ -1032,6 +1077,18 @@
+ 
+     def resolve_quant_algo(self, prefix: str) -> Optional[str]:
+         return self._resolve_quant_algo(prefix)
++
++    def scale_encoding_of(self, prefix: str) -> Optional[str]:
++        """The scale encoding of the closest quantized layer at or above PREFIX."""
++        # Walk up, since per-expert names (`...experts.7.gate_proj`) are not keys.
++        name = prefix
++        while name:
++            for candidate in self._quantized_layer_prefix_candidates(name):
++                if candidate in self.quantized_layers:
++                    layer_info = self.quantized_layers[candidate]
++                    return layer_info.get("weight_scale_encoding")
++            name = name.rpartition(".")[0]
++        return None
+ 
+     def get_quant_method(
+         self, layer: torch.nn.Module, prefix: str
+diff --git a/python/sglang/srt/layers/quantization/nvfp4_csf.py b/python/sglang/srt/layers/quantization/nvfp4_csf.py
+new file mode 100644
+--- /dev/null
++++ b/python/sglang/srt/layers/quantization/nvfp4_csf.py
+@@ -0,0 +1,175 @@
++"""Load-time decoding of CSF-compressed NVFP4 block scales.
++
++ModelOpt checkpoints mark a layer with ``"weight_scale_encoding": "csf"`` when
++its E4M3 block-scale matrix of shape ``[rows, columns]`` is stored losslessly as
++two tensors instead of ``<prefix>.weight_scale``:
++
++- ``<prefix>.weight_scale.nvfp4_csf_fixed`` (uint8,
++  ``[rows // 16, 16 * (1 + columns // 2)]``): one slab per 16 rows, holding the
++  16 rows' base bytes, then each row's 4-bit offsets, low nibble first.
++  A scale byte is ``base + offset``.
++- ``<prefix>.weight_scale.nvfp4_csf_exceptions`` (uint32): one record per scale
++  outside its row's window, sorted by position and unique. Bits 0-23 hold the
++  position ``row * columns + column``, bits 24-31 the scale byte itself.
++
++The layout matches FlashInfer's b12x ``make_nvfp4_csf_batch`` (codec 0). The
++decoded bytes equal the uncompressed scales exactly, so every NVFP4 kernel
++consumes them unchanged.
++"""
++
++from __future__ import annotations
++
++import logging
++import time
++from typing import Callable, Dict, Iterable, Iterator, Optional, Tuple
++
++import torch
++
++logger = logging.getLogger(__name__)
++
++# The only `weight_scale_encoding` value this module decodes
++CSF_ENCODING = "csf"
++
++# Name suffixes of the two streams that replace `<prefix>.weight_scale`
++CSF_FIXED_SUFFIX = ".weight_scale.nvfp4_csf_fixed"
++CSF_EXCEPTIONS_SUFFIX = ".weight_scale.nvfp4_csf_exceptions"
++
++# Rows per slab of the fixed stream
++SLAB_ROWS = 16
++
++# The largest row base; base + 15 still fits in a byte
++MAX_BASE = 240
++
++# Width of the position field in an exception record, in bits
++POSITION_BITS = 24
++
++
++def csf_stream_of(name: str) -> Optional[Tuple[str, str]]:
++    """The layer prefix and stream kind ("fixed" or "exceptions") of a CSF stream."""
++    if name.endswith(CSF_FIXED_SUFFIX):
++        return name.removesuffix(CSF_FIXED_SUFFIX), "fixed"
++    if name.endswith(CSF_EXCEPTIONS_SUFFIX):
++        return name.removesuffix(CSF_EXCEPTIONS_SUFFIX), "exceptions"
++    return None
++
++
++def decode_csf_scales(
++    prefix: str, fixed: torch.Tensor, exceptions: torch.Tensor
++) -> torch.Tensor:
++    """The `[rows, columns]` float8_e4m3fn scales of a stream pair, decoded on CPU."""
++    fixed = fixed.cpu()
++    rows, columns = _scale_shape_of(prefix, fixed)
++    positions, values = _exception_records_of(prefix, exceptions.cpu())
++    _check_exception_positions(prefix, positions, scale_count=rows * columns)
++
++    bases = fixed[:, :SLAB_ROWS].reshape(rows, 1)
++    packed = fixed[:, SLAB_ROWS:].reshape(rows, columns // 2)
++    offsets = torch.stack((packed & 0x0F, packed >> 4), dim=-1).reshape(rows, columns)
++    # MAX_BASE + 15 fits in a byte, so the uint8 sum never wraps.
++    scales = bases + offsets
++    scales.view(-1)[positions] = values
++    return scales.view(torch.float8_e4m3fn)
++
++
++def _scale_shape_of(prefix: str, fixed: torch.Tensor) -> Tuple[int, int]:
++    """The `(rows, columns)` a fixed stream encodes; raises if it is malformed."""
++    name = prefix + CSF_FIXED_SUFFIX
++    if fixed.dtype != torch.uint8 or fixed.dim() != 2 or fixed.shape[0] == 0:
++        raise ValueError(
++            f"{name}: expected a non-empty 2-D uint8 tensor, "
++            f"got {fixed.dtype} of shape {tuple(fixed.shape)}."
++        )
++    slabs, slab_bytes = fixed.shape
++    if slab_bytes % SLAB_ROWS or slab_bytes // SLAB_ROWS < 2:
++        raise ValueError(
++            f"{name}: a slab must be {SLAB_ROWS} * (1 + columns / 2) bytes "
++            f"with columns >= 2, got {slab_bytes} bytes."
++        )
++    if int(fixed[:, :SLAB_ROWS].max()) > MAX_BASE:
++        raise ValueError(f"{name}: row bases must be at most {MAX_BASE}.")
++    rows = slabs * SLAB_ROWS
++    columns = (slab_bytes // SLAB_ROWS - 1) * 2
++    if rows * columns > 1 << POSITION_BITS:
++        raise ValueError(
++            f"{name}: {rows} x {columns} scales do not fit the "
++            f"{POSITION_BITS}-bit exception positions."
++        )
++    return rows, columns
++
++
++def _exception_records_of(
++    prefix: str, exceptions: torch.Tensor
++) -> Tuple[torch.Tensor, torch.Tensor]:
++    """The int64 positions and uint8 scale bytes of an exception stream."""
++    if exceptions.dtype != torch.uint32 or exceptions.dim() != 1:
++        raise ValueError(
++            f"{prefix}{CSF_EXCEPTIONS_SUFFIX}: expected a 1-D uint32 tensor, "
++            f"got {exceptions.dtype} of shape {tuple(exceptions.shape)}."
++        )
++    # torch.uint32 has few CPU ops, so widen through a same-size int32 view.
++    words = exceptions.view(torch.int32).to(torch.int64) & 0xFFFFFFFF
++    positions = words & ((1 << POSITION_BITS) - 1)
++    values = (words >> POSITION_BITS).to(torch.uint8)
++    return positions, values
++
++
++def _check_exception_positions(
++    prefix: str, positions: torch.Tensor, scale_count: int
++) -> None:
++    """Raise unless POSITIONS are sorted, unique and below SCALE_COUNT."""
++    if positions.numel() == 0:
++        return
++    is_increasing = bool((positions[1:] > positions[:-1]).all())
++    if not is_increasing or int(positions[-1]) >= scale_count:
++        raise ValueError(
++            f"{prefix}{CSF_EXCEPTIONS_SUFFIX}: positions must be sorted, unique "
++            f"and below {scale_count}."
++        )
++
++
++def decode_csf_weight_scales(
++    weights: Iterable[Tuple[str, torch.Tensor]],
++    scale_encoding_of: Callable[[str], Optional[str]],
++) -> Iterator[Tuple[str, torch.Tensor]]:
++    """WEIGHTS with each CSF stream pair replaced by its `<prefix>.weight_scale`.
++
++    A pair whose layer SCALE_ENCODING_OF does not mark "csf" raises.
++    """
++    waiting: Dict[str, Dict[str, torch.Tensor]] = {}
++    decoded_count = 0
++    decode_seconds = 0.0
++    for name, tensor in weights:
++        stream = csf_stream_of(name)
++        if stream is None:
++            yield name, tensor
++            continue
++
++        prefix, kind = stream
++        pair = waiting.setdefault(prefix, {})
++        pair[kind] = tensor
++        if len(pair) < 2:
++            continue
++        del waiting[prefix]
++
++        encoding = scale_encoding_of(prefix)
++        if encoding != CSF_ENCODING:
++            raise ValueError(
++                f"{prefix}: the checkpoint stores CSF scale streams, but "
++                f"quantized_layers gives weight_scale_encoding={encoding!r}."
++            )
++        start = time.perf_counter()
++        scales = decode_csf_scales(prefix, pair["fixed"], pair["exceptions"])
++        decode_seconds += time.perf_counter() - start
++        decoded_count += 1
++        yield f"{prefix}.weight_scale", scales
++
++    if waiting:
++        unpaired = [f"{prefix} ({', '.join(pair)})" for prefix, pair in waiting.items()]
++        raise ValueError(
++            f"{len(waiting)} CSF scale stream(s) have no partner, e.g. "
++            f"{unpaired[:4]}; the checkpoint is incomplete."
++        )
++    if decoded_count:
++        logger.info(
++            "Decoded %d CSF weight scales in %.1f s", decoded_count, decode_seconds
++        )
+diff --git a/python/sglang/srt/model_loader/loader.py b/python/sglang/srt/model_loader/loader.py
+--- a/python/sglang/srt/model_loader/loader.py
++++ b/python/sglang/srt/model_loader/loader.py
+@@ -27,6 +27,7 @@
+ from typing import (
+     TYPE_CHECKING,
+     Any,
++    Callable,
+     Dict,
+     Generator,
+     Iterable,
+@@ -95,6 +96,10 @@
+     QuantizationConfig,
+     QuantizeMethodBase,
+ )
++from sglang.srt.layers.quantization.modelopt_quant import (
++    ModelOptMixedPrecisionConfig,
++)
++from sglang.srt.layers.quantization.nvfp4_csf import decode_csf_weight_scales
+ from sglang.srt.layers.radix_linear_attention import RadixLinearAttention
+ from sglang.srt.model_loader.remote_instance_weight_loader_utils import (
+     trigger_transferring_weights_request,
+@@ -129,6 +134,8 @@
+     multi_thread_pt_weights_iterator,
+     np_cache_weights_iterator,
+     pt_weights_iterator,
++    safetensors_files_holding,
++    safetensors_files_in_index,
+     safetensors_weights_iterator,
+     set_runai_streamer_env,
+ )
+@@ -419,6 +426,11 @@
+         model_config: Optional[ModelConfig] = None
+         """The model configuration (for checking architecture, etc)."""
+ 
++        weight_name_filter: Optional[Callable[[str], bool]] = None
++        """If defined, only the tensors it keeps are loaded, from the shards holding them.
++
++        Used by a draft model that shares its target's checkpoint."""
++
+         @classmethod
+         def init_new(cls, model_config: ModelConfig, model):
+             return cls(
+@@ -430,6 +442,9 @@
+                     model, "allow_patterns_overrides", None
+                 ),
+                 model_config=model_config,
++                weight_name_filter=getattr(
++                    model, "checkpoint_weight_name_filter", None
++                ),
+             )
+ 
+     @dataclasses.dataclass(frozen=True)
+@@ -547,6 +562,18 @@
+         hf_weights_files: List[str] = []
+         for pattern in allow_patterns:
+             hf_weights_files += glob.glob(os.path.join(hf_folder, pattern))
++            if not hf_weights_files and pattern.endswith(".safetensors"):
++                # Some checkpoints keep their shards in a subfolder the index names.
++                if not is_local:
++                    download_safetensors_index_file_from_hf(
++                        model_name_or_path,
++                        index_file,
++                        self.load_config.download_dir,
++                        revision,
++                    )
++                hf_weights_files += safetensors_files_in_index(
++                    folder=hf_folder, index_file=index_file, pattern=pattern
++                )
+             if len(hf_weights_files) > 0:
+                 if pattern.endswith(".safetensors"):
+                     use_safetensors = True
+@@ -630,6 +657,13 @@
+             hf_folder = resolved_source.hf_folder
+             hf_weights_files = list(resolved_source.weight_files)
+             use_safetensors = resolved_source.use_safetensors
++        if use_safetensors and source.weight_name_filter is not None:
++            hf_weights_files = safetensors_files_holding(
++                folder=hf_folder,
++                index_file=SAFE_WEIGHTS_INDEX_NAME,
++                weight_files=hf_weights_files,
++                weight_name_filter=source.weight_name_filter,
++            )
+ 
+         if self.load_config.load_format == LoadFormat.NPCACHE:
+             # Currently np_cache only support *.bin checkpoints
+@@ -725,6 +759,13 @@
+                 )
+             else:
+                 weights_iterator = pt_weights_iterator(hf_weights_files)
++
++        if source.weight_name_filter is not None:
++            weights_iterator = (
++                (name, tensor)
++                for name, tensor in weights_iterator
++                if source.weight_name_filter(name)
++            )
+ 
+         if self.load_config.draft_model_idx is not None:
+             return self._filter_mtp_weights(
+@@ -1049,11 +1090,30 @@
+             and quant_config.get_name() == "modelopt_fp4"
+             and not quant_config.is_checkpoint_nvfp4_serialized
+         )
+-        is_mxfp8 = quant_config is not None and quant_config.get_name() == "mxfp8"
+-        if is_mxfp8:
++        # Decode CSF scales before any rename, so they arrive as plain `weight_scale`.
++        if (
++            isinstance(quant_config, ModelOptMixedPrecisionConfig)
++            and quant_config.has_csf_scales
++        ):
++            weights = decode_csf_weight_scales(
++                weights, scale_encoding_of=quant_config.scale_encoding_of
++            )
++        quant_name = quant_config.get_name() if quant_config is not None else None
++        if quant_name in ("mxfp8", "modelopt_mixed"):
++            # Only MXFP8 layers rename their ue8m0 block scale onto block-quant's
++            # `weight_scale_inv`; every other algo keeps `weight_scale` real.
+             weights = (
+                 (
+-                    f"{name}_inv" if name.endswith(".weight_scale") else name,
++                    name + "_inv"
++                    if name.endswith(".weight_scale")
++                    and (
++                        quant_name != "modelopt_mixed"
++                        or quant_config.resolve_quant_algo(
++                            name.removesuffix(".weight_scale")
++                        )
++                        == "MXFP8"
++                    )
++                    else name,
+                     loaded_weight,
+                 )
+                 for name, loaded_weight in weights
+diff --git a/python/sglang/srt/model_loader/weight_utils.py b/python/sglang/srt/model_loader/weight_utils.py
+--- a/python/sglang/srt/model_loader/weight_utils.py
++++ b/python/sglang/srt/model_loader/weight_utils.py
+@@ -39,6 +39,7 @@
+ from huggingface_hub.errors import HfHubHTTPError
+ from pydantic import BaseModel, ConfigDict, ValidationInfo, model_validator
+ from tqdm.auto import tqdm
++from transformers.utils import SAFE_WEIGHTS_INDEX_NAME
+ 
+ from sglang.srt.configs.load_config import (
+     _DEFAULT_LOAD_GROUP,
+@@ -499,6 +500,44 @@
+     return True, None
+ 
+ 
++def safetensors_files_in_index(folder: str, index_file: str, pattern: str) -> List[str]:
++    """The shards INDEX_FILE in FOLDER lists that match PATTERN, as paths in FOLDER."""
++    index_path = os.path.join(folder, index_file)
++    if not os.path.isfile(index_path):
++        return []
++    with open(index_path) as f:
++        weight_map = json.load(f)["weight_map"]
++    shard_names = sorted(set(weight_map.values()))
++    return [
++        os.path.join(folder, shard_name)
++        for shard_name in shard_names
++        if fnmatch.fnmatch(shard_name, pattern)
++    ]
++
++
++def safetensors_files_holding(
++    folder: str,
++    index_file: str,
++    weight_files: List[str],
++    weight_name_filter: Callable[[str], bool],
++) -> List[str]:
++    """The WEIGHT_FILES holding a tensor WEIGHT_NAME_FILTER keeps, by INDEX_FILE in FOLDER.
++
++    Without the index every file is kept, since nothing says where tensors are.
++    """
++    index_path = os.path.join(folder, index_file)
++    if not os.path.isfile(index_path):
++        return weight_files
++    with open(index_path) as f:
++        weight_map = json.load(f)["weight_map"]
++    needed_shards = {
++        os.path.normpath(os.path.join(folder, shard_name))
++        for name, shard_name in weight_map.items()
++        if weight_name_filter(name)
++    }
++    return [path for path in weight_files if os.path.normpath(path) in needed_shards]
++
++
+ def _find_local_hf_snapshot_dir_unlocked(
+     model_name_or_path: str,
+     cache_dir: Optional[str],
+@@ -565,6 +604,12 @@
+     try:
+         for pattern in allow_patterns:
+             matched_files = glob.glob(os.path.join(found_local_snapshot_dir, pattern))
++            if not matched_files and pattern.endswith(".safetensors"):
++                matched_files = safetensors_files_in_index(
++                    folder=found_local_snapshot_dir,
++                    index_file=SAFE_WEIGHTS_INDEX_NAME,
++                    pattern=pattern,
++                )
+             for f in matched_files:
+                 # os.path.exists returns False for broken symlinks.
+                 if not os.path.exists(f):
+@@ -1351,6 +1396,9 @@
+             with open(st_file, "rb") as f:
+                 result = safetensors.torch.load(f.read())
+         else:
++            # Read the shard sequentially first; creating every view before any copy
++            # otherwise faults the mapping in one 4 KiB page at a time.
++            _prefetch_checkpoint_file(st_file)
+             with safetensors.safe_open(st_file, framework="pt", device="cpu") as f:
+                 result = {k: f.get_tensor(k) for k in f.keys()}
+         return result
+diff --git a/python/sglang/srt/models/qwen3_5_mtp.py b/python/sglang/srt/models/qwen3_5_mtp.py
+--- a/python/sglang/srt/models/qwen3_5_mtp.py
++++ b/python/sglang/srt/models/qwen3_5_mtp.py
+@@ -45,6 +45,17 @@
+ 
+ _is_hip = is_hip()
+ _use_aiter = get_bool_env_var("SGLANG_USE_AITER") and _is_hip
++
++# The checkpoint names of the token embedding the draft loads its own copy of
++EMBED_TOKENS_CHECKPOINT_NAMES = (
++    "model.embed_tokens.weight",
++    "model.language_model.embed_tokens.weight",
++)
++
++
++def is_mtp_draft_weight(name: str) -> bool:
++    """Whether Qwen3_5ForCausalLMMTP.load_weights uses the checkpoint tensor NAME."""
++    return name in EMBED_TOKENS_CHECKPOINT_NAMES or "mtp" in name
+ 
+ 
+ def _mtp_quant_config(quant_config):
+@@ -341,10 +352,7 @@
+             # The last-stage MTP draft cannot share the target embedding on PP0.
+             # Load the checkpoint embedding into its retained local copy instead
+             # of leaving the torch.empty() allocation uninitialized.
+-            if name in (
+-                "model.embed_tokens.weight",
+-                "model.language_model.embed_tokens.weight",
+-            ):
++            if name in EMBED_TOKENS_CHECKPOINT_NAMES:
+                 param_name = "model.embed_tokens.weight"
+                 if param_name in params_dict:
+                     param = params_dict[param_name]
+@@ -359,7 +367,7 @@
+                 continue
+ 
+             # Only process MTP branch weights
+-            if "mtp" not in name:
++            if not is_mtp_draft_weight(name):
+                 continue
+ 
+             if name.startswith("mtp."):
+diff --git a/python/sglang/srt/models/qwen4_exp.py b/python/sglang/srt/models/qwen4_exp.py
+--- a/python/sglang/srt/models/qwen4_exp.py
++++ b/python/sglang/srt/models/qwen4_exp.py
+@@ -59,6 +59,7 @@
+ from sglang.srt.layers.moe.fused_moe_triton.layer import FusedMoE
+ from sglang.srt.layers.moe.utils import get_moe_a2a_backend
+ from sglang.srt.layers.quantization.base_config import QuantizationConfig
++from sglang.srt.layers.quantization.dequantization import dequantize_layers_to_bf16
+ from sglang.srt.layers.quantization.modelopt_quant import (
+     ModelOptMixedPrecisionConfig,
+ )
+@@ -109,6 +110,9 @@
+ # bound and serializing them on one stream is faster than contending.
+ _QSA_INDEXER_OVERLAP_TOKEN_THRESHOLD = 1024
+ 
++# The checkpoint name prefix of the vision tower's tensors
++VISION_CHECKPOINT_PREFIX = "model.visual."
++
+ 
+ def _ple_table_is_fp8(
+     config: Qwen4ExpTextConfig,
+@@ -147,6 +151,24 @@
+         layer._qsa_prefill_topk_bridges.insert(0, output)
+     output.fill_(0)
+     output[: topk.shape[0]].copy_(topk)
++
++
++
++def _ple_table_is_nvfp4(
++    config: Qwen4ExpTextConfig,
++    quant_config: Optional[QuantizationConfig],
++    prefix: str,
++) -> bool:
++    """NVFP4 packed PLE shards: declared by config (lab QAD packages store
++    U8-packed e2m1 rows, e4m3 block scales, and one fp32 global scale)."""
++    if config.ple_embedding_dtype == "nvfp4":
++        return True
++    if quant_config is None:
++        return False
++    return (
++        isinstance(quant_config, ModelOptMixedPrecisionConfig)
++        and quant_config.resolve_quant_algo(prefix) == "NVFP4"
++    )
+ 
+ 
+ def _get_ple_forward_mode(forward_batch: ForwardBatch) -> ForwardMode:
+@@ -646,10 +668,55 @@
+                 output_dtype=torch.bfloat16,
+                 use_attn_tp_group=self.use_attn_tp_ngram,
+             )
+-        # weight_scale stays a real device tensor.
+-        ngram_embedding.register_buffer(
+-            "weight_scale", torch.ones(1, dtype=torch.bfloat16), persistent=True
+-        )
++        # NVFP4-packed PLE tables (lab QAD packages): the VocabParallelEmbedding
++        # above is only used for its shard metadata; replace its bf16 weight
++        # with the packed uint8 codes / e4m3 block scales / fp32 global scale.
++        # Rows are e2m1-decoded at gather time (device or pinned host).
++        if _ple_table_is_nvfp4(config, quant_config, ngram_prefix):
++            if not offload_embedding:
++                raise NotImplementedError(
++                    "NVFP4-packed PLE tables are served from the offload table "
++                    "only; pass --ple-offload-embedding."
++                )
++            # Only metadata lives here (same contract as bf16/fp8 tables): the
++            # multi-GB packed tensors stay on meta until the host table takes
++            # over. Rows are this rank's TP shard, as in the bf16/fp8 path: the
++            # loader writes local offsets within it and the gather reads only
++            # local_idx < tp_vocab_end - tp_vocab_start.
++            local_rows = ngram_embedding.num_embeddings_per_partition
++            with torch.device("meta"):
++                ngram_embedding.weight = nn.Parameter(
++                    torch.empty(
++                        local_rows,
++                        self.head_dim_per_ngram // 2,
++                        dtype=torch.uint8,
++                    ),
++                    requires_grad=False,
++                )
++                ngram_embedding.weight.input_dim = 0
++                ngram_embedding.weight.output_dim = None
++                ngram_embedding.register_buffer(
++                    "weight_scale",
++                    torch.empty(
++                        local_rows,
++                        self.head_dim_per_ngram // 16,
++                        dtype=torch.float8_e4m3fn,
++                    ),
++                    persistent=False,
++                )
++            # The global scale is one fp32 value; keep it real on the device.
++            ngram_embedding.register_buffer(
++                "weight_scale_2",
++                torch.ones(1, dtype=torch.float32),
++                persistent=False,
++            )
++            ngram_embedding._ple_nvfp4 = True
++        else:
++            # weight_scale stays a real device tensor: bf16 tables carry a
++            # scalar ones, fp8 tables load their real scale over it.
++            ngram_embedding.register_buffer(
++                "weight_scale", torch.ones(1, dtype=torch.bfloat16), persistent=True
++            )
+         if offload_embedding:
+             ngram_embedding = Qwen4ExpPinnedHostEmbedding(
+                 ngram_embedding,
+@@ -708,8 +775,11 @@
+         lookup_ids, semantic_tokens = self._prepare_embedding_lookup(
+             ngram_ids, forward_batch, physical_tokens
+         )
++        # NVFP4 rows are e2m1-decoded (block + global scales applied) by the
++        # pinned-host gather itself; every other table stores a real scale.
+         embeddings = self.ngram_embedding(lookup_ids)
+-        embeddings = embeddings * self.ngram_embedding.weight_scale
++        if not getattr(self.ngram_embedding, "_ple_nvfp4", False):
++            embeddings = embeddings * self.ngram_embedding.weight_scale
+         return self._finish_embedding_lookup(
+             embeddings, semantic_tokens, forward_batch, physical_tokens
+         )
+@@ -901,6 +971,61 @@
+     )
+ 
+ 
++@triton.jit
++def _gather_ple_nvfp4_embedding_kernel(
++    codes_ptr,
++    scale_ptr,
++    global_scale_ptr,
++    ids_ptr,
++    output_ptr,
++    embedding_dim,
++    tp_vocab_start,
++    tp_vocab_end,
++    BLOCK_D: tl.constexpr,
++):
++    """Gather + decode one NVFP4-packed PLE row (e2m1 * e4m3 block * fp32
++    global scale) into bf16; ids outside this TP shard decode to zero."""
++    row_id = tl.program_id(0)
++    global_idx = tl.load(ids_ptr + row_id)
++    in_range = (global_idx >= tp_vocab_start) & (global_idx < tp_vocab_end)
++    local_idx = tl.where(in_range, global_idx - tp_vocab_start, 0)
++    offsets = tl.arange(0, BLOCK_D)
++    mask = offsets < embedding_dim
++    # Host-side calls pass raw data_ptr() integers; retype both pointers.
++    codes_ptr = codes_ptr.to(tl.int64).to(tl.pointer_type(tl.uint8))
++    scale_ptr = scale_ptr.to(tl.int64).to(tl.pointer_type(tl.float8e4nv))
++    packed = tl.load(
++        codes_ptr + local_idx * (embedding_dim // 2) + offsets // 2,
++        mask=mask,
++        other=0,
++    )
++    codes = (packed >> ((offsets % 2) * 4)) & 0xF
++    # e2m1: 1 sign bit (0x8), 2 exponent bits, 1 mantissa bit. Subnormal
++    # (exp==0) = 0.5 * mant; normal = 2^(exp-1) * (1 + 0.5 * mant).
++    exp = (codes >> 1) & 0x3
++    mant = codes & 1
++    magnitude = tl.where(
++        exp == 0,
++        mant.to(tl.float32) * 0.5,
++        tl.exp2(exp.to(tl.float32) - 1.0) * (1.0 + mant.to(tl.float32) * 0.5),
++    )
++    # Sign lives in bit 3; magnitude codes 0-7 are positive, 8-15 negative
++    # (matches the e2m1 reference LUT: sign * 2^(exp-1) * (1 + 0.5*mant)).
++    values = tl.where(codes < 8, magnitude, -magnitude)
++    block_scales = tl.load(
++        scale_ptr + local_idx * (embedding_dim // 16) + offsets // 16,
++        mask=mask,
++        other=0.0,
++    ).to(tl.float32)
++    global_scale = tl.load(global_scale_ptr).to(tl.float32)
++    decoded = (values * block_scales * global_scale).to(tl.bfloat16)
++    tl.store(
++        output_ptr + row_id * embedding_dim + offsets,
++        tl.where(in_range, decoded, 0.0),
++        mask=mask,
++    )
++
++
+ class Qwen4ExpPinnedHostEmbedding(VocabParallelEmbedding):
+     """PLE table read directly from host memory (pinned, or a file-backed mmap).
+ 
+@@ -937,14 +1062,19 @@
+         table_dir: Optional[str] = None,
+     ) -> None:
+         nn.Module.__init__(self)
++        self._ple_nvfp4 = getattr(embedding, "_ple_nvfp4", False)
+         if not isinstance(embedding.quant_method, UnquantizedEmbeddingMethod):
+             raise NotImplementedError(
+                 "PLE embedding offload requires an unquantized embedding table"
+             )
+-        if embedding.weight.dtype not in (torch.bfloat16, torch.float8_e4m3fn):
++        nvfp4_weight = self._ple_nvfp4 and embedding.weight.dtype == torch.uint8
++        if not nvfp4_weight and embedding.weight.dtype not in (
++            torch.bfloat16,
++            torch.float8_e4m3fn,
++        ):
+             raise TypeError(
+-                "PLE embedding offload requires bfloat16 or fp8 weights, got "
+-                f"{embedding.weight.dtype}"
++                "PLE embedding offload requires bfloat16, fp8, or NVFP4-packed "
++                f"weights, got {embedding.weight.dtype}"
+             )
+         if embedding.num_added_embeddings:
+             raise NotImplementedError(
+@@ -978,9 +1108,32 @@
+             setattr(cpu_weight, name, value)
+         cpu_weight.weight_loader = self.weight_loader
+         self.register_parameter("weight", cpu_weight)
+-        # The scale is tiny; keep it with the model instead of offloading it
+-        # with the table.
+-        self.register_buffer("weight_scale", embedding.weight_scale, persistent=True)
++        if self._ple_nvfp4:
++            # The block scales travel with the packed codes (the gather reads
++            # both); only the fp32 global scale stays on the device.
++            source_scale = embedding.weight_scale
++            host_scale = allocate_ple_host_table(
++                shape=source_scale.shape,
++                dtype=source_scale.dtype,
++                backend=backend,
++                table_dir=table_dir,
++                tag=(
++                    f"scale-rows{self.shard_indices.org_vocab_start_index}"
++                    f"-{self.shard_indices.org_vocab_end_index}"
++                ),
++            )
++            cpu_scale = nn.Parameter(host_scale, requires_grad=False)
++            cpu_scale.weight_loader = self.weight_scale_loader
++            self.register_parameter("weight_scale", cpu_scale)
++            self.register_buffer(
++                "weight_scale_2", embedding.weight_scale_2, persistent=True
++            )
++        else:
++            # The scale is tiny; keep it with the model instead of offloading
++            # it with the table.
++            self.register_buffer(
++                "weight_scale", embedding.weight_scale, persistent=True
++            )
+         del embedding.weight
+         self._block_d = triton.next_power_of_2(self.embedding_dim)
+ 
+@@ -1022,17 +1175,44 @@
+                     vocab_start=self.shard_indices.org_vocab_start_index,
+                     vocab_end=self.shard_indices.org_vocab_end_index,
+                 )
+-            _gather_ple_embedding_from_pinned_kernel[(flat_ids.numel(),)](
+-                self.weight.data_ptr(),
+-                flat_ids,
+-                output,
+-                embedding_dim=self.embedding_dim,
+-                tp_vocab_start=self.shard_indices.org_vocab_start_index,
+-                tp_vocab_end=self.shard_indices.org_vocab_end_index,
+-                is_fp8=self.weight.dtype == torch.float8_e4m3fn,
+-                BLOCK_D=self._block_d,
+-            )
++            if self._ple_nvfp4:
++                # The scales are a host table; the fp32 global scale sits on
++                # the device next to the output so the kernel reads it there.
++                weight_scale_2 = self.weight_scale_2
++                if weight_scale_2.device != input_ids.device:
++                    weight_scale_2 = weight_scale_2.to(input_ids.device)
++                    self.weight_scale_2 = weight_scale_2
++                _gather_ple_nvfp4_embedding_kernel[(flat_ids.numel(),)](
++                    self.weight.data_ptr(),
++                    self.weight_scale.data_ptr(),
++                    weight_scale_2,
++                    flat_ids,
++                    output,
++                    embedding_dim=self.embedding_dim,
++                    tp_vocab_start=self.shard_indices.org_vocab_start_index,
++                    tp_vocab_end=self.shard_indices.org_vocab_end_index,
++                    BLOCK_D=self._block_d,
++                )
++            else:
++                _gather_ple_embedding_from_pinned_kernel[(flat_ids.numel(),)](
++                    self.weight.data_ptr(),
++                    flat_ids,
++                    output,
++                    embedding_dim=self.embedding_dim,
++                    tp_vocab_start=self.shard_indices.org_vocab_start_index,
++                    tp_vocab_end=self.shard_indices.org_vocab_end_index,
++                    is_fp8=self.weight.dtype == torch.float8_e4m3fn,
++                    BLOCK_D=self._block_d,
++                )
+         return output
++
++    def weight_scale_loader(
++        self, param: nn.Parameter, loaded_weight: torch.Tensor
++    ) -> None:
++        """Load sharded NVFP4 block scales; rows outside this TP shard were
++        already dropped when the shard was copied into the local rows."""
++        assert param is self.weight_scale
++        param.data.copy_(loaded_weight.to(param.dtype))
+ 
+     def reduce(self, output: torch.Tensor) -> torch.Tensor:
+         if self.tp_size > 1 and not get_attn_tp_context().input_scattered:
+@@ -1340,7 +1520,9 @@
+         embeddings, semantic_tokens, physical_tokens = self._prefetch_state
+         torch.get_device_module().current_stream().wait_stream(self._prefetch_stream)
+         embeddings = self.ple_embedding.ngram_embedding.reduce(embeddings)
+-        embeddings = embeddings * self.ple_embedding.ngram_embedding.weight_scale
++        # NVFP4 rows were decoded (block + global scales) inside the gather.
++        if not getattr(self.ple_embedding.ngram_embedding, "_ple_nvfp4", False):
++            embeddings = embeddings * (self.ple_embedding.ngram_embedding.weight_scale)
+         embeddings = self.ple_embedding._finish_embedding_lookup(
+             embeddings,
+             semantic_tokens,
+@@ -2295,6 +2477,7 @@
+         loaded_weight: torch.Tensor,
+         buffers: dict,
+         loaded_buffers: Set[str],
++        ple_modules: dict,
+     ) -> bool:
+         if ".ple.ple_embedding." not in name:
+             return False
+@@ -2302,6 +2485,26 @@
+         if buffer_name.startswith("hashstats_"):
+             return True
+         if buffer_name == "token_lookup":
++            return True
++        if buffer_name == "weight_scale_2":
++            # NVFP4 PLE global scale: a single fp32 value on the ngram
++            # embedding (PinnedHost keeps it as a device buffer).
++            ple_mod = ple_modules.get(name[: name.rindex(".ngram_embedding.")])
++            scale = (
++                getattr(ple_mod.ngram_embedding, "weight_scale_2", None)
++                if ple_mod is not None
++                else None
++            )
++            if scale is None:
++                return False
++            value = loaded_weight.item()
++            if not (math.isfinite(value) and value > 0):
++                raise ValueError(
++                    "NVFP4 PLE checkpoint requires a finite positive global "
++                    f"scale, got {value} in {name}"
++                )
++            scale.fill_(value)
++            loaded_buffers.add(name)
+             return True
+         if buffer_name not in {
+             "layer_multipliers",
+@@ -2323,6 +2526,16 @@
+         return True
+ 
+     def load_weights(self, weights: Iterable[Tuple[str, torch.Tensor]]):
++        # The vision tower is built in BF16, so its MXFP8 and W4A16_NVFP4
++        # linears load dequantized instead of as raw quantized bytes.
++        if self.visual is not None and isinstance(
++            self.quant_config, ModelOptMixedPrecisionConfig
++        ):
++            weights = dequantize_layers_to_bf16(
++                weights,
++                prefix=VISION_CHECKPOINT_PREFIX,
++                quant_algo_of=self.quant_config.resolve_quant_algo,
++            )
+         stacked_params_mapping = [
+             ("qkv_proj", "q_proj", "q"),
+             ("qkv_proj", "k_proj", "k"),
+@@ -2368,6 +2581,8 @@
+             "_k_scale",
+             ".v_scale",
+             "_v_scale",
++            ".weight_scale",
++            ".weight_scale_2",
+             ".weight_scale_inv",
+             "_weight_scale_inv",
+             ".input_scale_inv",
+@@ -2398,19 +2613,24 @@
+             return True
+ 
+         def copy_ple_rows_to_tp_embedding(
+-            emb, loaded_weight: torch.Tensor, row_start: int, row_end: int
++            emb,
++            loaded_weight: torch.Tensor,
++            row_start: int,
++            row_end: int,
++            param_name: str = "weight",
+         ) -> None:
+             tp_start = emb.shard_indices.org_vocab_start_index
+             tp_end = emb.shard_indices.org_vocab_end_index
+             ov_start = max(row_start, tp_start)
+             ov_end = min(row_end, tp_end)
+             if ov_start < ov_end:
++                target = getattr(emb, param_name)
+                 local_start = ov_start - tp_start
+                 src_start = ov_start - row_start
+                 n_rows = ov_end - ov_start
+-                emb.weight.data[local_start : local_start + n_rows].copy_(
++                target.data[local_start : local_start + n_rows].copy_(
+                     loaded_weight[src_start : src_start + n_rows].to(
+-                        device=emb.weight.device, dtype=emb.weight.dtype
++                        device=target.data.device, dtype=target.data.dtype
+                     )
+                 )
+ 
+@@ -2419,17 +2639,55 @@
+                 return False
+             import re
+ 
+-            match = re.search(r"\.ngram_embedding\.shard_(\d+)\.weight$", name)
++            # NVFP4 packages also shard the e4m3 block scales (`shard_N.
++            # weight_scale`); bf16/fp8 tables ship weight only.
++            match = re.search(
++                r"\.ngram_embedding\.shard_(\d+)\.(weight|weight_scale)$", name
++            )
+             if not match:
+                 return False
+             shard_idx = int(match.group(1))
++            suffix = match.group(2)
+             mod_prefix = name[: name.index(".ngram_embedding.shard_")]
+             ple_mod = ple_modules.get(mod_prefix)
+             if ple_mod is None:
+                 return False
+             emb = ple_mod.ngram_embedding
++            nvfp4 = getattr(emb, "_ple_nvfp4", False)
++            if nvfp4:
++                if suffix == "weight":
++                    if loaded_weight.dtype != torch.uint8:
++                        raise ValueError(
++                            f"NVFP4 PLE shard {shard_idx} weight requires "
++                            f"torch.uint8, got {loaded_weight.dtype}"
++                        )
++                    if loaded_weight.shape[1] != emb.weight.shape[1]:
++                        raise ValueError(
++                            f"Shape mismatch for PLE embedding shard "
++                            f"{shard_idx} weight: expected "
++                            f"(*, {emb.weight.shape[1]}), got "
++                            f"{tuple(loaded_weight.shape)}"
++                        )
++                else:
++                    scale_param = emb.weight_scale
++                    if (
++                        loaded_weight.dtype,
++                        loaded_weight.shape[1],
++                    ) != (scale_param.dtype, scale_param.shape[1]):
++                        raise ValueError(
++                            f"Shape or dtype mismatch for PLE embedding shard "
++                            f"{shard_idx} weight_scale: expected "
++                            f"(*, {scale_param.shape[1]}) "
++                            f"{scale_param.dtype}, got "
++                            f"{tuple(loaded_weight.shape)} {loaded_weight.dtype}"
++                        )
++            elif suffix == "weight_scale":
++                # A non-NVFP4 table has no sharded scales; let the generic
++                # path skip the stale key (it would hit ignore_suffixes).
++                return False
+             if (
+-                loaded_weight.dtype == torch.float8_e4m3fn
++                suffix == "weight"
++                and loaded_weight.dtype == torch.float8_e4m3fn
+                 and emb.weight.dtype != torch.float8_e4m3fn
+             ):
+                 if isinstance(emb, Qwen4ExpPinnedHostEmbedding):
+@@ -2475,8 +2733,16 @@
+             shard_start = shard_idx * shard_size
+             actual_rows = loaded_weight.shape[0]
+             shard_end = shard_start + actual_rows
+-            copy_ple_rows_to_tp_embedding(emb, loaded_weight, shard_start, shard_end)
+-            loaded_shard_params.add(f"{mod_prefix}.ngram_embedding.weight")
++            copy_ple_rows_to_tp_embedding(
++                emb,
++                loaded_weight,
++                shard_start,
++                shard_end,
++                param_name="weight_scale"
++                if (nvfp4 and suffix == "weight_scale")
++                else "weight",
++            )
++            loaded_shard_params.add(f"{mod_prefix}.ngram_embedding.{suffix}")
+             return True
+ 
+         params_dict = dict(self.named_parameters(remove_duplicate=False))
+@@ -2524,7 +2790,7 @@
+                 continue
+ 
+             if self._load_qwen4_exp_ple_buffer(
+-                name, loaded_weight, buffers, loaded_buffers
++                name, loaded_weight, buffers, loaded_buffers, ple_modules
+             ):
+                 continue
+             if load_qwen4_exp_ple_shard(name, loaded_weight):
+diff --git a/python/sglang/srt/models/qwen4_exp_mtp.py b/python/sglang/srt/models/qwen4_exp_mtp.py
+--- a/python/sglang/srt/models/qwen4_exp_mtp.py
++++ b/python/sglang/srt/models/qwen4_exp_mtp.py
+@@ -16,7 +16,11 @@
+ from sglang.srt.layers.quantization.base_config import QuantizationConfig
+ from sglang.srt.layers.vocab_parallel_embedding import ParallelLMHead
+ from sglang.srt.model_executor.forward_batch_info import ForwardBatch
+-from sglang.srt.models.qwen3_5_mtp import Qwen3_5ForCausalLMMTP, _mtp_quant_config
++from sglang.srt.models.qwen3_5_mtp import (
++    Qwen3_5ForCausalLMMTP,
++    _mtp_quant_config,
++    is_mtp_draft_weight,
++)
+ from sglang.srt.models.qwen4_exp import Qwen4ExpModel
+ from sglang.srt.runtime_context import get_model, get_parallel
+ from sglang.srt.utils import add_prefix, is_npu
+@@ -25,6 +29,10 @@
+ 
+ 
+ class Qwen4ExpForCausalLMMTP(Qwen3_5ForCausalLMMTP):
++    # The loader reads only these tensors, and only the shards that hold them,
++    # since the draft shares a checkpoint whose other tensors it drops.
++    checkpoint_weight_name_filter = staticmethod(is_mtp_draft_weight)
++
+     def __init__(
+         self,
+         config: PretrainedConfig,
+diff --git a/test/registered/kernels/ops/embeddings/test_qwen4_ple_offload.py b/test/registered/kernels/ops/embeddings/test_qwen4_ple_offload.py
+--- a/test/registered/kernels/ops/embeddings/test_qwen4_ple_offload.py
++++ b/test/registered/kernels/ops/embeddings/test_qwen4_ple_offload.py
+@@ -7,6 +7,7 @@
+ from torch import nn
+ 
+ from sglang.srt.configs.qwen4_exp import Qwen4ExpTextConfig
++from sglang.srt.layers.quantization.dequantization import dequantize_nvfp4
+ from sglang.srt.layers.quantization.unquant import UnquantizedEmbeddingMethod
+ from sglang.srt.layers.vocab_parallel_embedding import (
+     VocabParallelEmbeddingShardIndices,
+@@ -87,6 +88,63 @@
+     )
+ 
+ 
++def _make_nvfp4_source_embedding(
++    *,
++    embedding_dim=160,
++    vocab_start=0,
++    vocab_end=8,
++    org_vocab_size=8,
++    tp_size=1,
++    global_scale=0.5,
++):
++    """A QAD package's PLE table: U8-packed e2m1 codes, e4m3 16-lane block
++    scales, one fp32 global scale, declared by `ple_embedding_dtype=nvfp4`."""
++    source = _make_source_embedding(
++        dtype=torch.uint8,
++        embedding_dim=embedding_dim,
++        vocab_start=vocab_start,
++        vocab_end=vocab_end,
++        org_vocab_size=org_vocab_size,
++        tp_size=tp_size,
++    )
++    rows = vocab_end - vocab_start
++    source.weight = nn.Parameter(
++        torch.zeros((rows, embedding_dim // 2), dtype=torch.uint8, device="cuda"),
++        requires_grad=False,
++    )
++    source.weight_scale = torch.zeros(
++        (rows, embedding_dim // 16), dtype=torch.float8_e4m3fn, device="cuda"
++    )
++    source.weight_scale_2 = torch.tensor(
++        global_scale, dtype=torch.float32, device="cuda"
++    )
++    source._ple_nvfp4 = True
++    return source
++
++
++def _load_nvfp4_rows(offloaded, codes, scales, *, pinned=True):
++    """Fill the packed host tables in place; the gather only ever reads
++    local (`tp_vocab_end - tp_vocab_start`) rows of them."""
++    pointer = offloaded.weight.data_ptr()
++    offloaded.weight.copy_(codes)
++    offloaded.weight_scale.copy_(scales)
++    assert offloaded.weight.data_ptr() == pointer
++    assert offloaded.weight.is_pinned() == pinned
++    assert offloaded.weight_scale.is_pinned() == pinned
++
++
++def _random_nvfp4_rows(rows, embedding_dim, *, seed=0):
++    """Codes covering every e2m1 code, and per-16-lane powers of two: exact in
++    fp32, so kernel and reference must agree bit for bit."""
++    torch.manual_seed(seed)
++    codes = torch.randint(
++        0, 256, (rows, embedding_dim // 2), dtype=torch.uint8, device="cuda"
++    )
++    exponents = torch.arange(-8, -8 + embedding_dim // 16, dtype=torch.float32)
++    scales = (2.0**exponents).repeat(rows, 1).to(torch.float8_e4m3fn).cuda()
++    return codes, scales
++
++
+ def _load_rows(offloaded, rows, *, pinned=True):
+     pointer = offloaded.weight.data_ptr()
+     offloaded.weight_loader(offloaded.weight, rows)
+@@ -143,6 +201,53 @@
+     expected = torch.zeros_like(output)
+     expected[0, 2] = rows[4]
+     expected[1, 0] = rows[7]
++
++    assert actual.data_ptr() == output.data_ptr()
++    torch.testing.assert_close(actual, expected, rtol=0, atol=0)
++
++
++@pytest.mark.parametrize("embedding_dim", [16, 160])
++def test_qwen4_ple_pinned_gather_nvfp4(embedding_dim):
++    source = _make_nvfp4_source_embedding(embedding_dim=embedding_dim)
++    offloaded = Qwen4ExpPinnedHostEmbedding(source)
++    codes, scales = _random_nvfp4_rows(8, embedding_dim)
++    _load_nvfp4_rows(offloaded, codes, scales)
++
++    ids = torch.tensor([[0, 7, 3], [4, 1, 6]], device="cuda")
++    actual = offloaded(ids)
++
++    decoded = dequantize_nvfp4(codes, scales, offloaded.weight_scale_2)
++    expected = decoded[ids.flatten()].reshape(*ids.shape, embedding_dim)
++    assert actual.shape == expected.shape
++    torch.testing.assert_close(actual, expected, rtol=0, atol=0)
++
++
++def test_qwen4_ple_pinned_gather_nvfp4_shard_boundaries():
++    embedding_dim = 16
++    source = _make_nvfp4_source_embedding(
++        embedding_dim=embedding_dim,
++        vocab_start=4,
++        vocab_end=8,
++        org_vocab_size=8,
++        tp_size=2,
++    )
++    offloaded = Qwen4ExpPinnedHostEmbedding(source)
++    codes, scales = _random_nvfp4_rows(4, embedding_dim)
++    _load_nvfp4_rows(offloaded, codes, scales)
++
++    ids = torch.tensor([[-1, 3, 4], [7, 8, 100]], device="cuda")
++    output = torch.full(
++        (*ids.shape, embedding_dim),
++        torch.nan,
++        dtype=torch.bfloat16,
++        device="cuda",
++    )
++    actual = offloaded.gather(ids, out=output)
++
++    decoded = dequantize_nvfp4(codes, scales, offloaded.weight_scale_2)
++    expected = torch.zeros_like(output)
++    expected[0, 2] = decoded[0]  # global 4 -> local 0
++    expected[1, 0] = decoded[3]  # global 7 -> local 3
+ 
+     assert actual.data_ptr() == output.data_ptr()
+     torch.testing.assert_close(actual, expected, rtol=0, atol=0)
+diff --git a/test/registered/unit/layers/quantization/test_dequantize_layers_to_bf16.py b/test/registered/unit/layers/quantization/test_dequantize_layers_to_bf16.py
+new file mode 100644
+--- /dev/null
++++ b/test/registered/unit/layers/quantization/test_dequantize_layers_to_bf16.py
+@@ -0,0 +1,145 @@
++"""Unit tests for dequantize_layers_to_bf16 in srt/layers/quantization/dequantization.py."""
++
++import unittest
++
++import torch
++
++from sglang.srt.layers.quantization.dequantization import (
++    dequantize_layers_to_bf16,
++    dequantize_nvfp4,
++)
++from sglang.srt.layers.quantization.mxfp8_block_convert import (
++    dequant_mxfp8_2d_to_bf16,
++)
++from sglang.test.ci.ci_register import register_cpu_ci
++from sglang.test.test_utils import CustomTestCase
++
++register_cpu_ci(est_time=2, suite="base-a-test-cpu")
++
++# The checkpoint prefix the step dequantizes, as Qwen4-Exp names its vision tower
++VISION = "model.visual."
++
++# Layers of each recipe, keyed as FP4-Local's quantized_layers keys them
++ATTENTION_QKV = "model.visual.blocks.0.attn.qkv"
++MLP_FC1 = "model.visual.blocks.0.mlp.linear_fc1"
++MTP_EXPERT = "mtp.layers.0.mlp.experts.0.gate_proj"
++
++# The recipe of each layer above
++RECIPES = {
++    ATTENTION_QKV: "MXFP8",
++    MLP_FC1: "W4A16_NVFP4",
++    MTP_EXPERT: "W4A16_NVFP4",
++}
++
++
++def _quant_algo_of(prefix: str):
++    """The recipe RECIPES gives PREFIX, or None for a BF16 layer."""
++    return RECIPES.get(prefix)
++
++
++def _mxfp8_parts(rows: int = 8, columns: int = 64) -> dict:
++    """An MXFP8 weight and its UE8M0 scale, one byte per 32 weights."""
++    generator = torch.Generator().manual_seed(rows * columns)
++    weight = torch.randn(rows, columns, generator=generator).to(torch.float8_e4m3fn)
++    scale = torch.randint(
++        120, 134, (rows, columns // 32), dtype=torch.uint8, generator=generator
++    )
++    return {"weight": weight, "weight_scale": scale}
++
++
++def _nvfp4_parts(rows: int = 8, columns: int = 48) -> dict:
++    """A W4A16_NVFP4 weight, its E4M3 scale per 16 weights and its global scale."""
++    generator = torch.Generator().manual_seed(rows * columns)
++    weight = torch.randint(
++        0, 256, (rows, columns // 2), dtype=torch.uint8, generator=generator
++    )
++    scale = (torch.rand(rows, columns // 16, generator=generator) + 0.5).to(
++        torch.float8_e4m3fn
++    )
++    return {
++        "weight": weight,
++        "weight_scale": scale,
++        "weight_scale_2": torch.tensor(0.25),
++    }
++
++
++def _named(layer: str, parts: dict) -> list:
++    """The checkpoint (name, tensor) pairs of LAYER's PARTS."""
++    return [(f"{layer}.{part}", tensor) for part, tensor in parts.items()]
++
++
++def _dequantized(weights: list) -> dict:
++    """The step's output for WEIGHTS, by name."""
++    return dict(
++        dequantize_layers_to_bf16(weights, prefix=VISION, quant_algo_of=_quant_algo_of)
++    )
++
++
++class TestDequantizeLayersToBf16(CustomTestCase):
++    def test_mxfp8_layer_becomes_its_bf16_weight(self):
++        parts = _mxfp8_parts()
++        bias = torch.randn(8, dtype=torch.bfloat16)
++        expected = dequant_mxfp8_2d_to_bf16(parts["weight"], parts["weight_scale"])
++        # #41624's rename hands the scale over as weight_scale_inv.
++        for scale_name in ("weight_scale", "weight_scale_inv"):
++            with self.subTest(scale_name=scale_name):
++                weights = [
++                    (f"{ATTENTION_QKV}.bias", bias),
++                    (f"{ATTENTION_QKV}.weight", parts["weight"]),
++                    (f"{ATTENTION_QKV}.{scale_name}", parts["weight_scale"]),
++                ]
++                result = _dequantized(weights)
++                self.assertEqual(
++                    sorted(result), [f"{ATTENTION_QKV}.bias", f"{ATTENTION_QKV}.weight"]
++                )
++                self.assertEqual(
++                    result[f"{ATTENTION_QKV}.weight"].dtype, torch.bfloat16
++                )
++                self.assertTrue(
++                    torch.equal(result[f"{ATTENTION_QKV}.weight"], expected)
++                )
++                self.assertIs(result[f"{ATTENTION_QKV}.bias"], bias)
++
++    def test_mxfp8_scale_is_a_power_of_two(self):
++        weight = torch.full((1, 32), 1.5).to(torch.float8_e4m3fn)
++        scale = torch.full((1, 1), 129, dtype=torch.uint8)
++        weights = _named(ATTENTION_QKV, {"weight": weight, "weight_scale": scale})
++        result = _dequantized(weights)[f"{ATTENTION_QKV}.weight"]
++        self.assertTrue(torch.equal(result, torch.full((1, 32), 6.0).bfloat16()))
++
++    def test_w4a16_nvfp4_layer_becomes_its_bf16_weight(self):
++        parts = _nvfp4_parts()
++        expected = dequantize_nvfp4(
++            parts["weight"], parts["weight_scale"], parts["weight_scale_2"]
++        )
++        # The parts arrive in any order; the layer is yielded once all are in.
++        weights = list(reversed(_named(MLP_FC1, parts)))
++        result = _dequantized(weights)
++        self.assertEqual(list(result), [f"{MLP_FC1}.weight"])
++        self.assertEqual(result[f"{MLP_FC1}.weight"].shape, (8, 48))
++        self.assertTrue(torch.equal(result[f"{MLP_FC1}.weight"], expected))
++
++    def test_tensors_outside_the_prefix_and_bf16_tensors_pass_through(self):
++        norm = torch.randn(8, dtype=torch.bfloat16)
++        weights = _named(MTP_EXPERT, _nvfp4_parts()) + [
++            ("model.visual.blocks.0.norm1.weight", norm)
++        ]
++        result = list(
++            dequantize_layers_to_bf16(
++                weights, prefix=VISION, quant_algo_of=_quant_algo_of
++            )
++        )
++        self.assertEqual(len(result), len(weights))
++        for (name, tensor), (result_name, result_tensor) in zip(weights, result):
++            self.assertEqual(result_name, name)
++            self.assertIs(result_tensor, tensor)
++
++    def test_incomplete_layer_raises(self):
++        parts = _nvfp4_parts()
++        del parts["weight_scale_2"]
++        with self.assertRaisesRegex(ValueError, "missing parts"):
++            _dequantized(_named(MLP_FC1, parts))
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/test/registered/unit/layers/quantization/test_fp8_blockwise_linear_backends.py b/test/registered/unit/layers/quantization/test_fp8_blockwise_linear_backends.py
+--- a/test/registered/unit/layers/quantization/test_fp8_blockwise_linear_backends.py
++++ b/test/registered/unit/layers/quantization/test_fp8_blockwise_linear_backends.py
+@@ -331,6 +331,39 @@
+             )
+             is_backend_supported.assert_called_once_with("cute-dsl", 107)
+ 
++    def test_small_shape_dequantizes_to_bf16(self):
++        """No MXFP8 dense kernel serves n < 128 or k < 128, so those layers are
++        dequantized to bf16 at load time and run as a plain bf16 GEMM. Deliberately
++        not SM-gated: this path is a bf16 F.linear, independent of the MXFP8
++        kernels' SM100/103 support."""
++        for n, k in [(24, 640), (640, 96)]:
++            with self.subTest(shape=(n, k)):
++                torch.manual_seed(7)
++                layer, w_dequant = self._build_layer(n, k)
++                layer.quant_method.process_weights_after_loading(layer)
++
++                self.assertTrue(getattr(layer, "dequantized_bf16", False))
++                self.assertEqual(layer.weight.dtype, torch.bfloat16)
++                self.assertIsNone(layer.weight_scale_inv)
++                self.assertTrue(torch.equal(layer.weight, w_dequant.to(torch.bfloat16)))
++
++                x = torch.randn((8, k), device="cuda", dtype=torch.bfloat16) / 10
++                out, _ = layer(x)
++                assert_output_close(
++                    self, out, x.float() @ w_dequant.T, rtol=5e-2, atol=1e-1
++                )
++
++    def test_large_shape_keeps_mxfp8_weight(self):
++        """The complement of the case above: a shape both dense kernels serve
++        keeps its MXFP8 weight and ue8m0 block scales."""
++        torch.manual_seed(7)
++        layer, _ = self._build_layer(256, 256)
++        layer.quant_method.process_weights_after_loading(layer)
++
++        self.assertFalse(getattr(layer, "dequantized_bf16", False))
++        self.assertEqual(layer.weight.dtype, torch.float8_e4m3fn)
++        self.assertIsNotNone(layer.weight_scale_inv)
++
+ 
+ def _build_block32_layer(n: int, k: int, keep_plain_weight_layout: bool = False):
+     quant_config = Fp8Config(
+diff --git a/test/registered/unit/layers/quantization/test_modelopt_nvfp4_csf.py b/test/registered/unit/layers/quantization/test_modelopt_nvfp4_csf.py
+new file mode 100644
+--- /dev/null
++++ b/test/registered/unit/layers/quantization/test_modelopt_nvfp4_csf.py
+@@ -0,0 +1,230 @@
++"""Unit tests for srt/layers/quantization/nvfp4_csf.py and its modelopt_mixed wiring."""
++
++import unittest
++from unittest.mock import Mock, patch
++
++import torch
++
++import sglang.srt.model_loader.loader as loader_mod
++from sglang.srt.layers.quantization.modelopt_quant import ModelOptMixedPrecisionConfig
++from sglang.srt.layers.quantization.nvfp4_csf import (
++    decode_csf_scales,
++    decode_csf_weight_scales,
++)
++from sglang.srt.model_loader.loader import DefaultModelLoader
++from sglang.test.ci.ci_register import register_cpu_ci
++from sglang.test.test_utils import CustomTestCase
++
++register_cpu_ci(est_time=5, suite="base-a-test-cpu")
++
++# The routed-expert prefix of FP4-Local's first layer, as quantized_layers keys it
++EXPERTS = "model.language_model.layers.0.mlp.experts"
++
++
++def _records(words: list[int]) -> torch.Tensor:
++    """A uint32 exception stream holding WORDS, each below 2**31."""
++    return torch.tensor(words, dtype=torch.int32).view(torch.uint32)
++
++
++def _encode(scale_bytes: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
++    """The CSF fixed and exception streams of a uint8 `[rows, columns]` scale matrix."""
++    rows, columns = scale_bytes.shape
++    raw = scale_bytes.to(torch.int64)
++    bases = raw.min(dim=1, keepdim=True).values.clamp(max=240)
++    offsets = raw - bases
++    is_exception = offsets > 15
++    offsets = torch.where(is_exception, 0, offsets)
++    packed = offsets[:, 0::2] | (offsets[:, 1::2] << 4)
++    fixed = torch.cat(
++        (bases.reshape(rows // 16, 16), packed.reshape(rows // 16, -1)), dim=1
++    ).to(torch.uint8)
++    positions = is_exception.reshape(-1).nonzero().reshape(-1)
++    words = (raw.reshape(-1)[positions] << 24) | positions
++    return fixed, words.to(torch.int32).view(torch.uint32)
++
++
++def _random_scales(rows: int, columns: int, exception_count: int) -> torch.Tensor:
++    """Positive E4M3 scale bytes inside one window, with EXCEPTION_COUNT outliers."""
++    generator = torch.Generator().manual_seed(rows * columns)
++    scale_bytes = torch.randint(
++        0x30, 0x40, (rows, columns), dtype=torch.uint8, generator=generator
++    )
++    outliers = torch.randperm(rows * columns, generator=generator)[:exception_count]
++    scale_bytes.view(-1)[outliers] = 0x7E
++    return scale_bytes
++
++
++def _fp4_local_like_config(**csf_overrides) -> ModelOptMixedPrecisionConfig:
++    """A config with one layer of each recipe FP4-Local's quantized_layers uses."""
++    csf_layer = {"quant_algo": "NVFP4", "group_size": 16}
++    csf_layer["weight_scale_encoding"] = "csf"
++    csf_layer.update(csf_overrides)
++    return ModelOptMixedPrecisionConfig.from_config(
++        {
++            "quant_algo": "MIXED_PRECISION",
++            "quantized_layers": {
++                EXPERTS: csf_layer,
++                "model.language_model.layers.0.self_attn.q_proj": {
++                    "quant_algo": "MXFP8",
++                    "group_size": 32,
++                },
++                "model.language_model.embed_tokens_per_layer": {
++                    "quant_algo": "NVFP4",
++                    "group_size": 16,
++                },
++                "mtp.layers.0.mlp.experts": {
++                    "quant_algo": "W4A16_NVFP4",
++                    "group_size": 16,
++                },
++            },
++        }
++    )
++
++
++class TestDecodeCsfScales(CustomTestCase):
++    def test_decodes_the_flashinfer_layout(self):
++        # One 16 x 4 slab: row r has base 0x30 + r, and offset byte 0x21 puts
++        # 1 in the even column (low nibble) and 2 in the odd one (high nibble).
++        bases = torch.arange(0x30, 0x40, dtype=torch.uint8)
++        nibbles = torch.tensor([0x21, 0x43], dtype=torch.uint8).repeat(16)
++        fixed = torch.cat((bases, nibbles)).reshape(1, 48)
++        # Position 1 * 4 + 2 (row 1, column 2) holds byte 0x7E.
++        exceptions = _records([(0x7E << 24) | 6])
++
++        scales = decode_csf_scales("layer", fixed, exceptions)
++
++        offsets = torch.tensor([1, 2, 3, 4], dtype=torch.uint8)
++        expected = bases.reshape(16, 1) + offsets
++        expected[1, 2] = 0x7E
++        self.assertEqual(scales.dtype, torch.float8_e4m3fn)
++        self.assertTrue(torch.equal(scales.view(torch.uint8), expected))
++
++    def test_round_trip_is_lossless(self):
++        # Flash-Next's gate/up and down scale shapes, plus a single slab.
++        shapes = ((640, 160, 64), (2560, 40, 64), (16, 4, 3))
++        for rows, columns, exception_count in shapes:
++            with self.subTest(rows=rows, columns=columns):
++                scale_bytes = _random_scales(rows, columns, exception_count)
++                fixed, exceptions = _encode(scale_bytes)
++                self.assertEqual(exceptions.numel(), exception_count)
++
++                scales = decode_csf_scales("layer", fixed, exceptions)
++
++                self.assertTrue(torch.equal(scales.view(torch.uint8), scale_bytes))
++
++    def test_malformed_streams_raise(self):
++        fixed, exceptions = _encode(_random_scales(32, 4, 0))
++        records = [(0x7E << 24) | position for position in (3, 9)]
++        bad_base = fixed.clone()
++        bad_base[0, 5] = 241
++        cases = {
++            "fixed dtype": (fixed.to(torch.int16), exceptions),
++            "fixed rank": (fixed.reshape(-1), exceptions),
++            "empty fixed": (fixed[:0], exceptions),
++            "slab width": (fixed[:, :47], exceptions),
++            "base above 240": (bad_base, exceptions),
++            "exceptions dtype": (fixed, exceptions.view(torch.int32)),
++            "unsorted": (fixed, _records(records[::-1])),
++            "duplicate": (fixed, _records(records[:1] * 2)),
++            "out of range": (fixed, _records([32 * 4])),
++        }
++        for case, (case_fixed, case_exceptions) in cases.items():
++            with self.subTest(case=case), self.assertRaisesRegex(ValueError, "layer"):
++                decode_csf_scales("layer", case_fixed, case_exceptions)
++
++
++class TestDecodeCsfWeightScales(CustomTestCase):
++    def test_stream_pairs_become_weight_scales(self):
++        scale_bytes = _random_scales(32, 4, 2)
++        fixed, exceptions = _encode(scale_bytes)
++        prefix = f"{EXPERTS}.7.down_proj"
++        weights = [
++            (f"{prefix}.weight", torch.zeros(1)),
++            (f"{prefix}.weight_scale.nvfp4_csf_exceptions", exceptions),
++            (f"{prefix}.weight_scale_2", torch.ones(1)),
++            (f"{prefix}.weight_scale.nvfp4_csf_fixed", fixed),
++        ]
++
++        decoded = list(
++            decode_csf_weight_scales(weights, scale_encoding_of=lambda _: "csf")
++        )
++
++        names = [name for name, _ in decoded]
++        self.assertEqual(
++            names,
++            [f"{prefix}.weight", f"{prefix}.weight_scale_2", f"{prefix}.weight_scale"],
++        )
++        self.assertTrue(torch.equal(decoded[2][1].view(torch.uint8), scale_bytes))
++
++    def test_unpaired_stream_raises(self):
++        fixed, _ = _encode(_random_scales(16, 4, 0))
++        weights = [("layer.weight_scale.nvfp4_csf_fixed", fixed)]
++
++        with self.assertRaisesRegex(ValueError, "no partner.*layer"):
++            list(decode_csf_weight_scales(weights, scale_encoding_of=lambda _: "csf"))
++
++    def test_pair_on_a_layer_not_marked_csf_raises(self):
++        fixed, exceptions = _encode(_random_scales(16, 4, 0))
++        weights = [
++            ("layer.weight_scale.nvfp4_csf_fixed", fixed),
++            ("layer.weight_scale.nvfp4_csf_exceptions", exceptions),
++        ]
++
++        with self.assertRaisesRegex(ValueError, "layer.*None"):
++            list(decode_csf_weight_scales(weights, scale_encoding_of=lambda _: None))
++
++
++class TestModelOptMixedPrecisionCsf(CustomTestCase):
++    def test_scale_encoding_resolves_per_expert_names(self):
++        config = _fp4_local_like_config()
++
++        self.assertTrue(config.has_csf_scales)
++        expected = {
++            f"{EXPERTS}.7.down_proj": "csf",
++            "model.layers.0.mlp.experts.7.gate_proj": "csf",
++            "model.language_model.layers.0.self_attn.q_proj": None,
++            "model.language_model.embed_tokens_per_layer": None,
++            "mtp.layers.0.mlp.experts.3.gate_proj": None,
++            "model.language_model.layers.1.mlp.experts.0.up_proj": None,
++        }
++        for prefix, encoding in expected.items():
++            with self.subTest(prefix=prefix):
++                self.assertEqual(config.scale_encoding_of(prefix), encoding)
++
++    def test_unsupported_recipes_raise(self):
++        cases = {
++            "unknown encoding": {"weight_scale_encoding": "zstd"},
++            "MXFP8 with csf": {"quant_algo": "MXFP8", "group_size": 32},
++            "group size 32": {"group_size": 32},
++        }
++        for case, overrides in cases.items():
++            with self.subTest(case=case), self.assertRaisesRegex(ValueError, EXPERTS):
++                _fp4_local_like_config(**overrides)
++
++    def test_loader_decodes_before_load_weights(self):
++        scale_bytes = _random_scales(16, 4, 1)
++        fixed, exceptions = _encode(scale_bytes)
++        prefix = f"{EXPERTS}.0.gate_proj"
++        loaded = {}
++        model = Mock(quant_config=_fp4_local_like_config())
++        model.load_weights.side_effect = lambda weights: loaded.update(weights)
++
++        with patch.object(loader_mod, "is_cuda_alike", return_value=False):
++            DefaultModelLoader.load_weights_only(
++                model,
++                iter(
++                    [
++                        (f"{prefix}.weight_scale.nvfp4_csf_fixed", fixed),
++                        (f"{prefix}.weight_scale.nvfp4_csf_exceptions", exceptions),
++                    ]
++                ),
++                torch.device("cpu"),
++            )
++
++        self.assertEqual(list(loaded), [f"{prefix}.weight_scale"])
++        decoded = loaded[f"{prefix}.weight_scale"]
++        self.assertTrue(torch.equal(decoded.view(torch.uint8), scale_bytes))
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/test/registered/unit/model_loader/test_default_model_loader.py b/test/registered/unit/model_loader/test_default_model_loader.py
+--- a/test/registered/unit/model_loader/test_default_model_loader.py
++++ b/test/registered/unit/model_loader/test_default_model_loader.py
+@@ -1,3 +1,6 @@
++import json
++import os
++import tempfile
+ import unittest
+ from contextlib import nullcontext
+ from types import SimpleNamespace
+@@ -6,6 +9,7 @@
+ import torch
+ 
+ import sglang.srt.model_loader.loader as loader_mod
++from sglang.srt.configs.load_config import LoadConfig
+ from sglang.srt.model_loader.loader import DefaultModelLoader
+ from sglang.test.ci.ci_register import register_cpu_ci
+ from sglang.test.test_utils import CustomTestCase
+@@ -129,6 +133,96 @@
+                     startup_prefetch_active=True,
+                 )
+ 
++    def test_prepare_weights_finds_shards_the_index_lists(self):
++        # Top-level shards keep the glob path; shards in tensors/ come from the
++        # index, and a stray subfolder file the index does not list stays out.
++        for shard_folder in ("", "tensors/"):
++            with (
++                self.subTest(shard_folder=shard_folder),
++                tempfile.TemporaryDirectory() as model_folder,
++            ):
++                shard_names = [
++                    f"{shard_folder}model-0000{i}-of-00002.safetensors" for i in (1, 2)
++                ]
++                for name in shard_names + ["extras/unlisted.safetensors"]:
++                    path = os.path.join(model_folder, name)
++                    os.makedirs(os.path.dirname(path), exist_ok=True)
++                    open(path, "w").close()
++                with open(
++                    os.path.join(model_folder, "model.safetensors.index.json"), "w"
++                ) as f:
++                    json.dump({"weight_map": dict(zip("ab", shard_names))}, f)
++                loader = object.__new__(DefaultModelLoader)
++                loader.load_config = LoadConfig()
++
++                with patch.object(loader_mod, "get_server_args", return_value=None):
++                    _, files, use_safetensors = loader._prepare_weights(
++                        model_folder, None, fall_back_to_pt=False
++                    )
++
++                self.assertTrue(use_safetensors)
++                expected = [os.path.join(model_folder, n) for n in shard_names]
++                self.assertEqual(files, expected)
++
++    def test_weight_name_filter_reads_only_the_shards_holding_kept_tensors(self):
++        # A draft sharing its target's checkpoint opens only the shards the index
++        # places its tensors in, and sees none of the target's tensors.
++        with tempfile.TemporaryDirectory() as model_folder:
++            weight_map = {
++                "mtp.fc.weight": "tensors/model-00001-of-00002.safetensors",
++                "model.layers.0.mlp.experts.0.weight": (
++                    "tensors/model-00001-of-00002.safetensors"
++                ),
++                "model.layers.1.mlp.experts.0.weight": (
++                    "tensors/model-00002-of-00002.safetensors"
++                ),
++            }
++            with open(
++                os.path.join(model_folder, "model.safetensors.index.json"), "w"
++            ) as f:
++                json.dump({"weight_map": weight_map}, f)
++            shard_files = [
++                os.path.join(model_folder, shard)
++                for shard in sorted(set(weight_map.values()))
++            ]
++            source = DefaultModelLoader.Source(
++                model_folder,
++                None,
++                weight_name_filter=lambda name: name.startswith("mtp."),
++            )
++            resolved = DefaultModelLoader.ResolvedSource(
++                source=source,
++                hf_folder=model_folder,
++                weight_files=tuple(shard_files),
++                use_safetensors=True,
++            )
++            opened_files = []
++
++            def first_shard_tensors(files, **_):
++                opened_files.extend(files)
++                return iter(
++                    [
++                        ("mtp.fc.weight", torch.zeros(1)),
++                        ("model.layers.0.mlp.experts.0.weight", torch.zeros(1)),
++                    ]
++                )
++
++            loader = DefaultModelLoader(LoadConfig(load_format="instanttensor"))
++            with patch.object(
++                loader_mod,
++                "instanttensor_weights_iterator",
++                side_effect=first_shard_tensors,
++            ):
++                names = [
++                    name
++                    for name, _ in loader._get_weights_iterator(
++                        source, resolved_source=resolved
++                    )
++                ]
++
++        self.assertEqual(opened_files, shard_files[:1])
++        self.assertEqual(names, ["mtp.fc.weight"])
++
+ 
+ if __name__ == "__main__":
+     unittest.main()
+diff --git a/test/registered/unit/model_loader/test_prefetch_checkpoints.py b/test/registered/unit/model_loader/test_prefetch_checkpoints.py
+--- a/test/registered/unit/model_loader/test_prefetch_checkpoints.py
++++ b/test/registered/unit/model_loader/test_prefetch_checkpoints.py
+@@ -255,6 +255,37 @@
+         self.assertEqual(loaded_paths, paths[:1])
+ 
+     @patch("torch.distributed.is_initialized", return_value=False)
++    def test_buffered_loader_reads_each_shard_before_mapping_it(self, _):
++        """A shard's views are created only after its file was read sequentially."""
++        events = []
++        real_safe_open = safetensors.safe_open
++
++        def record_open(path, *args, **kwargs):
++            events.append(("open", path))
++            return real_safe_open(path, *args, **kwargs)
++
++        with tempfile.TemporaryDirectory() as tmpdir:
++            paths = self._create_safetensors_files(tmpdir, num_shards=3)
++
++            with (
++                patch(
++                    "sglang.srt.model_loader.weight_utils._prefetch_checkpoint_file",
++                    side_effect=lambda path: events.append(("read", path)),
++                ),
++                patch("safetensors.safe_open", side_effect=record_open),
++            ):
++                list(
++                    buffered_multi_thread_safetensors_weights_iterator(
++                        paths, max_workers=1
++                    )
++                )
++
++            for path in paths:
++                self.assertLess(
++                    events.index(("read", path)), events.index(("open", path))
++                )
++
++    @patch("torch.distributed.is_initialized", return_value=False)
+     def test_buffered_loader_drops_cache_after_each_loaded_shard(self, _):
+         with tempfile.TemporaryDirectory() as tmpdir:
+             paths = self._create_safetensors_files(tmpdir, num_shards=3)
+diff --git a/test/registered/unit/model_loader/test_weight_utils.py b/test/registered/unit/model_loader/test_weight_utils.py
+--- a/test/registered/unit/model_loader/test_weight_utils.py
++++ b/test/registered/unit/model_loader/test_weight_utils.py
+@@ -12,7 +12,9 @@
+ 
+ import torch
+ 
++from sglang.srt.model_loader import weight_utils
+ from sglang.srt.model_loader.weight_utils import (
++    _find_local_hf_snapshot_dir_unlocked,
+     _load_pt_file,
+     filter_duplicate_safetensors_files,
+     initialize_dummy_weights,
+@@ -189,6 +191,27 @@
+                 self.assertCountEqual(result, expected)
+ 
+ 
++
++class TestFindLocalHfSnapshot(CustomTestCase):
++    def test_snapshot_with_shards_in_a_subfolder_is_reused(self):
++        with tempfile.TemporaryDirectory() as cache_dir:
++            repo_folder = os.path.join(cache_dir, "models--org--model")
++            snapshot = os.path.join(repo_folder, "snapshots", "abc123")
++            os.makedirs(os.path.join(repo_folder, "refs"))
++            with open(os.path.join(repo_folder, "refs", "main"), "w") as f:
++                f.write("abc123")
++            shard = "tensors/model-00001-of-00001.safetensors"
++            _touch(snapshot, shard)
++            _write_index(snapshot, {"w": shard})
++
++            with patch.object(weight_utils, "is_in_ci", return_value=False):
++                found = _find_local_hf_snapshot_dir_unlocked(
++                    "org/model", cache_dir, ["*.safetensors", "*.bin"]
++                )
++
++            self.assertEqual(found, snapshot)
++
++
+ class TestMaybeAddMtpSafetensors(CustomTestCase):
+     def test_remote_mtp_guards(self):
+         folder = "s3://bucket/model"

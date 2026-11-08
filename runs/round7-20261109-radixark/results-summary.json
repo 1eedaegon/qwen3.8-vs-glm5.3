@@ -1,0 +1,850 @@
+{
+  "schema_version": 1,
+  "at_utc": "2026-11-08T17:40:41.112976+00:00",
+  "status": "measurements_complete",
+  "screen": {
+    "status": "complete",
+    "protocol": "6 exact P512/O256/C1 timed requests per independent server, original two warmups, seed20261104; TTFT p50 nearest-rank within server; median across three server p50 values.",
+    "independent_restart_definition": "Each r1/r2/r3 folder is a separate server startup and release; each stored result.repeat is 1. Group by folder, never collapse equal result keys.",
+    "total_repeated_config_timed_requests": 36,
+    "groups": {
+      "sglang-fp4local-off-agent": {
+        "completed_restarts": 3,
+        "expected_restarts": 3,
+        "timed_requests": 18,
+        "median_of_restart_e2e_medians": 21.938376598999334,
+        "restart_e2e_median_range": [
+          21.907485722837073,
+          22.000230806782593
+        ],
+        "median_of_restart_ttft_p50_s": 0.366428560053464,
+        "restart_ttft_p50_range_s": [
+          0.3578439629636705,
+          0.36758403695421293
+        ],
+        "median_startup_s": 199.783559554955,
+        "minimum_lifecycle_available_gib": 6.987720489501953,
+        "fractions_by_restart": [
+          0.94,
+          0.94,
+          0.94
+        ],
+        "launch_consistency": "same config/case SHA and args; only original dynamic Nemo memory-fraction calculation may vary",
+        "restarts": [
+          {
+            "stage": "sglang-fp4local-off-agent-screen-r1",
+            "independent_restart_index": 1,
+            "stored_repeat": 1,
+            "result_path": "runs/round7-20261109-radixark/sglang-fp4local-off-agent-screen-r1/attempts/1794155889303679647-qwen-r7-sglang-fp4local-off--p512-o256-c1--r1/result.json",
+            "summary": {
+              "valid": true,
+              "requests": 6,
+              "output_tokens": 1536,
+              "aggregate_tps": 21.955948520809144,
+              "e2e_tps_median": 22.000230806782593,
+              "e2e_tps_min": 21.806678657037057,
+              "server_decode_tps_median": null,
+              "server_prefill_tps_median": null,
+              "ttft_p50_s": 0.3578439629636705,
+              "ttft_p95_s": 0.3586353809805587,
+              "latency_p95_s": 11.739522741001565,
+              "chunk_gap_p95_s": 0.045175881998147815,
+              "concurrency": 1,
+              "wall_s": 69.95826204202604
+            },
+            "startup_s": 201.7030548110488,
+            "minimum_available_bytes": 7503007744,
+            "fraction": 0.94,
+            "config_sha256": "26648780563a61a20504c284fb6b7cdce287ef01fc7245cf5f070e00e5031873",
+            "cases_sha256": "12641480fbe03c4dc41a8d8d031bec2d02a15888bd6d37fa48adeca277fdd92f",
+            "raw_sha256": {
+              "runs/round7-20261109-radixark/sglang-fp4local-off-agent-screen-r1/attempts/1794155889303679647-qwen-r7-sglang-fp4local-off--p512-o256-c1--r1/result.json": "32ecf501497ea70d8a8fa99aea03e189256d04807fb9693983e0ea604681cb43",
+              "runs/round7-20261109-radixark/sglang-fp4local-off-agent-screen-r1/attempts/1794155889303679647-qwen-r7-sglang-fp4local-off--p512-o256-c1--r1/launch.json": "6e556514446b32d0d6d6c74b81adac7e83cc30d982fe9d05c26861cdf0bc91e6",
+              "runs/round7-20261109-radixark/sglang-fp4local-off-agent-screen-r1/attempts/1794155889303679647-qwen-r7-sglang-fp4local-off--p512-o256-c1--r1/memory.jsonl": "a274f7a69de596f46758badadb89d0c9cbc04c669b78d685cd9d0e4006f8157c",
+              "runs/round7-20261109-radixark/sglang-fp4local-off-agent-screen-r1/attempts/1794155889303679647-qwen-r7-sglang-fp4local-off--p512-o256-c1--r1/server.log": "c4176e43cd67dbfd81afbf672d8cbdd2521d3f4b72ba4d3ee1d3e52d9b6e8d4d",
+              "runs/round7-20261109-radixark/sglang-fp4local-off-agent-screen-r1/manifest.json": "f3c512c71aad6727b4629287088ddc8f05e680a73034caf41b2d37fd3f7d9d1d",
+              "runs/round7-20261109-radixark/sglang-fp4local-off-agent-screen-r1/completion.json": "64f5848414afd0a2b1ee708f63717e387d3b5a1befdf860db84fe61deb754fe5"
+            }
+          },
+          {
+            "stage": "sglang-fp4local-off-agent-screen-r2",
+            "independent_restart_index": 2,
+            "stored_repeat": 1,
+            "result_path": "runs/round7-20261109-radixark/sglang-fp4local-off-agent-screen-r2/attempts/1794156666071139180-qwen-r7-sglang-fp4local-off--p512-o256-c1--r1/result.json",
+            "summary": {
+              "valid": true,
+              "requests": 6,
+              "output_tokens": 1536,
+              "aggregate_tps": 21.94604378395826,
+              "e2e_tps_median": 21.938376598999334,
+              "e2e_tps_min": 21.800619686085994,
+              "server_decode_tps_median": null,
+              "server_prefill_tps_median": null,
+              "ttft_p50_s": 0.36758403695421293,
+              "ttft_p95_s": 0.3678863060194999,
+              "latency_p95_s": 11.742785466019996,
+              "chunk_gap_p95_s": 0.04526066698599607,
+              "concurrency": 1,
+              "wall_s": 69.98983575904276
+            },
+            "startup_s": 199.783559554955,
+            "minimum_available_bytes": 7517270016,
+            "fraction": 0.94,
+            "config_sha256": "26648780563a61a20504c284fb6b7cdce287ef01fc7245cf5f070e00e5031873",
+            "cases_sha256": "12641480fbe03c4dc41a8d8d031bec2d02a15888bd6d37fa48adeca277fdd92f",
+            "raw_sha256": {
+              "runs/round7-20261109-radixark/sglang-fp4local-off-agent-screen-r2/attempts/1794156666071139180-qwen-r7-sglang-fp4local-off--p512-o256-c1--r1/result.json": "0dea219be036be4f95e63791ec08efffbfbf88075a8aec71837a2eaef7bf4873",
+              "runs/round7-20261109-radixark/sglang-fp4local-off-agent-screen-r2/attempts/1794156666071139180-qwen-r7-sglang-fp4local-off--p512-o256-c1--r1/launch.json": "6e556514446b32d0d6d6c74b81adac7e83cc30d982fe9d05c26861cdf0bc91e6",
+              "runs/round7-20261109-radixark/sglang-fp4local-off-agent-screen-r2/attempts/1794156666071139180-qwen-r7-sglang-fp4local-off--p512-o256-c1--r1/memory.jsonl": "8f58ee474132f8bc54c76a9fa44f3e9147108bd66e9eb8cbbdce509d7f01e910",
+              "runs/round7-20261109-radixark/sglang-fp4local-off-agent-screen-r2/attempts/1794156666071139180-qwen-r7-sglang-fp4local-off--p512-o256-c1--r1/server.log": "3a4c349c800d26852ff3e7af1cbb822c0369275540f7357312382f675df23279",
+              "runs/round7-20261109-radixark/sglang-fp4local-off-agent-screen-r2/manifest.json": "825be7b9d9ca594cf09c72e548c96fab89d5c525309fca3db6b9f636cdf00e01",
+              "runs/round7-20261109-radixark/sglang-fp4local-off-agent-screen-r2/completion.json": "64f5848414afd0a2b1ee708f63717e387d3b5a1befdf860db84fe61deb754fe5"
+            }
+          },
+          {
+            "stage": "sglang-fp4local-off-agent-screen-r3",
+            "independent_restart_index": 3,
+            "stored_repeat": 1,
+            "result_path": "runs/round7-20261109-radixark/sglang-fp4local-off-agent-screen-r3/attempts/1794157445024519328-qwen-r7-sglang-fp4local-off--p512-o256-c1--r1/result.json",
+            "summary": {
+              "valid": true,
+              "requests": 6,
+              "output_tokens": 1536,
+              "aggregate_tps": 21.893844942278623,
+              "e2e_tps_median": 21.907485722837073,
+              "e2e_tps_min": 21.728805539649407,
+              "server_decode_tps_median": null,
+              "server_prefill_tps_median": null,
+              "ttft_p50_s": 0.366428560053464,
+              "ttft_p95_s": 0.3700854050111957,
+              "latency_p95_s": 11.781595612003002,
+              "chunk_gap_p95_s": 0.04534295399207622,
+              "concurrency": 1,
+              "wall_s": 70.15670404396951
+            },
+            "startup_s": 198.77205172198592,
+            "minimum_available_bytes": 7546757120,
+            "fraction": 0.94,
+            "config_sha256": "26648780563a61a20504c284fb6b7cdce287ef01fc7245cf5f070e00e5031873",
+            "cases_sha256": "12641480fbe03c4dc41a8d8d031bec2d02a15888bd6d37fa48adeca277fdd92f",
+            "raw_sha256": {
+              "runs/round7-20261109-radixark/sglang-fp4local-off-agent-screen-r3/attempts/1794157445024519328-qwen-r7-sglang-fp4local-off--p512-o256-c1--r1/result.json": "80460add0ff72a265bd06cbd7d724637663e96a68a685c2dfa23e8b845a701c5",
+              "runs/round7-20261109-radixark/sglang-fp4local-off-agent-screen-r3/attempts/1794157445024519328-qwen-r7-sglang-fp4local-off--p512-o256-c1--r1/launch.json": "6e556514446b32d0d6d6c74b81adac7e83cc30d982fe9d05c26861cdf0bc91e6",
+              "runs/round7-20261109-radixark/sglang-fp4local-off-agent-screen-r3/attempts/1794157445024519328-qwen-r7-sglang-fp4local-off--p512-o256-c1--r1/memory.jsonl": "7569aec1191b69865088c96b3271ebf8183bc9acb2b723cac0c36434fdeb5a6a",
+              "runs/round7-20261109-radixark/sglang-fp4local-off-agent-screen-r3/attempts/1794157445024519328-qwen-r7-sglang-fp4local-off--p512-o256-c1--r1/server.log": "d51b5894d9b215cc21377966dbcec95e46b8f8dd13ff34e31b1c28fbce418165",
+              "runs/round7-20261109-radixark/sglang-fp4local-off-agent-screen-r3/manifest.json": "52b0341e94f0ef648440f6b230fdffcdddba82eaf057003d887c676c23a328bd",
+              "runs/round7-20261109-radixark/sglang-fp4local-off-agent-screen-r3/completion.json": "64f5848414afd0a2b1ee708f63717e387d3b5a1befdf860db84fe61deb754fe5"
+            }
+          }
+        ]
+      },
+      "nemoclaw-fp8hybrid-off": {
+        "completed_restarts": 3,
+        "expected_restarts": 3,
+        "timed_requests": 18,
+        "median_of_restart_e2e_medians": 18.51274501150692,
+        "restart_e2e_median_range": [
+          18.419031336817312,
+          18.560705490192326
+        ],
+        "median_of_restart_ttft_p50_s": 0.49796077399514616,
+        "restart_ttft_p50_range_s": [
+          0.49627523601520807,
+          0.4987849459866993
+        ],
+        "median_startup_s": 268.2890802070033,
+        "minimum_lifecycle_available_gib": 9.317146301269531,
+        "fractions_by_restart": [
+          0.846,
+          0.844,
+          0.846
+        ],
+        "launch_consistency": "same config/case SHA and args; only original dynamic Nemo memory-fraction calculation may vary",
+        "restarts": [
+          {
+            "stage": "nemoclaw-fp8hybrid-off-screen-r1",
+            "independent_restart_index": 1,
+            "stored_repeat": 1,
+            "result_path": "runs/round7-20261109-radixark/nemoclaw-fp8hybrid-off-screen-r1/attempts/1794155240647195405-qwen-r7-nemoclaw-fp8hybrid-off--p512-o256-c1--r1/result.json",
+            "summary": {
+              "valid": true,
+              "requests": 6,
+              "output_tokens": 1536,
+              "aggregate_tps": 18.52008092260517,
+              "e2e_tps_median": 18.560705490192326,
+              "e2e_tps_min": 18.464976765806362,
+              "server_decode_tps_median": null,
+              "server_prefill_tps_median": null,
+              "ttft_p50_s": 0.4987849459866993,
+              "ttft_p95_s": 0.5038923820247874,
+              "latency_p95_s": 13.864084599015769,
+              "chunk_gap_p95_s": 0.05497106601251289,
+              "concurrency": 1,
+              "wall_s": 82.93700261996128
+            },
+            "startup_s": 372.74407526804134,
+            "minimum_available_bytes": 10004209664,
+            "fraction": 0.846,
+            "config_sha256": "3c382d99978bd05cc8765f1bf95ea357f21f208abcc4ed48b12861820b8ece80",
+            "cases_sha256": "33c3bc49001db7be1d01a9887fced3238c34165eeb73c3db82f1c8d9170af1bf",
+            "raw_sha256": {
+              "runs/round7-20261109-radixark/nemoclaw-fp8hybrid-off-screen-r1/attempts/1794155240647195405-qwen-r7-nemoclaw-fp8hybrid-off--p512-o256-c1--r1/result.json": "8134a56bda312d0f2952ca04140885f1be88970dd62639c5466c330571db3541",
+              "runs/round7-20261109-radixark/nemoclaw-fp8hybrid-off-screen-r1/attempts/1794155240647195405-qwen-r7-nemoclaw-fp8hybrid-off--p512-o256-c1--r1/launch.json": "6c27eb824f993bb4b56c8b338e73bc4cffaa4e2bedec3b3a3ef4311eb59cbab2",
+              "runs/round7-20261109-radixark/nemoclaw-fp8hybrid-off-screen-r1/attempts/1794155240647195405-qwen-r7-nemoclaw-fp8hybrid-off--p512-o256-c1--r1/memory.jsonl": "3a6a84446e9fc6085c80bbc7bb6c15ae518f3189d6870acbd218c1d7bb1abe8d",
+              "runs/round7-20261109-radixark/nemoclaw-fp8hybrid-off-screen-r1/attempts/1794155240647195405-qwen-r7-nemoclaw-fp8hybrid-off--p512-o256-c1--r1/server.log": "c464fa193dfa7f522a5989be88dde77f1b183dd42a9b090cffa0101ab714b670",
+              "runs/round7-20261109-radixark/nemoclaw-fp8hybrid-off-screen-r1/manifest.json": "dd8bec13e0ec2bbc7e5a8823fa3cc9479c771201f7b83f3d34251e96d063175f",
+              "runs/round7-20261109-radixark/nemoclaw-fp8hybrid-off-screen-r1/completion.json": "64f5848414afd0a2b1ee708f63717e387d3b5a1befdf860db84fe61deb754fe5"
+            }
+          },
+          {
+            "stage": "nemoclaw-fp8hybrid-off-screen-r2",
+            "independent_restart_index": 2,
+            "stored_repeat": 1,
+            "result_path": "runs/round7-20261109-radixark/nemoclaw-fp8hybrid-off-screen-r2/attempts/1794156237270483901-qwen-r7-nemoclaw-fp8hybrid-off--p512-o256-c1--r1/result.json",
+            "summary": {
+              "valid": true,
+              "requests": 6,
+              "output_tokens": 1536,
+              "aggregate_tps": 18.40668015459851,
+              "e2e_tps_median": 18.419031336817312,
+              "e2e_tps_min": 18.38845900314335,
+              "server_decode_tps_median": null,
+              "server_prefill_tps_median": null,
+              "ttft_p50_s": 0.49796077399514616,
+              "ttft_p95_s": 0.5062865469953977,
+              "latency_p95_s": 13.921775606984738,
+              "chunk_gap_p95_s": 0.05539549398235977,
+              "concurrency": 1,
+              "wall_s": 83.44796492898604
+            },
+            "startup_s": 268.2890802070033,
+            "minimum_available_bytes": 10424373248,
+            "fraction": 0.844,
+            "config_sha256": "3c382d99978bd05cc8765f1bf95ea357f21f208abcc4ed48b12861820b8ece80",
+            "cases_sha256": "33c3bc49001db7be1d01a9887fced3238c34165eeb73c3db82f1c8d9170af1bf",
+            "raw_sha256": {
+              "runs/round7-20261109-radixark/nemoclaw-fp8hybrid-off-screen-r2/attempts/1794156237270483901-qwen-r7-nemoclaw-fp8hybrid-off--p512-o256-c1--r1/result.json": "071cb618991ead1488d61a87b997f77c4e00e1cb883ab65523cf3d8ed7a4d644",
+              "runs/round7-20261109-radixark/nemoclaw-fp8hybrid-off-screen-r2/attempts/1794156237270483901-qwen-r7-nemoclaw-fp8hybrid-off--p512-o256-c1--r1/launch.json": "532a88e2fa9bff6a06feb8094cf41e6d8f6265b0671f293aa94d95ad1e7a3c56",
+              "runs/round7-20261109-radixark/nemoclaw-fp8hybrid-off-screen-r2/attempts/1794156237270483901-qwen-r7-nemoclaw-fp8hybrid-off--p512-o256-c1--r1/memory.jsonl": "5f5751edd91636fb47591e47ff09ebe16b76e14476b64ce7842041b8129e941f",
+              "runs/round7-20261109-radixark/nemoclaw-fp8hybrid-off-screen-r2/attempts/1794156237270483901-qwen-r7-nemoclaw-fp8hybrid-off--p512-o256-c1--r1/server.log": "70598e11515415192c7278fd3826356c83e24ba1c5a4611a7e43a40b92e7bbab",
+              "runs/round7-20261109-radixark/nemoclaw-fp8hybrid-off-screen-r2/manifest.json": "a91bd9cf29fb2f7da55dfbdc0901ef2960acbc91cde2c076bcf00199e6577ec6",
+              "runs/round7-20261109-radixark/nemoclaw-fp8hybrid-off-screen-r2/completion.json": "64f5848414afd0a2b1ee708f63717e387d3b5a1befdf860db84fe61deb754fe5"
+            }
+          },
+          {
+            "stage": "nemoclaw-fp8hybrid-off-screen-r3",
+            "independent_restart_index": 3,
+            "stored_repeat": 1,
+            "result_path": "runs/round7-20261109-radixark/nemoclaw-fp8hybrid-off-screen-r3/attempts/1794157030528136171-qwen-r7-nemoclaw-fp8hybrid-off--p512-o256-c1--r1/result.json",
+            "summary": {
+              "valid": true,
+              "requests": 6,
+              "output_tokens": 1536,
+              "aggregate_tps": 18.495364511426786,
+              "e2e_tps_median": 18.51274501150692,
+              "e2e_tps_min": 18.45379988764488,
+              "server_decode_tps_median": null,
+              "server_prefill_tps_median": null,
+              "ttft_p50_s": 0.49627523601520807,
+              "ttft_p95_s": 0.5018196169985458,
+              "latency_p95_s": 13.872481632977724,
+              "chunk_gap_p95_s": 0.05492496502120048,
+              "concurrency": 1,
+              "wall_s": 83.04783607000718
+            },
+            "startup_s": 263.2686373790493,
+            "minimum_available_bytes": 10509869056,
+            "fraction": 0.846,
+            "config_sha256": "3c382d99978bd05cc8765f1bf95ea357f21f208abcc4ed48b12861820b8ece80",
+            "cases_sha256": "33c3bc49001db7be1d01a9887fced3238c34165eeb73c3db82f1c8d9170af1bf",
+            "raw_sha256": {
+              "runs/round7-20261109-radixark/nemoclaw-fp8hybrid-off-screen-r3/attempts/1794157030528136171-qwen-r7-nemoclaw-fp8hybrid-off--p512-o256-c1--r1/result.json": "46a1c5a0df136ffc026d4d1c77b0b6375f5abea9f5973462e12f5d18a7b15474",
+              "runs/round7-20261109-radixark/nemoclaw-fp8hybrid-off-screen-r3/attempts/1794157030528136171-qwen-r7-nemoclaw-fp8hybrid-off--p512-o256-c1--r1/launch.json": "6c27eb824f993bb4b56c8b338e73bc4cffaa4e2bedec3b3a3ef4311eb59cbab2",
+              "runs/round7-20261109-radixark/nemoclaw-fp8hybrid-off-screen-r3/attempts/1794157030528136171-qwen-r7-nemoclaw-fp8hybrid-off--p512-o256-c1--r1/memory.jsonl": "1429fd6890caa7ac04b020e217a45854d7b8a73b2d38ca9ef35e8ee8b48d6bfe",
+              "runs/round7-20261109-radixark/nemoclaw-fp8hybrid-off-screen-r3/attempts/1794157030528136171-qwen-r7-nemoclaw-fp8hybrid-off--p512-o256-c1--r1/server.log": "72f3372c57e358606a34f9a47532e37e30b5b892524c3598340bd4dfbc7585df",
+              "runs/round7-20261109-radixark/nemoclaw-fp8hybrid-off-screen-r3/manifest.json": "b693a99324eab81121800ed2030be46bdfd2808f54092f948481df61512733f9",
+              "runs/round7-20261109-radixark/nemoclaw-fp8hybrid-off-screen-r3/completion.json": "64f5848414afd0a2b1ee708f63717e387d3b5a1befdf860db84fe61deb754fe5"
+            }
+          }
+        ]
+      }
+    },
+    "comparison": {
+      "sglang_over_nemoclaw_off_e2e_ratio": 1.1850417960903774,
+      "sglang_vs_nemoclaw_off_e2e_percent": 18.50417960903774,
+      "sglang_vs_nemoclaw_off_ttft_percent": -26.414171720072922,
+      "scope": "Observed complete target-only configurations with different checkpoint representations, PLE placement, graph, kernel and cache policies; not an engine-only speedup or quality equivalence."
+    },
+    "single_run_references": {
+      "sglang-fp4local-off-native-allocator": {
+        "independent_restarts": 1,
+        "timed_requests": 6,
+        "scope": "Single reference run; excluded from repeated target-only medians.",
+        "e2e_tps_median": 22.09649811432677,
+        "ttft_p50_s": 0.33537382795475423,
+        "startup_s": 262.8790763390134,
+        "result_path": "runs/round7-20261109-radixark/sglang-fp4local-off-native-allocator-screen-r1/attempts/1794154609257116669-qwen-r7-sglang-fp4local-off--p512-o256-c1--r1/result.json",
+        "raw_sha256": {
+          "runs/round7-20261109-radixark/sglang-fp4local-off-native-allocator-screen-r1/attempts/1794154609257116669-qwen-r7-sglang-fp4local-off--p512-o256-c1--r1/result.json": "009d9559195e338d5ed75e6163dc8696a3d8103ecdcd554f96c91319f4112c34",
+          "runs/round7-20261109-radixark/sglang-fp4local-off-native-allocator-screen-r1/attempts/1794154609257116669-qwen-r7-sglang-fp4local-off--p512-o256-c1--r1/launch.json": "cad6712311042fb448565b3a741652c61bd3a1ea1f3fa919057dbe440176c5c1",
+          "runs/round7-20261109-radixark/sglang-fp4local-off-native-allocator-screen-r1/attempts/1794154609257116669-qwen-r7-sglang-fp4local-off--p512-o256-c1--r1/memory.jsonl": "337e99e4aa08ec9b1bcaab838008222a54ec988bb9fe22450faf53bbae46daee",
+          "runs/round7-20261109-radixark/sglang-fp4local-off-native-allocator-screen-r1/attempts/1794154609257116669-qwen-r7-sglang-fp4local-off--p512-o256-c1--r1/server.log": "c289396b52fdd7a454c04541023e146dcd63c0e31c5e8a3a7faa778a11caba34",
+          "runs/round7-20261109-radixark/sglang-fp4local-off-native-allocator-screen-r1/manifest.json": "9ebf565b6ee9f02ec388a43f20bce13060824b7994bf6f0e4e29c4735010d2f5",
+          "runs/round7-20261109-radixark/sglang-fp4local-off-native-allocator-screen-r1/completion.json": "64f5848414afd0a2b1ee708f63717e387d3b5a1befdf860db84fe61deb754fe5"
+        }
+      },
+      "nemoclaw-fp8hybrid-mtp4": {
+        "independent_restarts": 1,
+        "timed_requests": 6,
+        "scope": "Single reference run; excluded from repeated target-only medians.",
+        "e2e_tps_median": 36.579827594446556,
+        "ttft_p50_s": 0.5589108929852955,
+        "startup_s": 310.6895686490461,
+        "result_path": "runs/round7-20261109-radixark/nemoclaw-fp8hybrid-mtp4-screen-r1/attempts/1794152745380915219-qwen-r7-nemoclaw-fp8hybrid-mtp4--p512-o256-c1--r1/result.json",
+        "raw_sha256": {
+          "runs/round7-20261109-radixark/nemoclaw-fp8hybrid-mtp4-screen-r1/attempts/1794152745380915219-qwen-r7-nemoclaw-fp8hybrid-mtp4--p512-o256-c1--r1/result.json": "35c59c8aec4425371e9ae1351b90a86efd899f27e960a0bed2710670bcf60b91",
+          "runs/round7-20261109-radixark/nemoclaw-fp8hybrid-mtp4-screen-r1/attempts/1794152745380915219-qwen-r7-nemoclaw-fp8hybrid-mtp4--p512-o256-c1--r1/launch.json": "b857d1b490c414f0b5e2e610e724b5de712584e1a7e16a63152b96515ab79b61",
+          "runs/round7-20261109-radixark/nemoclaw-fp8hybrid-mtp4-screen-r1/attempts/1794152745380915219-qwen-r7-nemoclaw-fp8hybrid-mtp4--p512-o256-c1--r1/memory.jsonl": "5d7f26242b78a379e7192966e3399f51eff41353f734075d727a10881ca5650b",
+          "runs/round7-20261109-radixark/nemoclaw-fp8hybrid-mtp4-screen-r1/attempts/1794152745380915219-qwen-r7-nemoclaw-fp8hybrid-mtp4--p512-o256-c1--r1/server.log": "1f046ba5cdd4142e594bb542afc4db79b1a8c6d69482dfb6db007309f27e55c1",
+          "runs/round7-20261109-radixark/nemoclaw-fp8hybrid-mtp4-screen-r1/manifest.json": "5f6d9a5f3b5b289c92a21327a0d1282e6dcc4aabeae0233f56152e379139cfd4",
+          "runs/round7-20261109-radixark/nemoclaw-fp8hybrid-mtp4-screen-r1/completion.json": "64f5848414afd0a2b1ee708f63717e387d3b5a1befdf860db84fe61deb754fe5"
+        }
+      }
+    },
+    "full_source_audit": {
+      "path": "runs/round7-20261109-radixark/analysis/r7-target-only-screen-source-audit.json",
+      "sha256": "453d47082e738e95a48bbde76d3cdcbf3a804b5b08ec36a794d80d94f97114df"
+    },
+    "output_text_reproducibility": {
+      "sglang-fp4local-off-agent": {
+        "slots_compared": 6,
+        "all_three_identical_slots": 0,
+        "all_rows_exact_p512_o256": true,
+        "slot_comparison": [
+          {
+            "timed_request_index": 1,
+            "sha256_by_restart": [
+              "7ea1b9d96b050625d4416abe4e50f39e9918106d240f1949a8e66398a936c436",
+              "2dc527a8f0c3b88da08dff187588c282a02debc77ce4984a1c2cdd7e72ca4ba2",
+              "4dee1b6fe56245f26101f773abc8431210a354b3e5b16bbfa3b29288efc0f12e"
+            ],
+            "distinct_hashes": 3,
+            "identical_all_three": false
+          },
+          {
+            "timed_request_index": 2,
+            "sha256_by_restart": [
+              "59250005b6ee879c841abee7104cf408180868942951f7c935c294eb826599a3",
+              "43989884f7dc922d371fd5a8e7f466fed199424b0dfe968b52d56f0de0018355",
+              "83f2133d7b186c6c148c7d169c6ae214d2063e69c4be557c73553e33b845938a"
+            ],
+            "distinct_hashes": 3,
+            "identical_all_three": false
+          },
+          {
+            "timed_request_index": 3,
+            "sha256_by_restart": [
+              "5c4a13d4fb5eb785634f57f0fb5ee864d589e1058a6c4c4256cbf8d04226dfa1",
+              "bffd4bc271878146ac09fa4982a28df06e53df6c4dd3c148594d7de438b3d3fa",
+              "f9cb41b655b416ab3ee0658fb50170db0d83c0aa692e6414d9c2600d68ff76ab"
+            ],
+            "distinct_hashes": 3,
+            "identical_all_three": false
+          },
+          {
+            "timed_request_index": 4,
+            "sha256_by_restart": [
+              "81ce9744e2cc5d081b1e30a996f47abf3ea7b7b0f38fc629fd9667a70a571119",
+              "e2b8086b2f4f8551366ad6f05727e5ae1c94112a452764429c24d409d3188613",
+              "2d16f0a432f813ec701131cb11c1eed02e0c535a5e7ae185d1816a53512e71ae"
+            ],
+            "distinct_hashes": 3,
+            "identical_all_three": false
+          },
+          {
+            "timed_request_index": 5,
+            "sha256_by_restart": [
+              "16b0e14ecfd76cb6853c783108cacdaa34b0950f04e44543789fa3ef6120b133",
+              "b23aa71998c677151298f70596b5165c50239b1ce5761d6c93c635cabb22391d",
+              "2509f3b967adfe200ce77f024a258000e8c98b08cfd2939c78552b77f324d821"
+            ],
+            "distinct_hashes": 3,
+            "identical_all_three": false
+          },
+          {
+            "timed_request_index": 6,
+            "sha256_by_restart": [
+              "729f3854ffd8aeee6021e9e751efaae2a9f067a4f233c74f98cbdb716242f098",
+              "7c4df377c6f802bf35d26cb237023febe57358737cd587aa4e3569512cf66b81",
+              "d95a10c01eea4e04c04f601f705fc89dd935992229536b1ff21769f759d2344f"
+            ],
+            "distinct_hashes": 3,
+            "identical_all_three": false
+          }
+        ]
+      },
+      "nemoclaw-fp8hybrid-off": {
+        "slots_compared": 6,
+        "all_three_identical_slots": 6,
+        "all_rows_exact_p512_o256": true,
+        "slot_comparison": [
+          {
+            "timed_request_index": 1,
+            "sha256_by_restart": [
+              "930f945ba1a1a4a2a6d98a6323cc02e4ca0137462e57b2ca7fc535ab9ab2c483",
+              "930f945ba1a1a4a2a6d98a6323cc02e4ca0137462e57b2ca7fc535ab9ab2c483",
+              "930f945ba1a1a4a2a6d98a6323cc02e4ca0137462e57b2ca7fc535ab9ab2c483"
+            ],
+            "distinct_hashes": 1,
+            "identical_all_three": true
+          },
+          {
+            "timed_request_index": 2,
+            "sha256_by_restart": [
+              "329a3b92a751cd68abc3e530d28454547edeb1043690f38d9cf9ee6614bf7d09",
+              "329a3b92a751cd68abc3e530d28454547edeb1043690f38d9cf9ee6614bf7d09",
+              "329a3b92a751cd68abc3e530d28454547edeb1043690f38d9cf9ee6614bf7d09"
+            ],
+            "distinct_hashes": 1,
+            "identical_all_three": true
+          },
+          {
+            "timed_request_index": 3,
+            "sha256_by_restart": [
+              "ce8ef4b3aa54d27e95146e8673d1563dfac1ba2370bd9a5d9b6a7f504116cca8",
+              "ce8ef4b3aa54d27e95146e8673d1563dfac1ba2370bd9a5d9b6a7f504116cca8",
+              "ce8ef4b3aa54d27e95146e8673d1563dfac1ba2370bd9a5d9b6a7f504116cca8"
+            ],
+            "distinct_hashes": 1,
+            "identical_all_three": true
+          },
+          {
+            "timed_request_index": 4,
+            "sha256_by_restart": [
+              "372bc03ae8be5a399378668f0c0f7b94f98a4437441d5d8c1acb670efb263b8a",
+              "372bc03ae8be5a399378668f0c0f7b94f98a4437441d5d8c1acb670efb263b8a",
+              "372bc03ae8be5a399378668f0c0f7b94f98a4437441d5d8c1acb670efb263b8a"
+            ],
+            "distinct_hashes": 1,
+            "identical_all_three": true
+          },
+          {
+            "timed_request_index": 5,
+            "sha256_by_restart": [
+              "ab72b1ba043b6c80c9934133a80c22784f19dcaab0da388b276e080366e2a61d",
+              "ab72b1ba043b6c80c9934133a80c22784f19dcaab0da388b276e080366e2a61d",
+              "ab72b1ba043b6c80c9934133a80c22784f19dcaab0da388b276e080366e2a61d"
+            ],
+            "distinct_hashes": 1,
+            "identical_all_three": true
+          },
+          {
+            "timed_request_index": 6,
+            "sha256_by_restart": [
+              "80143ccdd777ec8710a9adcf163664f525bc74c83e26363cf62c78633fb6073c",
+              "80143ccdd777ec8710a9adcf163664f525bc74c83e26363cf62c78633fb6073c",
+              "80143ccdd777ec8710a9adcf163664f525bc74c83e26363cf62c78633fb6073c"
+            ],
+            "distinct_hashes": 1,
+            "identical_all_three": true
+          }
+        ]
+      },
+      "method": {
+        "field": "requests[].text_sha256",
+        "source": "thorbench/engines.py:219-249",
+        "source_sha256": "9312bb90c67bdfb68c24c229f673829a0eb3c3cb21e044d06f30edb1bd484857",
+        "hash_definition": "SHA256 of UTF-8 concatenation of all streamed choices[0].text, before 512-character preview truncation; not a preview hash. Raw full text is not stored, so this is comparison of hashes emitted by the pinned client, not independent recomputation of full response text.",
+        "request_definition": "Same fixed seed20261104 and temperature0 with deterministic salted token prompt sequence; warmups2 precede six timed slots.",
+        "scope": "Observed SG text hashes differ across all three restarts for every slot; Nemo target-only hashes match for every slot. This does not establish the cause, a TileLang-warning link, quality failure, or output-token-ID equivalence."
+      }
+    }
+  },
+  "coding": {
+    "status": "complete",
+    "planned_profiles": [
+      "sglang-fp4local-off-agent",
+      "nemoclaw-fp8hybrid-off"
+    ],
+    "tasks_per_profile": 3,
+    "context": 16384,
+    "concurrency": 1,
+    "quality_passed": true,
+    "profiles": {
+      "sglang-fp4local-off-agent": {
+        "status": "verified",
+        "result_path": "runs/round7-20261109-radixark/sglang-fp4local-off-agent-coding/attempts/1794157793192078483-qwen-r7-sglang-fp4local-off--coding-c1-context16384--r1/result.json",
+        "summary": {
+          "execution_complete": true,
+          "quality_passed": true,
+          "task_count": 3,
+          "expected_tasks": 3,
+          "passed_tasks": 3,
+          "interrupted": false,
+          "model_requests": 13,
+          "prompt_tokens": 13921,
+          "completion_tokens": 1599,
+          "elapsed_s": 102.55718357797014
+        },
+        "startup_s": 200.55785003100755,
+        "actual_tool_calls": {
+          "read_file": 7,
+          "write_file": 4,
+          "run_tests": 3
+        },
+        "raw_finish_reasons": {
+          "tool_calls": 10,
+          "stop": 3
+        },
+        "public_tests_passed": 12,
+        "hidden_tests_passed": 15,
+        "release": {
+          "available_bytes": 124105912320,
+          "baseline_bytes": 124161351680,
+          "forced_container_removal": [],
+          "driver_held_bytes": 1690877952
+        },
+        "observed_request_sizes": {
+          "configured_context": 16384,
+          "max_prompt_tokens": 1701,
+          "max_prompt_plus_completion_tokens": 1935,
+          "scope": "Short actual requests under a 16K configured limit, not full-16K capacity stress validation."
+        },
+        "inference_jit_log_lines": [
+          {
+            "line": 257,
+            "text": "2026-11-08 17:13:17  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:129): TileLang begins to compile kernel `kernel` with `out_idx=None`"
+          },
+          {
+            "line": 258,
+            "text": "2026-11-08 17:13:23  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang completes to compile kernel `kernel`"
+          },
+          {
+            "line": 259,
+            "text": "2026-11-08 17:13:36  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:129): TileLang begins to compile kernel `kernel` with `out_idx=None`"
+          },
+          {
+            "line": 260,
+            "text": "2026-11-08 17:13:43  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang completes to compile kernel `kernel`"
+          }
+        ],
+        "warnings": {
+          "tilelang_data_race_count": 2,
+          "log_lines": [
+            {
+              "line": 139,
+              "text": "[17:13:17] : Warning: Data race detected: `Logits(row_base + qi, column)`is written by multiple threads in loop (n,), Example:"
+            },
+            {
+              "line": 169,
+              "text": "[17:13:37] : Warning: Data race detected: `Logits(row_base + qi, column)`is written by multiple threads in loop (n,), Example:"
+            }
+          ],
+          "review": "audits/sglang-tilelang-warning-review.json",
+          "interpretation": "Origin under review; successful tasks do not prove harmlessness or global kernel correctness. General deployment recommendation remains withheld."
+        }
+      },
+      "nemoclaw-fp8hybrid-off": {
+        "status": "verified",
+        "result_path": "runs/round7-20261109-radixark/nemoclaw-fp8hybrid-off-coding/attempts/1794158143363914387-qwen-r7-nemoclaw-fp8hybrid-off-coding--coding-c1-context16384--r1/result.json",
+        "summary": {
+          "execution_complete": true,
+          "quality_passed": true,
+          "task_count": 3,
+          "expected_tasks": 3,
+          "passed_tasks": 3,
+          "interrupted": false,
+          "model_requests": 12,
+          "prompt_tokens": 12439,
+          "completion_tokens": 1565,
+          "elapsed_s": 98.33970453799702
+        },
+        "startup_s": 372.846679869981,
+        "actual_tool_calls": {
+          "read_file": 7,
+          "write_file": 4,
+          "run_tests": 3
+        },
+        "raw_finish_reasons": {
+          "tool_calls": 9,
+          "stop": 3
+        },
+        "public_tests_passed": 12,
+        "hidden_tests_passed": 15,
+        "release": {
+          "available_bytes": 124205600768,
+          "baseline_bytes": 124144971776,
+          "forced_container_removal": [],
+          "driver_held_bytes": 1625370624
+        },
+        "observed_request_sizes": {
+          "configured_context": 16384,
+          "max_prompt_tokens": 1692,
+          "max_prompt_plus_completion_tokens": 1926,
+          "scope": "Short actual requests under a 16K configured limit, not full-16K capacity stress validation."
+        },
+        "inference_jit_log_lines": [
+          {
+            "line": 579,
+            "text": "(EngineCore pid=126) WARNING 11-08 17:22:01 [jit_monitor.py:141] Triton kernel JIT compilation during inference: _qsa_mqa_paged_kernel. This causes a latency spike; consider extending warmup to cover this shape/config."
+          },
+          {
+            "line": 580,
+            "text": "(EngineCore pid=126) WARNING 11-08 17:22:02 [jit_monitor.py:141] Triton kernel JIT compilation during inference: _qsa_sparse_paged_gqa_splitk_kernel. This causes a latency spike; consider extending warmup to cover this shape/config."
+          },
+          {
+            "line": 584,
+            "text": "(EngineCore pid=126) WARNING 11-08 17:22:16 [jit_monitor.py:141] Triton kernel JIT compilation during inference: _qsa_merge_splitk_kernel. This causes a latency spike; consider extending warmup to cover this shape/config."
+          },
+          {
+            "line": 590,
+            "text": "(EngineCore pid=126) WARNING 11-08 17:22:27 [jit_monitor.py:141] Triton kernel JIT compilation during inference: _expand_qsa_indices_kernel. This causes a latency spike; consider extending warmup to cover this shape/config."
+          }
+        ]
+      }
+    },
+    "source_audit": {
+      "path": "runs/round7-20261109-radixark/analysis/r7-coding-source-audit.json",
+      "sha256": "6cdcd35f13ec5b65f694d734f89deeefc517102678629db730041216a1142eac"
+    },
+    "comparison": {
+      "sglang_vs_nemoclaw_off_suite_elapsed_percent": 4.288683863539111,
+      "scope": "One suite per configuration; different API request counts, token counts, checkpoint representations and prefix-cache policies; inference-time JIT observed in both. Not an engine-only or equal-workload speed claim.",
+      "input_tokens": [
+        13921,
+        12439
+      ],
+      "output_tokens": [
+        1599,
+        1565
+      ],
+      "api_requests": [
+        13,
+        12
+      ],
+      "order": "SGLang, Nemo off",
+      "quality": "Both three tasks pass; public12/12 and hidden15/15 each."
+    }
+  },
+  "chat": {
+    "status": "complete",
+    "profile": "sglang-fp4local-off-agent",
+    "requests": 32,
+    "independent_server_restarts": 1,
+    "configured_context": 4096,
+    "maximum_prompt_tokens": 90,
+    "maximum_prompt_plus_completion_tokens": 2127,
+    "context_scope": "Configured4096 cap; observed prompts at most90 tokens and prompt+completion at most2127; not a full4096 context stress test.",
+    "quality": {
+      "requests": 12,
+      "passed": 12,
+      "failed": 0,
+      "errors": 0,
+      "public_passed": 8,
+      "holdout_passed": 4,
+      "checker_counts": {
+        "exact": 4,
+        "json": 7,
+        "ast_contract": 1
+      },
+      "policy": {
+        "thinking": false,
+        "temperature": 0,
+        "ignore_eos": false,
+        "fresh_connections": true
+      },
+      "seed": 20261104,
+      "corpus_sha256": "b87a2e944800e03ba0455a1649b72073b5a6d52146975b0b491aef383cb05aad",
+      "content_present": 12,
+      "reasoning_present": 0,
+      "reasoning_only": 0,
+      "length_finishes": 0,
+      "stop_finishes": 12,
+      "maximum_prompt_tokens": 75,
+      "maximum_prompt_plus_completion_tokens": 98,
+      "prompt_tokens": 720,
+      "completion_tokens": 189,
+      "scope": "Small declared fixtures; static AST equality for C3 only, no generated code executed and no general coding benchmark score. Quality score denominator is12, not32."
+    },
+    "performance": {
+      "sgbench": {
+        "requests": 10,
+        "valid_requests": 10,
+        "semantic_quality_graded": false,
+        "thinking_policy": "option_omitted_upstream_default_not_forced_true",
+        "seed_in_request": false,
+        "temperature": 0,
+        "prompt_tokens": 754,
+        "completion_tokens": 6696,
+        "sum_request_elapsed_s": 263.53526545799104,
+        "aggregate_completion_tokens_per_s": 25.4083641836822,
+        "aggregation": "Sum completion usage tokens divided by sum HTTP request elapsed seconds; includes reasoning tokens when present, not answer-only or server decode speed.",
+        "content_present": 6,
+        "reasoning_present": 10,
+        "reasoning_only": 4,
+        "finish_reason_counts": {
+          "stop": 6,
+          "length": 4
+        },
+        "length_requests": [
+          {
+            "category": "Math",
+            "repeat": 1,
+            "max_tokens": 64
+          },
+          {
+            "category": "LongCode",
+            "repeat": 1,
+            "max_tokens": 2048
+          },
+          {
+            "category": "Math",
+            "repeat": 2,
+            "max_tokens": 64
+          },
+          {
+            "category": "LongCode",
+            "repeat": 2,
+            "max_tokens": 2048
+          }
+        ],
+        "maximum_prompt_tokens": 90,
+        "maximum_prompt_plus_completion_tokens": 2127,
+        "source_script": {
+          "path": "/home/benchmark/workspace/qwen3.8-vs-glm5.3/runs/round3-20261107/upstream-sgbench/sgbench.sh",
+          "sha256": "5328e80dd3f8a7115b8732ce313a93faf3078438949085e3b086a83c183d9eaa"
+        }
+      },
+      "sgbench_thinking_off": {
+        "requests": 10,
+        "valid_requests": 10,
+        "semantic_quality_graded": false,
+        "thinking_policy": "explicit_false",
+        "seed_in_request": false,
+        "temperature": 0,
+        "prompt_tokens": 354,
+        "completion_tokens": 6432,
+        "sum_request_elapsed_s": 237.1152888489305,
+        "aggregate_completion_tokens_per_s": 27.126045018960873,
+        "aggregation": "Sum completion usage tokens divided by sum HTTP request elapsed seconds; includes reasoning tokens when present, not answer-only or server decode speed.",
+        "content_present": 10,
+        "reasoning_present": 0,
+        "reasoning_only": 0,
+        "finish_reason_counts": {
+          "stop": 9,
+          "length": 1
+        },
+        "length_requests": [
+          {
+            "category": "LongCode",
+            "repeat": 2,
+            "max_tokens": 2048
+          }
+        ],
+        "maximum_prompt_tokens": 50,
+        "maximum_prompt_plus_completion_tokens": 2087,
+        "source_script": {
+          "path": "/home/benchmark/workspace/qwen3.8-vs-glm5.3/runs/round3-20261107/upstream-sgbench/sgbench.sh",
+          "sha256": "5328e80dd3f8a7115b8732ce313a93faf3078438949085e3b086a83c183d9eaa"
+        }
+      }
+    },
+    "execution_complete": true,
+    "all_released": true,
+    "quality_passed": true,
+    "startup_s": 197.29737284203293,
+    "minimum_lifecycle_available_gib": 7.119010925292969,
+    "comparison_limit": "One server, fixed order quality12 then default10 then off10; no independent server repetitions or reversed order. Different output lengths/content and reasoning policy mean their TPS are descriptive, not a controlled causal speedup. Neither performance suite is semantic-quality-graded.",
+    "full_source_audit": {
+      "path": "runs/round7-20261109-radixark/analysis/r7-chat-source-audit.json",
+      "sha256": "19952eff8d1174da78111035e6c86be6965fdfbdba3c5d3443dcffd6eea0e502"
+    },
+    "raw_sha256": {
+      "runs/round7-20261109-radixark/sglang-fp4local-off-agent-chat/attempts/1794158672110328715-qwen-r7-sglang-fp4local-off--chat-c1-context4096--r1/replay.json": "a4e38e74f85420c50ff6f4a73508cd145f543fadd0a42082857943f0c054b7ec",
+      "runs/round7-20261109-radixark/sglang-fp4local-off-agent-chat/attempts/1794158672110328715-qwen-r7-sglang-fp4local-off--chat-c1-context4096--r1/sgbench.json": "1ada59b9d23bd9f348497d7cec7b9dc59e71617ccd566068dd487e772b184a2c",
+      "runs/round7-20261109-radixark/sglang-fp4local-off-agent-chat/attempts/1794158672110328715-qwen-r7-sglang-fp4local-off--chat-c1-context4096--r1/sgbench-thinking-off.json": "e42ece68d0cca5d9a61724df5a480de3e0f1a989b467795cd21af254012e335d",
+      "runs/round7-20261109-radixark/sglang-fp4local-off-agent-chat/attempts/1794158672110328715-qwen-r7-sglang-fp4local-off--chat-c1-context4096--r1/result.json": "a83ccfac59b00f5344797eea79d85caedd0e9b948d75d4514a2f0d189f6e4ae6",
+      "runs/round7-20261109-radixark/sglang-fp4local-off-agent-chat/attempts/1794158672110328715-qwen-r7-sglang-fp4local-off--chat-c1-context4096--r1/launch.json": "80d80c9c463f52e631adba994d8eaba9109e6b9724a9f2a20126ae1ab8ed665d",
+      "runs/round7-20261109-radixark/sglang-fp4local-off-agent-chat/attempts/1794158672110328715-qwen-r7-sglang-fp4local-off--chat-c1-context4096--r1/server.log": "f9a62f1233513a50dde9e20279cead0107b1b05e4c050242f38ebbbd9f3edd72",
+      "runs/round7-20261109-radixark/sglang-fp4local-off-agent-chat/attempts/1794158672110328715-qwen-r7-sglang-fp4local-off--chat-c1-context4096--r1/memory.jsonl": "643243f5d1cc5dfb878dcfe20a2d06fb7256b4ab134a4eb448334309a3e453f4",
+      "runs/round7-20261109-radixark/sglang-fp4local-off-agent-chat/manifest.json": "61175558ca910929a48027b8ca342431b69d66fc32434b8bbfdf0ae4a2d1dec6",
+      "runs/round7-20261109-radixark/sglang-fp4local-off-agent-chat/completion.json": "fb442f3450492fe8b8c7e700bd91a96ede812f06fe24d842e30497124d62df8f"
+    }
+  },
+  "foreground_service": {
+    "status": "not_run",
+    "cpu_mock_tests_passed": 32,
+    "coverage_percent": 95.91836734693878,
+    "proof": "harness/serve-validation.json"
+  },
+  "opencode_app": {
+    "status": "not_run",
+    "example": "opencode-coding-project-example/opencode.json",
+    "source_and_json_validation": "opencode-coding-project-example/source-validation.json"
+  },
+  "recommendation": "Both local coding3/3 and SGLang declared quality12/12 pass. SGLang general deployment remains withheld because its repeated target-only output text hashes differ and TileLang data-race warning interpretation is unresolved. Target-only screen advantage did not yield a shorter observed one-off coding suite. Speed20 transport-valid requests are not semantic quality20/20; default10 includes four reasoning-only length finishes and explicit-off10 includes one length finish.",
+  "validation_budget": {
+    "path": "validation-budget.json",
+    "sha256": "7c4022e4c9ea0de0f8f3c2d82b9f5ff356e73db1bd470bf6e48bffd2cd0698c7",
+    "original_deadline_kst": "2026-11-09 02:37:51",
+    "validation_only_deadline_kst": "2026-11-09 02:47:51",
+    "maximum_extension_seconds": 600,
+    "scope": "Already-declared fixed coding/Chat32 validation including release only; performance search closed, no extra foreground or app run.",
+    "actual_model_window": {
+      "started_at": 1794152271.2234693,
+      "last_stage_completion_file_mtime": 1794159419.825132,
+      "started_kst": "2026-11-09T00:37:51.223469+09:00",
+      "closed_kst": "2026-11-09T02:36:59.825132+09:00",
+      "elapsed_seconds_to_last_stage_completion": 7148.601662635803,
+      "original_limit_seconds": 7200,
+      "original_budget_met": true,
+      "original_limit_overrun_seconds": 0,
+      "validation_contingency_deadline": 1794160071.2234693,
+      "validation_contingency_used_seconds": 0,
+      "interpretation": "Wall time from first model invocation through last stage completion receipt, including startup failures, repair gaps and cleanup; document/CPU-test/publication work follows separately."
+    }
+  },
+  "execution_inventory": {
+    "model_server_start_attempts": 16,
+    "failed_start_attempts": 5,
+    "successful_screen_servers": 8,
+    "coding_servers": 2,
+    "chat_servers": 1,
+    "all_released": true,
+    "measured_requests": 105,
+    "screen_timed_requests": 48,
+    "coding_model_requests": 25,
+    "chat_requests": 32,
+    "excluded": "Screen warmup requests, server smoke calls, tiny kernel probes, CPU tests, and file/device support probes are excluded. Failed starts made no benchmark requests.",
+    "path": "runs/round7-20261109-radixark/analysis/r7-execution-inventory.json",
+    "sha256": "5e1703ecb810f8cd54f1312ecd9d6f7cee249e880bc2bfc86037239a4a18a998"
+  },
+  "harness_cpu_validation": {
+    "status": "passed",
+    "passed_tests": 236,
+    "new_source_modules": 5,
+    "statement_and_branch_coverage_percent": 96.7479674796748,
+    "path": "runs/round7-20261109-radixark/harness/final-validation.json",
+    "sha256": "28abde69cb197e10ff70a73ba8794dee79f461b0eeed8f5a9264a38694b1029c",
+    "scope": "CPU/mock only, after GPU work completed; separate from measured model quality and unexecuted foreground/OpenCode app."
+  },
+  "final_environment": {
+    "path": "runs/round7-20261109-radixark/final-environment.json",
+    "sha256": "c35ff17b067b72f47bea15ac87de9f614ceed98f3695bda4d2747ebcf3b1c200",
+    "ok": true,
+    "checks": {
+      "gpu_power_control": true,
+      "min_free_kbytes": true,
+      "nvpmodel": true,
+      "cpu_matches_previous_host_reference": true,
+      "no_managed_containers": true,
+      "no_coding_containers": true,
+      "no_forensic_created_container": true,
+      "only_original_agent_app_running": true,
+      "all_stage_release_receipts": true,
+      "all_expected_stage_receipts": true,
+      "gpu_healthy": true,
+      "disk_reserve_20gib": true
+    }
+  }
+}

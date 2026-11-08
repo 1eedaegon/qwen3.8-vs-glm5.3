@@ -1,0 +1,11 @@
+[
+  {
+    "id": "qwen-r7-sglang-fp4local-off",
+    "model": "qwen",
+    "artifact": "fp4-local",
+    "engine": "sglang-r7",
+    "kv": "auto",
+    "mtp": 0,
+    "resident_gib": 106
+  }
+]
