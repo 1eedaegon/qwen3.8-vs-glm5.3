@@ -1,0 +1,111 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "enabled_providers": [
+    "thor-local"
+  ],
+  "model": "thor-local/qwen",
+  "small_model": "thor-local/qwen",
+  "autoupdate": false,
+  "share": "disabled",
+  "permission": {
+    "*": "deny",
+    "read": {
+      "*": "deny",
+      "task.py": "allow",
+      "README.md": "allow",
+      "public_tests.py": "allow",
+      "work/task.py": "allow",
+      "work/README.md": "allow",
+      "work/public_tests.py": "allow"
+    },
+    "edit": {
+      "*": "deny",
+      "task.py": "allow",
+      "work/task.py": "allow"
+    },
+    "bash": {
+      "*": "deny",
+      "/usr/bin/python3 -I -S -B /work/run_tests.py": "allow"
+    },
+    "external_directory": "deny",
+    "task": "deny",
+    "webfetch": "deny",
+    "websearch": "deny",
+    "lsp": "deny",
+    "skill": "deny",
+    "question": "deny"
+  },
+  "plugin": [],
+  "mcp": {},
+  "lsp": false,
+  "formatter": false,
+  "instructions": [],
+  "agent": {
+    "coding-project": {
+      "mode": "primary",
+      "description": "One disposable task: read, edit only task.py, run the fixed test command, and report observed results.",
+      "temperature": 0,
+      "steps": 8,
+      "prompt": "Read /work/README.md and /work/task.py. Change only /work/task.py. Use only /usr/bin/python3 -I -S -B /work/run_tests.py to test. Do not change tests. Report actual test results and any incomplete work.",
+      "permission": {
+        "*": "deny",
+        "read": {
+          "*": "deny",
+          "task.py": "allow",
+          "README.md": "allow",
+          "public_tests.py": "allow",
+          "work/task.py": "allow",
+          "work/README.md": "allow",
+          "work/public_tests.py": "allow"
+        },
+        "edit": {
+          "*": "deny",
+          "task.py": "allow",
+          "work/task.py": "allow"
+        },
+        "bash": {
+          "*": "deny",
+          "/usr/bin/python3 -I -S -B /work/run_tests.py": "allow"
+        },
+        "external_directory": "deny",
+        "task": "deny",
+        "webfetch": "deny",
+        "websearch": "deny",
+        "lsp": "deny",
+        "skill": "deny",
+        "question": "deny"
+      }
+    }
+  },
+  "provider": {
+    "thor-local": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Thor local",
+      "options": {
+        "baseURL": "http://127.0.0.1:18080/v1",
+        "apiKey": "local-only",
+        "timeout": 600000
+      },
+      "models": {
+        "qwen": {
+          "name": "Qwen independent coding example",
+          "temperature": true,
+          "tool_call": true,
+          "limit": {
+            "context": 16384,
+            "output": 2048
+          }
+        },
+        "glm": {
+          "name": "GLM budget0 diagnostic coding example",
+          "temperature": true,
+          "tool_call": true,
+          "limit": {
+            "context": 16384,
+            "output": 2048
+          }
+        }
+      }
+    }
+  }
+}
