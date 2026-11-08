@@ -12,6 +12,18 @@ TTFT도 입력 길이만으로 설명하기는 어렵습니다. 문헌을 보면
 
 관심은 자연스럽게 코딩 에이전트로 이어졌습니다. **과제를 빨리 끝냈다고 디코딩 자체가 그만큼 빨라진 것은 아닙니다.** 이번 GLM 세 과제에서 DFlash는 MTP보다 고정 길이 생성 속도가 4.3% 높았지만 완료시간은 33.3% 짧았습니다. 생성 토큰과 재수정 횟수도 함께 줄었습니다. 이번에는 [RadixArk](https://www.radixark.com/)의 추론 스택인 [SGLang](https://arxiv.org/abs/2312.07104)으로도 같은 길이의 요청을 실행해 비교했습니다. 양자화와 캐시 설정도 달라 구성 전체의 차이로 해석했습니다.
 
+## Qwen과 GLM을 요소별로 보면
+
+![Qwen과 GLM의 속도, TTFT, 코딩 시간, 답변 검사](docs/analysis-assets/20261109-qwen-glm/figures/01-overview.png)
+
+기존 원자료로 [일곱 장의 비교 그래프](docs/BENCHMARK-COMPARISON.md)를 만들었다. 속도·TTFT 외에 prefill과 생성 구간, 메모리 여유, 코딩 요청·토큰 수, 초안 Q4/Q8, 이전 커널 프로파일과 옵션 실험을 따로 볼 수 있다. PNG·SVG와 [재생성용 CSV·스크립트](docs/analysis-assets/20261109-qwen-glm/README.md)도 남겼다. 새 모델 실행 결과를 추가한 것은 아니다.
+
+Qwen IQ3와 GLM IQ1은 본체 정밀도가 다르다. 같은 모델에서 DFlash를 썼을 때 off 대비 e2e 속도는 각각23.7%,46.0% 높아졌지만 TTFT는 크게 달라지지 않았다. 코딩 시간의 변화는 생성 길이와 재수정 횟수까지 함께 봐야 한다.
+
+아직 남은 일은 분명하다. GLM 답변 품질의 원인을 양자화·template·출력 정책으로 나눠 확인해야 하고, SGLang의 출력 변동과 QSA 경고도 해결되지 않았다. SGLang FP4-Local의 MTP/DFlash 연동, 고정 QSA 경로의 fused MTP metadata 갱신, 기존 adaptive 정책·prefix cache의 효과 비교도 남아 있다. 실제 긴 입력·공개 코딩 평가·에너지 측정 역시 더 필요하다.
+
+동적 초안 길이와 confidence 조정, 비용 기반 검증, 캐싱은 이미 있는 알고리즘이다. 새 연구로 이어질 질문은 **Thor의 공유 DRAM에서 초안·KV·PLE·도구 실행이 경쟁하는 비용까지 고려하면 기존 정책보다 나아지는가**다. [측정한 요소와 빈칸](docs/BENCHMARK-FACTOR-COVERAGE.md), [구현 공백·선행연구·다음 실험](docs/INFERENCE-RESEARCH-GAPS.md)에 구분해서 적었다.
+
 ## Round7: SGLang으로도 실행했다
 
 2026년 11월 9일, 초안 없는 두 구성을 새 서버에서 각각 세 번 비교했다. **SGLang FP4-Local은 21.94 tok/s로 NemoClaw FP8 hybrid의 18.51 tok/s보다 18.50% 높았다.** TTFT는 26.41% 짧았다. 별도로 한 번 측정한 Nemo MTP4는 36.58 tok/s로 더 빨랐다.

@@ -1,0 +1,253 @@
+{
+  "generated_at_utc": "2026-11-08T18:18:04.054243+00:00",
+  "status": "passed",
+  "scope": "Only files owned by R6/R7 data extraction; factor-coverage and historical-profile are independently maintained.",
+  "verification": {
+    "status": "passed_with_documented_legacy_elapsed_discrepancies",
+    "row_counts": {
+      "screen_profiles": 14,
+      "screen_servers": 30,
+      "screen_requests": 180,
+      "coding_profiles": 8,
+      "coding_tasks": 24,
+      "quality_profiles": 7,
+      "quality_cases": 120,
+      "r7_chat_speed_requests": 20,
+      "r7_chat_speed_summaries": 2
+    },
+    "source_count": 381,
+    "checks": [
+      "Screen authoritativeP512/O256 usage exact; E2E/aggregate/nearest-rankTTFT/latency/server and stream timing metrics recalculated from requests.",
+      "All included stages complete and released; source SHA unchanged after extraction.",
+      "Final coding suite and task documents match, request/token sums match, actual tool receipts counted; intermediate public-test failures distinct from final passes.",
+      "Quality counts match per-case judgments/original summary; generated text SHA verified; R7 speed raw response JSON/usage valid.",
+      "Client phase mean additivity checked; unavailable server metrics remain null."
+    ],
+    "source_files_modified": false,
+    "new_gpu_or_model_or_app_runs": false,
+    "all_sources_tracked_for_clean_checkout": true,
+    "recheck_command": "python docs/analysis-assets/20261109-qwen-glm/audit_data.py",
+    "recheck_script": "docs/analysis-assets/20261109-qwen-glm/audit_data.py",
+    "recheck_script_sha256": "5c9aac7401a8b10862a9a05e1d5cb69de6b0d7d9f07cf13ce49764036c54480d",
+    "auditor_unit_tests": 10,
+    "auditor_statement_and_branch_coverage_percent": 92.56756756756756
+  },
+  "legacy_summary_discrepancies": [
+    {
+      "profile_key": "r6:qwen-off",
+      "field": "coding.elapsed_s",
+      "existing_summary_value": 110.31202735495754,
+      "authoritative_final_value": 110.31296980800107,
+      "delta_s": 0.0009424530435353518,
+      "existing_summary_source": {
+        "path": "runs/round6-20261108-dflash/results-summary.json",
+        "sha256": "821c19bacda8959fb71640b5cd08c543dc5e72cc03a83cd3a3de86785893868b"
+      },
+      "authoritative_sources": [
+        {
+          "path": "runs/round6-20261108-dflash/qwen-off-coding-r1/attempts/1794121874708091832-qwen-r6-off--coding-c1-context16384--r1/coding-agent.json",
+          "sha256": "7de2af81fc67cba8e919f4788c6a94d32c82e14912b45d0dfa747832f1dc489d"
+        },
+        {
+          "path": "runs/round6-20261108-dflash/qwen-off-coding-r1/attempts/1794121874708091832-qwen-r6-off--coding-c1-context16384--r1/result.json",
+          "sha256": "ebbc0be205020c510c7d6d8b7321195126c7cccbf2e1ac9274cea4b285cdf245"
+        }
+      ],
+      "resolution": "Use mutually matching final result.json and coding-agent.json. Existing frozen summary is unchanged; the smaller elapsed is consistent with an earlier progress snapshot."
+    },
+    {
+      "profile_key": "r6:qwen-mtp1",
+      "field": "coding.elapsed_s",
+      "existing_summary_value": 87.69968311401317,
+      "authoritative_final_value": 87.70083125098608,
+      "delta_s": 0.0011481369729153812,
+      "existing_summary_source": {
+        "path": "runs/round6-20261108-dflash/results-summary.json",
+        "sha256": "821c19bacda8959fb71640b5cd08c543dc5e72cc03a83cd3a3de86785893868b"
+      },
+      "authoritative_sources": [
+        {
+          "path": "runs/round6-20261108-dflash/qwen-mtp1-coding-r1/attempts/1794122084763158756-qwen-r6-mtp1--coding-c1-context16384--r1/coding-agent.json",
+          "sha256": "e7c0d6535cf1c574734b4d997f8c41739d67408b4743d0e3b4d337040a8e497b"
+        },
+        {
+          "path": "runs/round6-20261108-dflash/qwen-mtp1-coding-r1/attempts/1794122084763158756-qwen-r6-mtp1--coding-c1-context16384--r1/result.json",
+          "sha256": "234deacbb0875c479baf9fb96bb8aeb68bd1ea5d53ddfb8fdd6de288b9e6586f"
+        }
+      ],
+      "resolution": "Use mutually matching final result.json and coding-agent.json. Existing frozen summary is unchanged; the smaller elapsed is consistent with an earlier progress snapshot."
+    },
+    {
+      "profile_key": "r6:qwen-dflash-q8-n2",
+      "field": "coding.elapsed_s",
+      "existing_summary_value": 82.17431223898893,
+      "authoritative_final_value": 82.17520706402138,
+      "delta_s": 0.0008948250324465334,
+      "existing_summary_source": {
+        "path": "runs/round6-20261108-dflash/results-summary.json",
+        "sha256": "821c19bacda8959fb71640b5cd08c543dc5e72cc03a83cd3a3de86785893868b"
+      },
+      "authoritative_sources": [
+        {
+          "path": "runs/round6-20261108-dflash/qwen-dflash-q8-n2-coding-r1/attempts/1794122260827217379-qwen-r6-dflash-q8-n2--coding-c1-context16384--r1/coding-agent.json",
+          "sha256": "8103f2fe269a7b79e01d44aee48701ae89353d244fc4ab7e31ea4afe6f26cc85"
+        },
+        {
+          "path": "runs/round6-20261108-dflash/qwen-dflash-q8-n2-coding-r1/attempts/1794122260827217379-qwen-r6-dflash-q8-n2--coding-c1-context16384--r1/result.json",
+          "sha256": "50943b551ecc8aadd27d788418b447feaaaacd964b248bba0f800d2f83b208a6"
+        }
+      ],
+      "resolution": "Use mutually matching final result.json and coding-agent.json. Existing frozen summary is unchanged; the smaller elapsed is consistent with an earlier progress snapshot."
+    },
+    {
+      "profile_key": "r6:glm-off",
+      "field": "coding.elapsed_s",
+      "existing_summary_value": 185.2957282460411,
+      "authoritative_final_value": 185.29675188002875,
+      "delta_s": 0.0010236339876428246,
+      "existing_summary_source": {
+        "path": "runs/round6-20261108-dflash/results-summary.json",
+        "sha256": "821c19bacda8959fb71640b5cd08c543dc5e72cc03a83cd3a3de86785893868b"
+      },
+      "authoritative_sources": [
+        {
+          "path": "runs/round6-20261108-dflash/glm-off-coding-r1/attempts/1794129295783327146-glm-r6-off--coding-c1-context16384--r1/coding-agent.json",
+          "sha256": "c19ba020f335e03089f7cc6b7107aa3096cef5db47d8890378d414afae1576ec"
+        },
+        {
+          "path": "runs/round6-20261108-dflash/glm-off-coding-r1/attempts/1794129295783327146-glm-r6-off--coding-c1-context16384--r1/result.json",
+          "sha256": "d6bab2528e407da9f2edb66010770d24d446d8278fc946f6e967d7700af4c018"
+        }
+      ],
+      "resolution": "Use mutually matching final result.json and coding-agent.json. Existing frozen summary is unchanged; the smaller elapsed is consistent with an earlier progress snapshot."
+    },
+    {
+      "profile_key": "r6:glm-mtp4",
+      "field": "coding.elapsed_s",
+      "existing_summary_value": 160.4384335129871,
+      "authoritative_final_value": 160.4393552209949,
+      "delta_s": 0.0009217080078087747,
+      "existing_summary_source": {
+        "path": "runs/round6-20261108-dflash/results-summary.json",
+        "sha256": "821c19bacda8959fb71640b5cd08c543dc5e72cc03a83cd3a3de86785893868b"
+      },
+      "authoritative_sources": [
+        {
+          "path": "runs/round6-20261108-dflash/glm-mtp4-coding-r1/attempts/1794129540368241950-glm-r6-mtp4--coding-c1-context16384--r1/coding-agent.json",
+          "sha256": "39d8cea9de7b57eb7d9a98c3d85b251305eea6cf2cd82640e6455bcdd19dd99c"
+        },
+        {
+          "path": "runs/round6-20261108-dflash/glm-mtp4-coding-r1/attempts/1794129540368241950-glm-r6-mtp4--coding-c1-context16384--r1/result.json",
+          "sha256": "f95c8e8e663223ede2f037b27d86a548ee77f8844b932645c242be6916506b21"
+        }
+      ],
+      "resolution": "Use mutually matching final result.json and coding-agent.json. Existing frozen summary is unchanged; the smaller elapsed is consistent with an earlier progress snapshot."
+    },
+    {
+      "profile_key": "r6:glm-dflash-q8-n5",
+      "field": "coding.elapsed_s",
+      "existing_summary_value": 106.99021556600928,
+      "authoritative_final_value": 106.99118469801033,
+      "delta_s": 0.0009691320010460913,
+      "existing_summary_source": {
+        "path": "runs/round6-20261108-dflash/results-summary.json",
+        "sha256": "821c19bacda8959fb71640b5cd08c543dc5e72cc03a83cd3a3de86785893868b"
+      },
+      "authoritative_sources": [
+        {
+          "path": "runs/round6-20261108-dflash/glm-dflash-q8-n5-coding-r1/attempts/1794129754653688731-glm-r6-dflash-q8-n5--coding-c1-context16384--r1/coding-agent.json",
+          "sha256": "6e291544f53b559e2f5e5db5f23da760e06e4161a1494ce78333ae89ccb5e1f9"
+        },
+        {
+          "path": "runs/round6-20261108-dflash/glm-dflash-q8-n5-coding-r1/attempts/1794129754653688731-glm-r6-dflash-q8-n5--coding-c1-context16384--r1/result.json",
+          "sha256": "2632ea406f0e06f8d0a23e7f78f4d0548177c07b055d52c5d9067e4f27111489"
+        }
+      ],
+      "resolution": "Use mutually matching final result.json and coding-agent.json. Existing frozen summary is unchanged; the smaller elapsed is consistent with an earlier progress snapshot."
+    }
+  ],
+  "files": [
+    {
+      "path": "docs/analysis-assets/20261109-qwen-glm/data/comparison.json",
+      "bytes": 309187,
+      "sha256": "b9f5e41fa2e7ff0e437cc2f493c39942311042ccaa63a9541d42670e663c2d0a"
+    },
+    {
+      "path": "docs/analysis-assets/20261109-qwen-glm/data/screen_profiles.csv",
+      "bytes": 19843,
+      "sha256": "96f3b9096e054c1532292452f62bb885e775d1495f3a8ee0ac4aba8c425a0744"
+    },
+    {
+      "path": "docs/analysis-assets/20261109-qwen-glm/data/screen_servers.csv",
+      "bytes": 27786,
+      "sha256": "fd740d997372aa14e1716015c7bf40841902b6b38b3d083751effd9729300d0e"
+    },
+    {
+      "path": "docs/analysis-assets/20261109-qwen-glm/data/screen_requests.csv",
+      "bytes": 90339,
+      "sha256": "51ca8acade9e2afe1b7384b7edf7271c5a260f7281b2d42a88b7523b7265ae14"
+    },
+    {
+      "path": "docs/analysis-assets/20261109-qwen-glm/data/configurations.csv",
+      "bytes": 17231,
+      "sha256": "bc61e52e879ecae95c55352e76906f19323c99e6c1ff428e7b60e164e85962aa"
+    },
+    {
+      "path": "docs/analysis-assets/20261109-qwen-glm/data/coding_profiles.csv",
+      "bytes": 9076,
+      "sha256": "ad6960dc42689b4a251793fff82fa29a3c1a8a7b786dc23ab0f52ffe82d9401f"
+    },
+    {
+      "path": "docs/analysis-assets/20261109-qwen-glm/data/coding_tasks.csv",
+      "bytes": 8415,
+      "sha256": "bad318225fa5c52629280ae95754f034451b9d75d7299c299ca0277b7d9f9d77"
+    },
+    {
+      "path": "docs/analysis-assets/20261109-qwen-glm/data/quality_profiles.csv",
+      "bytes": 4866,
+      "sha256": "c9ba5fdf90edc92f44076c9a979cffd0d652d3a44c10660e25cd5fed73063520"
+    },
+    {
+      "path": "docs/analysis-assets/20261109-qwen-glm/data/quality_cases.csv",
+      "bytes": 49915,
+      "sha256": "6f7532065844eabab8c13a0318f1dd9968a4d2aa818dfbb19e660a6c6a12ed05"
+    },
+    {
+      "path": "docs/analysis-assets/20261109-qwen-glm/data/r7_chat_speed.csv",
+      "bytes": 8091,
+      "sha256": "55048b6d4f637fb25db628e5443fc2ed2c6faa421cf2575790ddd2f84ef18327"
+    },
+    {
+      "path": "docs/analysis-assets/20261109-qwen-glm/data/r7_chat_speed_summaries.csv",
+      "bytes": 1014,
+      "sha256": "f6e138f7354ff4319c5e25392c558bf630f532e5ed18a1056a33298a86cccde6"
+    },
+    {
+      "path": "docs/analysis-assets/20261109-qwen-glm/data/sources.csv",
+      "bytes": 75844,
+      "sha256": "e5098cc57a3ff62d837305bd77c2f50e0e296ac21cda866456daa5a7d77dae54"
+    },
+    {
+      "path": "docs/analysis-assets/20261109-qwen-glm/data/audit-coverage.json",
+      "bytes": 23227,
+      "sha256": "932e76397d7e6befb9a1ba0a9b743328b185180664670550c6382787bd9d22ca"
+    },
+    {
+      "path": "docs/analysis-assets/20261109-qwen-glm/data/audit-validation.json",
+      "bytes": 3017,
+      "sha256": "546afb1f4f6d71574118a84732cd7fb456ebc1e13d89c07cba4d6e2be83a1aa2"
+    }
+  ],
+  "auditor_sources": [
+    {
+      "path": "docs/analysis-assets/20261109-qwen-glm/audit_data.py",
+      "bytes": 6925,
+      "sha256": "5c9aac7401a8b10862a9a05e1d5cb69de6b0d7d9f07cf13ce49764036c54480d"
+    },
+    {
+      "path": "docs/analysis-assets/20261109-qwen-glm/test_audit_data.py",
+      "bytes": 3894,
+      "sha256": "3adcff96e23f0860a77394fd3b07643765c812d9997848e5b8df79e6ae134168"
+    }
+  ]
+}

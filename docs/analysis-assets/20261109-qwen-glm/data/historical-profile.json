@@ -1,0 +1,452 @@
+{
+  "schema_version": 1,
+  "created_date": "2026-11-09",
+  "scope": "Archived R1 profiling only; do not pool with R6/R7 production-request panels",
+  "models": [
+    {
+      "model_family": "qwen",
+      "checkpoint": "UD-IQ3_XXS",
+      "runtime": "llama.cpp 13ec8f6",
+      "round": "R1 separate profiling",
+      "load_mode": "none",
+      "measurement_scope": "llama-bench tg32, no HTTP, modal-kernel-count subset median step from one recorded trace; 160 intervals are not 160 independent server runs",
+      "raw_step_metrics_ms": {
+        "wall_ms": 41.29,
+        "gpu_busy_ms": 39.7,
+        "host_gap_ms": 1.58,
+        "kernel_ms": 42.59,
+        "weight_ms": 35.66,
+        "other_ms": 6.94
+      },
+      "trace_intervals": 160,
+      "modal_kernel_count": 2948,
+      "weight_kernel_count": 833,
+      "other_kernel_count": 2115,
+      "type_rows": [
+        {
+          "type": "Q6_K",
+          "role": "dense",
+          "mb_per_token": 2806.8,
+          "ms": 15.3,
+          "gbps": 183.4
+        },
+        {
+          "type": "IQ2_S",
+          "role": "routed",
+          "mb_per_token": 493.3,
+          "ms": 7.85,
+          "gbps": 62.8
+        },
+        {
+          "type": "Q8_0",
+          "role": "dense",
+          "mb_per_token": 807.0,
+          "ms": 6.05,
+          "gbps": 133.3
+        },
+        {
+          "type": "IQ4_NL",
+          "role": "routed",
+          "mb_per_token": 442.4,
+          "ms": 3.72,
+          "gbps": 118.9
+        },
+        {
+          "type": "F32",
+          "role": "dense",
+          "mb_per_token": 313.2,
+          "ms": 2.28,
+          "gbps": 137.4
+        },
+        {
+          "type": "BF16",
+          "role": "dense",
+          "mb_per_token": 39.3,
+          "ms": 0.27,
+          "gbps": 146.3
+        },
+        {
+          "type": "IQ3_S",
+          "role": "routed",
+          "mb_per_token": 14.1,
+          "ms": 0.18,
+          "gbps": 79.0
+        }
+      ],
+      "derived_routed_expert": {
+        "estimated_mb_per_token": 949.8,
+        "estimated_share_of_type_accounted_bytes": 0.1932019283578446,
+        "summed_kernel_ms": 11.75,
+        "share_of_summed_weight_kernel_ms": 0.32950084127874374,
+        "denominator_caution": "sum of kernel durations, not wall-time attribution; type rows and summary have separate name matching/rounding"
+      },
+      "tensor_header_estimate": {
+        "by_class_gib": {
+          "dense": 3.69,
+          "embed": 0.49,
+          "experts": 45.29,
+          "ple": 26.85
+        },
+        "experts_used": 10,
+        "experts_total": 512,
+        "bytes_per_token_gb": 4.916,
+        "gpu_resident_gib": 48.98,
+        "arch": "qwen4exp",
+        "source": "local",
+        "roofline_tps": 48.7
+      },
+      "small_step_benchmark": [
+        {
+          "n_prompt": 1,
+          "n_gen": 0,
+          "avg_ns": 51022244,
+          "avg_ts": 19.612277,
+          "stddev_ts": 0.556716
+        },
+        {
+          "n_prompt": 2,
+          "n_gen": 0,
+          "avg_ns": 59126273,
+          "avg_ts": 33.841777,
+          "stddev_ts": 0.806447
+        },
+        {
+          "n_prompt": 4,
+          "n_gen": 0,
+          "avg_ns": 80163800,
+          "avg_ts": 49.975744,
+          "stddev_ts": 2.146496
+        },
+        {
+          "n_prompt": 8,
+          "n_gen": 0,
+          "avg_ns": 132525340,
+          "avg_ts": 60.366891,
+          "stddev_ts": 0.284929
+        },
+        {
+          "n_prompt": 0,
+          "n_gen": 64,
+          "avg_ns": 2588815374,
+          "avg_ts": 24.737898,
+          "stddev_ts": 0.767636
+        }
+      ],
+      "sources": [
+        "runs/analysis/nsys/qwen-tg.summary.json",
+        "runs/analysis/nsys/qwen-tg.types.json",
+        "runs/analysis/nsys/qwen-tg.kern.csv",
+        "runs/analysis/profile/qwen-steps.jsonl"
+      ]
+    },
+    {
+      "model_family": "glm",
+      "checkpoint": "UD-IQ1_S",
+      "runtime": "llama.cpp 13ec8f6",
+      "round": "R1 separate profiling",
+      "load_mode": "dio",
+      "measurement_scope": "llama-bench tg32, no HTTP, modal-kernel-count subset median step from one recorded trace; 160 intervals are not 160 independent server runs",
+      "raw_step_metrics_ms": {
+        "wall_ms": 73.98,
+        "gpu_busy_ms": 71.3,
+        "host_gap_ms": 2.67,
+        "kernel_ms": 70.8,
+        "weight_ms": 61.93,
+        "other_ms": 8.87
+      },
+      "trace_intervals": 160,
+      "modal_kernel_count": 3654,
+      "weight_kernel_count": 723,
+      "other_kernel_count": 2931,
+      "type_rows": [
+        {
+          "type": "Q5_K",
+          "role": "dense",
+          "mb_per_token": 4322.5,
+          "ms": 21.55,
+          "gbps": 200.6
+        },
+        {
+          "type": "IQ3_XXS",
+          "role": "routed",
+          "mb_per_token": 1001.9,
+          "ms": 13.08,
+          "gbps": 76.6
+        },
+        {
+          "type": "IQ1_S",
+          "role": "routed",
+          "mb_per_token": 734.0,
+          "ms": 7.74,
+          "gbps": 94.9
+        },
+        {
+          "type": "Q8_0",
+          "role": "dense",
+          "mb_per_token": 770.1,
+          "ms": 7.25,
+          "gbps": 106.2
+        },
+        {
+          "type": "IQ2_XXS",
+          "role": "routed",
+          "mb_per_token": 484.4,
+          "ms": 5.47,
+          "gbps": 88.5
+        },
+        {
+          "type": "Q6_K",
+          "role": "dense",
+          "mb_per_token": 480.0,
+          "ms": 2.75,
+          "gbps": 174.6
+        },
+        {
+          "type": "Q4_K",
+          "role": "dense",
+          "mb_per_token": 356.8,
+          "ms": 1.82,
+          "gbps": 195.8
+        },
+        {
+          "type": "F32",
+          "role": "dense",
+          "mb_per_token": 220.1,
+          "ms": 1.68,
+          "gbps": 130.7
+        },
+        {
+          "type": "IQ4_XS",
+          "role": "routed",
+          "mb_per_token": 107.0,
+          "ms": 0.57,
+          "gbps": 186.1
+        }
+      ],
+      "derived_routed_expert": {
+        "estimated_mb_per_token": 2327.3,
+        "estimated_share_of_type_accounted_bytes": 0.27454935824839566,
+        "summed_kernel_ms": 26.86,
+        "share_of_summed_weight_kernel_ms": 0.4337154852252543,
+        "denominator_caution": "sum of kernel durations, not wall-time attribution; type rows and summary have separate name matching/rounding"
+      },
+      "tensor_header_estimate": {
+        "by_class_gib": {
+          "dense": 5.73,
+          "embed": 0.33,
+          "experts": 78.03,
+          "mtp": 2.6
+        },
+        "experts_used": 8,
+        "experts_total": 288,
+        "bytes_per_token_gb": 8.477,
+        "gpu_resident_gib": 83.76,
+        "arch": "glm5-next",
+        "source": "local",
+        "roofline_tps": 28.3
+      },
+      "small_step_benchmark": [
+        {
+          "n_prompt": 1,
+          "n_gen": 0,
+          "avg_ns": 84810617,
+          "avg_ts": 11.793563,
+          "stddev_ts": 0.193106
+        },
+        {
+          "n_prompt": 2,
+          "n_gen": 0,
+          "avg_ns": 95544072,
+          "avg_ts": 21.022517,
+          "stddev_ts": 1.544301
+        },
+        {
+          "n_prompt": 4,
+          "n_gen": 0,
+          "avg_ns": 134256791,
+          "avg_ts": 29.794456,
+          "stddev_ts": 0.172847
+        },
+        {
+          "n_prompt": 8,
+          "n_gen": 0,
+          "avg_ns": 232041870,
+          "avg_ts": 34.476797,
+          "stddev_ts": 0.105957
+        },
+        {
+          "n_prompt": 0,
+          "n_gen": 64,
+          "avg_ns": 4480919572,
+          "avg_ts": 14.285335,
+          "stddev_ts": 0.232754
+        }
+      ],
+      "sources": [
+        "runs/analysis/nsys/glm-tg.summary.json",
+        "runs/analysis/nsys/glm-tg.types.json",
+        "runs/analysis/nsys/glm-tg.kern.csv",
+        "runs/analysis/profile/glm-steps.jsonl"
+      ]
+    }
+  ],
+  "bandwidth_reference": {
+    "reported_gbps": 239.5,
+    "source": "runs/analysis/bytes_per_token.json#/bw_gbps",
+    "status": "archived result scalar + historical document report; standalone stdout/environment/timestamp receipt not located in inspected profiling files",
+    "implementation": "runtime-analysis/bandwidth.cu",
+    "buffer_gib": 8,
+    "trials": 10,
+    "aggregation": "best",
+    "load_width_bytes": 16,
+    "measurement": "synthetic CUDA read kernel timed with CUDA events",
+    "not_measurement_of": "model DRAM traffic, PCIe bandwidth, UM faults, or per-phase energy"
+  },
+  "interpretation_constraints": [
+    "Do not stack weight_ms + other_ms + host_gap_ms: summed kernel durations can overlap and differ from union GPU-busy time.",
+    "gpu_busy_ms is the trace union of device activity in a D2H-delimited interval (including copies); host_gap_ms is wall minus busy, not independently measured CPU compute.",
+    "Model/type gbps is estimated header bytes divided by profiled kernel duration, not a DRAM hardware counter.",
+    "Routed/dense time ratios do not isolate codebook, memory latency or memory-bandwidth causality.",
+    "Separate profiling scripts explicitly allowed a checkpoint downloader; no evidence here establishes fully isolated disk/CPU traffic.",
+    "nsys trace is selected modal-count median step, not a distribution of fresh server restarts; no confidence interval is supplied.",
+    "ncu used gpu__time_duration.sum, not dram/pcie/fault counters; historical ncu timings were judged perturbed and not used as normal serving latency.",
+    "Plot regeneration uses the values embedded in this JSON. Large local kern.csv files are optional provenance and must not be required or automatically added to Git."
+  ],
+  "sources": [
+    {
+      "path": "runs/analysis/bytes_per_token.json",
+      "sha256": "fc1fb9655ac3bb61adfb21cfe39d27406e3591f6ca7ae4fdc9c426fefc21ec68",
+      "bytes": 3446,
+      "tracked_at_audit": true,
+      "repository_available": true,
+      "publication_class": "small_reproducibility_source",
+      "required_to_regenerate_plots": false
+    },
+    {
+      "path": "thorbench/analysis.py",
+      "sha256": "a53d65c02b5397dd354867d558065a0e868f3c2480b3f4fbdae89593c1529fa6",
+      "bytes": 18797,
+      "tracked_at_audit": true,
+      "repository_available": true,
+      "publication_class": "small_reproducibility_source",
+      "required_to_regenerate_plots": false
+    },
+    {
+      "path": "runtime-analysis/type_bandwidth.py",
+      "sha256": "38037cc93055ed8e5e1a9c9c70c1391d2e76fe020c03419e8ccd8296960a798d",
+      "bytes": 2921,
+      "tracked_at_audit": true,
+      "repository_available": true,
+      "publication_class": "small_reproducibility_source",
+      "required_to_regenerate_plots": false
+    },
+    {
+      "path": "runtime-analysis/profile.sh",
+      "sha256": "af10d16f0d980f2c0149327cd370e4c3288351ca4677743b03586b328eadba03",
+      "bytes": 2507,
+      "tracked_at_audit": true,
+      "repository_available": true,
+      "publication_class": "small_reproducibility_source",
+      "required_to_regenerate_plots": false
+    },
+    {
+      "path": "runtime-analysis/nsys.sh",
+      "sha256": "d7065b1255ac3b2a63bc699774401321e4262ec8f970383b77454e7c7393c8e3",
+      "bytes": 2365,
+      "tracked_at_audit": true,
+      "repository_available": true,
+      "publication_class": "small_reproducibility_source",
+      "required_to_regenerate_plots": false
+    },
+    {
+      "path": "runtime-analysis/bandwidth.cu",
+      "sha256": "60a08edc1826dd21ae9b9f874d81ef1a9ea3277b281c804e634367302ce0db7a",
+      "bytes": 1451,
+      "tracked_at_audit": true,
+      "repository_available": true,
+      "publication_class": "small_reproducibility_source",
+      "required_to_regenerate_plots": false
+    },
+    {
+      "path": "docs/ANALYSIS.md",
+      "sha256": "e5f7b02817870d9707583c34e74d03b378a414edb11fe219f5af8fbcd32006ac",
+      "bytes": 27313,
+      "tracked_at_audit": true,
+      "repository_available": true,
+      "publication_class": "small_reproducibility_source",
+      "required_to_regenerate_plots": false
+    },
+    {
+      "path": "runs/analysis/nsys/qwen-tg.summary.json",
+      "sha256": "701c9c53af8323377411161b25d83b5e726ef85e42166d22cf9df1fe8d4b41cb",
+      "bytes": 1676,
+      "tracked_at_audit": false,
+      "repository_available": false,
+      "publication_class": "small_reproducibility_source",
+      "required_to_regenerate_plots": false
+    },
+    {
+      "path": "runs/analysis/nsys/qwen-tg.types.json",
+      "sha256": "80636ac97e9bc83611185cb84290efd0b807cd97e0c06b83881f0f99dde6b1d7",
+      "bytes": 782,
+      "tracked_at_audit": false,
+      "repository_available": false,
+      "publication_class": "small_reproducibility_source",
+      "required_to_regenerate_plots": false
+    },
+    {
+      "path": "runs/analysis/nsys/qwen-tg.kern.csv",
+      "sha256": "526dd8a2127c5334471767f96e9879289027e1486b5f7933cecdb8d1498c4c15",
+      "bytes": 140963057,
+      "tracked_at_audit": false,
+      "repository_available": false,
+      "publication_class": "optional_large_local",
+      "required_to_regenerate_plots": false
+    },
+    {
+      "path": "runs/analysis/profile/qwen-steps.jsonl",
+      "sha256": "4a6a129483dafcadc234ea56a801438e82cf3fd84fe7b49388a26633526fb60c",
+      "bytes": 5819,
+      "tracked_at_audit": false,
+      "repository_available": false,
+      "publication_class": "small_reproducibility_source",
+      "required_to_regenerate_plots": false
+    },
+    {
+      "path": "runs/analysis/nsys/glm-tg.summary.json",
+      "sha256": "b31fe27440ac47cc7fc4733846482fc7d0767f9aac07c498dd20fb677c263796",
+      "bytes": 1690,
+      "tracked_at_audit": false,
+      "repository_available": false,
+      "publication_class": "small_reproducibility_source",
+      "required_to_regenerate_plots": false
+    },
+    {
+      "path": "runs/analysis/nsys/glm-tg.types.json",
+      "sha256": "b3de368d7798cb8284570a081f163d5f58365a52484a278fbe519feb1c2f1891",
+      "bytes": 1004,
+      "tracked_at_audit": false,
+      "repository_available": false,
+      "publication_class": "small_reproducibility_source",
+      "required_to_regenerate_plots": false
+    },
+    {
+      "path": "runs/analysis/nsys/glm-tg.kern.csv",
+      "sha256": "fedcecb6ed1e0b245be710c536319fa1305e47099bc693800aabf0cb20e0e2d7",
+      "bytes": 169123624,
+      "tracked_at_audit": false,
+      "repository_available": false,
+      "publication_class": "optional_large_local",
+      "required_to_regenerate_plots": false
+    },
+    {
+      "path": "runs/analysis/profile/glm-steps.jsonl",
+      "sha256": "f165164a1eeac975551012d06677ce8bc71e8cd4aa8c93a3839388ae6a669e79",
+      "bytes": 5798,
+      "tracked_at_audit": false,
+      "repository_available": false,
+      "publication_class": "small_reproducibility_source",
+      "required_to_regenerate_plots": false
+    }
+  ]
+}

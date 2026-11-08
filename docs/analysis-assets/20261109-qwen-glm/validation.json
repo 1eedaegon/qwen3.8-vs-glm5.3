@@ -1,0 +1,122 @@
+{
+  "created_at_utc": "2026-11-08T18:22:05.029683+00:00",
+  "source_head": "8b0b950611cfa661a00e7f0f3228c0f59b011b08",
+  "scope": "Offline analysis and rendering only; no new model/GPU benchmark executed.",
+  "tests": {
+    "passed": 22,
+    "failed": 0,
+    "coverage_totals": {
+      "covered_lines": 366,
+      "num_statements": 383,
+      "percent_covered": 93.71316306483301,
+      "percent_covered_display": "94",
+      "missing_lines": 17,
+      "excluded_lines": 0,
+      "percent_statements_covered": 95.56135770234987,
+      "percent_statements_covered_display": "96",
+      "num_branches": 126,
+      "num_partial_branches": 15,
+      "covered_branches": 111,
+      "missing_branches": 15,
+      "percent_branches_covered": 88.0952380952381,
+      "percent_branches_covered_display": "88"
+    },
+    "command": "python -m pytest docs/analysis-assets/20261109-qwen-glm -q --cov=docs/analysis-assets/20261109-qwen-glm --cov-config=docs/analysis-assets/20261109-qwen-glm/coverage.ini"
+  },
+  "raw_evidence_audit": {
+    "status": "passed",
+    "sources": 381,
+    "profiles": 14,
+    "source_files_modified": false,
+    "scope": "Source SHA, CSV counts, primary chart aggregates; no model execution."
+  },
+  "render_input_sha_checks": 5,
+  "figures": [
+    {
+      "path": "docs/analysis-assets/20261109-qwen-glm/figures/01-overview.png",
+      "sha256": "ec6818d397f10d14765285c76dc60cc22ecc89b410fb9d17b3fe14cdd92a64e4",
+      "bytes": 185045
+    },
+    {
+      "path": "docs/analysis-assets/20261109-qwen-glm/figures/01-overview.svg",
+      "sha256": "f808263cd4d652e16e7c7ba6f3e7c33caf7b349ae46ed5dcb3c02a67f6436d57",
+      "bytes": 120123
+    },
+    {
+      "path": "docs/analysis-assets/20261109-qwen-glm/figures/02-phases-memory.png",
+      "sha256": "66d0184da0ae833531b0124dbf93ce46d0469d4cb9193910e58169685a12d7bd",
+      "bytes": 213010
+    },
+    {
+      "path": "docs/analysis-assets/20261109-qwen-glm/figures/02-phases-memory.svg",
+      "sha256": "89d94c154ea8b3830150a1d2beb6a8a50e318b14f0e2904c185261101abf3c76",
+      "bytes": 135176
+    },
+    {
+      "path": "docs/analysis-assets/20261109-qwen-glm/figures/03-coding.png",
+      "sha256": "00246061080652272a9c46b54b448333b2f0f494c4109c3c3395c4a025187f32",
+      "bytes": 192435
+    },
+    {
+      "path": "docs/analysis-assets/20261109-qwen-glm/figures/03-coding.svg",
+      "sha256": "7b42b038ddf03a57540926f2d1165749a426417a2dc0e44f587dcee16aca808f",
+      "bytes": 118796
+    },
+    {
+      "path": "docs/analysis-assets/20261109-qwen-glm/figures/04-draft-quantization.png",
+      "sha256": "45204442af57e0176cde3f55a88eb116e5fa1c7f6e8ec78ea4312d2ed267372a",
+      "bytes": 118132
+    },
+    {
+      "path": "docs/analysis-assets/20261109-qwen-glm/figures/04-draft-quantization.svg",
+      "sha256": "af9d85712fdb31e7c9b4d6b27694d66eddad69192bcd3417c8d5a95fd9caf553",
+      "bytes": 83771
+    },
+    {
+      "path": "docs/analysis-assets/20261109-qwen-glm/figures/05-r7-qwen-stacks.png",
+      "sha256": "7a4b86441089f7927d1cb3911f26cce344c1b21912c63f1d95068d52afc546de",
+      "bytes": 159719
+    },
+    {
+      "path": "docs/analysis-assets/20261109-qwen-glm/figures/05-r7-qwen-stacks.svg",
+      "sha256": "22ddc7cbe9ac7a7b016d7089bf864874105f08f3fd2867321b713d6378e42db9",
+      "bytes": 98057
+    },
+    {
+      "path": "docs/analysis-assets/20261109-qwen-glm/figures/06-historical-profile.png",
+      "sha256": "c5383b477d21118d9ed3276df7b269f39884b01f67e63d595d678863cb9a3be4",
+      "bytes": 239625
+    },
+    {
+      "path": "docs/analysis-assets/20261109-qwen-glm/figures/06-historical-profile.svg",
+      "sha256": "59471d9a78d0ab1f2c06f48426181a41a2198f04858d6113785fa81a83c958f4",
+      "bytes": 130936
+    },
+    {
+      "path": "docs/analysis-assets/20261109-qwen-glm/figures/07-earlier-options.png",
+      "sha256": "13d4aa724a1a4e37d0e399c6ae2796343c338760abde68e3ce257cba27c1b01e",
+      "bytes": 208612
+    },
+    {
+      "path": "docs/analysis-assets/20261109-qwen-glm/figures/07-earlier-options.svg",
+      "sha256": "99653d092a6c385dcbec38c38fded7a3025c3c1dc7e54ea5d390386b0c1e32cd",
+      "bytes": 137565
+    }
+  ],
+  "visual_review": "All seven PNGs inspected; clipping and overlapping labels corrected. PNG and SVG share the same plotting calls.",
+  "independent_review": {
+    "status": "no remaining critical/high findings",
+    "corrected": [
+      "overview repeated/single-run annotation",
+      "input SHA validation on render path",
+      "historical forward-proxy label",
+      "R7 selected profile invariants",
+      "GLM R5 candidate list n0/n1/n3/n4"
+    ]
+  },
+  "publication_checks": {
+    "high_confidence_secret_scan_findings": 0,
+    "relative_markdown_links_missing": 0,
+    "large_local_kernel_csv_included": false
+  }
+}

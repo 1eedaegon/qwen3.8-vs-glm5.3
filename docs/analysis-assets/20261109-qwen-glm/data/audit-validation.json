@@ -1,0 +1,74 @@
+{
+  "at_utc": "2026-11-08T18:18:04.053771+00:00",
+  "status": "passed",
+  "scope": "CPU-only read-only evidence auditor; no model/GPU/app execution.",
+  "tdd": [
+    {
+      "phase": "RED missing implementation",
+      "command": "python -m pytest docs/analysis-assets/20261109-qwen-glm/test_audit_data.py -q",
+      "exit_code": 2,
+      "result": "FileNotFoundError audit_data.py; collection error0.10s"
+    },
+    {
+      "phase": "RED CSV corruption regression",
+      "command": "python -m pytest docs/analysis-assets/20261109-qwen-glm/test_audit_data.py -q",
+      "exit_code": 1,
+      "result": "1 failed9passed; CSV changed value was not rejected before added comparison"
+    },
+    {
+      "phase": "GREEN",
+      "command": "python -m coverage run --rcfile=/dev/null --data-file=/tmp/qwen-glm-audit.coverage --branch --include='*/audit_data.py' -m pytest docs/analysis-assets/20261109-qwen-glm/test_audit_data.py -q",
+      "exit_code": 0,
+      "result": "10passed in0.14s"
+    }
+  ],
+  "coverage": {
+    "covered_lines": 96,
+    "num_statements": 100,
+    "percent_covered": 92.56756756756756,
+    "percent_covered_display": "93",
+    "missing_lines": 4,
+    "excluded_lines": 0,
+    "percent_statements_covered": 96.0,
+    "percent_statements_covered_display": "96",
+    "num_branches": 48,
+    "num_partial_branches": 7,
+    "covered_branches": 41,
+    "missing_branches": 7,
+    "percent_branches_covered": 85.41666666666667,
+    "percent_branches_covered_display": "85"
+  },
+  "real_dataset_check": {
+    "command": "python docs/analysis-assets/20261109-qwen-glm/audit_data.py",
+    "status": "passed",
+    "sources": 381,
+    "profiles": 14
+  },
+  "clean_checkout_sources": {
+    "git_ls_files_checked": true,
+    "source_count": 381,
+    "untracked_or_missing": []
+  },
+  "source_files": [
+    {
+      "path": "docs/analysis-assets/20261109-qwen-glm/audit_data.py",
+      "sha256": "5c9aac7401a8b10862a9a05e1d5cb69de6b0d7d9f07cf13ce49764036c54480d"
+    },
+    {
+      "path": "docs/analysis-assets/20261109-qwen-glm/test_audit_data.py",
+      "sha256": "3adcff96e23f0860a77394fd3b07643765c812d9997848e5b8df79e6ae134168"
+    },
+    {
+      "path": "docs/analysis-assets/20261109-qwen-glm/data/comparison.json",
+      "sha256": "b9f5e41fa2e7ff0e437cc2f493c39942311042ccaa63a9541d42670e663c2d0a"
+    }
+  ],
+  "prior_coverage_attempt": "First8-test pass had no collected coverage because repository source config overrode include; corrected with --rcfile=/dev/null, then final10test run collected92.57%.",
+  "independent_review": {
+    "reviewer": "publish_inventory",
+    "status": "APPROVE",
+    "critical_high_findings": 0,
+    "scope": "Read-only code/security review; tests were not rerun by reviewer.",
+    "limits": "Auditor directly recalculates primary screen/chart and coding/quality aggregates. Startup/minimum memory/acceptance ratios and separately owned historical/factor data are not all directly recalculated by this script; source extraction and respective reviews cover those."
+  }
+}

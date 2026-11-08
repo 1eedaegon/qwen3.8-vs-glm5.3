@@ -1,0 +1,25 @@
+{
+  "scope": "All curated inputs used by render.py; raw evidence audited separately by audit_data.py",
+  "sources": [
+    {
+      "path": "screen_profiles.csv",
+      "sha256": "96f3b9096e054c1532292452f62bb885e775d1495f3a8ee0ac4aba8c425a0744"
+    },
+    {
+      "path": "coding_profiles.csv",
+      "sha256": "ad6960dc42689b4a251793fff82fa29a3c1a8a7b786dc23ab0f52ffe82d9401f"
+    },
+    {
+      "path": "quality_profiles.csv",
+      "sha256": "c9ba5fdf90edc92f44076c9a979cffd0d652d3a44c10660e25cd5fed73063520"
+    },
+    {
+      "path": "historical-profile.json",
+      "sha256": "1c8609bca5c899a909620f816c3aa0c750b171691bb29a8f335216a472b5e6b9"
+    },
+    {
+      "path": "factor-coverage.json",
+      "sha256": "b6d293fb12144627c9dc5004c894cdecf2bc68505014918ebcf52fb0371c11ae"
+    }
+  ]
+}
