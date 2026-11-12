@@ -1,4 +1,6 @@
-# Jetson Thor: Qwen3.8-Flash-Next / GLM-5.3-Flash 벤치마크
+# Jetson Thor: Qwen / GLM / DeepSeek / Nemotron 벤치마크
+
+> **실험 전체 정리:** [Qwen·GLM·DeepSeek — 가설·검증·측정 지표·결과·주의사항](docs/MODEL-EXPERIMENTS-SUMMARY.md). 같은 프로토콜의 대표 비교와 과거 최적화 이력, KV·통합 메모리·컨텍스트 실패의 구분을 한 문서에 모았다.
 
 저는 엣지 머신의 통합 메모리에서 추론이 실제로 어떻게 돌아가는지 들여다보는 데 꽤 많은 시간을 썼습니다. CPU와 GPU가 같은 물리 메모리를 공유할 때의 실행을 다룬 [Ghidorah](https://arxiv.org/abs/2505.23219), 모델 적재 비용을 줄이는 [UMLoad](https://arxiv.org/abs/2611.04253), prefill과 decoding의 간섭을 분석한 [DistServe](https://arxiv.org/abs/2401.09670)를 함께 읽었습니다. 이 논문들의 실험 장비와 조건은 아래 Thor 측정과 다릅니다.
 
@@ -23,6 +25,39 @@ Qwen IQ3와 GLM IQ1은 본체 정밀도가 다르다. 같은 모델에서 DFlash
 아직 남은 일은 분명하다. GLM 답변 품질의 원인을 양자화·template·출력 정책으로 나눠 확인해야 하고, SGLang의 출력 변동과 QSA 경고도 해결되지 않았다. SGLang FP4-Local의 MTP/DFlash 연동, 고정 QSA 경로의 fused MTP metadata 갱신, 기존 adaptive 정책·prefix cache의 효과 비교도 남아 있다. 실제 긴 입력·공개 코딩 평가·에너지 측정 역시 더 필요하다.
 
 동적 초안 길이와 confidence 조정, 비용 기반 검증, 캐싱은 이미 있는 알고리즘이다. 새 연구로 이어질 질문은 **Thor의 공유 DRAM에서 초안·KV·PLE·도구 실행이 경쟁하는 비용까지 고려하면 기존 정책보다 나아지는가**다. [측정한 요소와 빈칸](docs/BENCHMARK-FACTOR-COVERAGE.md), [구현 공백·선행연구·다음 실험](docs/INFERENCE-RESEARCH-GAPS.md)에 구분해서 적었다.
+
+## DeepSeek V4.1 Flash 1017 추가 측정
+
+2026년 11월 10일, NemoClaw와 FP4-local을 정리해 공간을 확보하고 DeepSeek UD-IQ1_S 216.98GiB를 받아 측정했다. **초안 없는 초기 기준선**인 Engram SSD 읽기·CPU MoE 16개 층 구성에서 **5.06 tok/s**, 정답·형식 **11/12**, 정보 추출 **2/2**, 도구 호출 코딩 **3/3·324.9초**였다. 속도는 새 서버3회·18개 요청이며 반복 출력 해시도 일치했다.
+
+추가 최적화에서는 **CPU12 + DSpark Q8 n5 + 전문가 캐시2GiB**를 OpenCode용으로 선택했다. 최종 새 서버3회·18개 요청의 E2E 중앙값은 **8.05 tok/s**(반복7.996~9.992), 코딩3과제는 **252.95초·3/3**로 기준선보다22.2% 짧았다. 짧은 합성 탐색 최고값12.61 tok/s의 큰 캐시 구성은 실제 코딩에서 더 느렸다. 첫 토큰 지연·품질·메모리·탐색 범위는 [최적화 결과](docs/DEEPSEEK-OPTIMIZATION-RESULTS.md)에 구분했다.
+
+현재 이 Thor의 일반 작업·코딩용 선택은 **Qwen IQ3 + DFlash Q8 n2**를 유지한다. 기존 Qwen24.98·GLM17.15 tok/s는 11월8일 측정값으로, 이번에 함께 재측정한 대조군은 아니다. CPU8 설정의 로딩 중 메모리 가드 종료와 코딩 sandbox 설정 오류·재실행도 [전체 결과와 비교 조건](docs/DEEPSEEK-V41-1017-RESULTS.md)에 기록했다. [디스크 정리·준비 기록](docs/DEEPSEEK-V41-1017-PREFLIGHT.md).
+
+## Nemotron Thor 레시피 추가 측정
+
+2026년11월10일, 공식 Thor 레시피 기반 **Nemotron 3.5 Lightning 30B-A3B NVFP4**를 기존 고정 길이·Chat18·도구 호출 코딩3과제로 비교했다. 새 서버3회·18개 측정의 E2E 중앙값은 **57.55 tok/s**, 워밍업 후512토큰 입력의 TTFT는 **0.193초**였다. 하지만 정답·형식 **9/12**, 추출 **0/2**, 코딩 **2/3**로 비슷한 정확도라는 선정 기준을 충족하지 못했다. 코딩32.18초에는 실패1개가 포함된다.
+
+KV를 명시적으로 BF16으로 바꿔도 정답·형식9/12·추출0/2였다. `auto`가 FP8로 해석됐던 중간 실행도 별도로 보존했다. 전체 관측 최소 가용 RAM70.27GiB, OOM 증가 없음, 모든 테스트 서버 종료·메모리 반환을 확인했다. [설정 차이·실패 원문·기존 모델 비교](docs/NEMOTRON-BENCHMARK-RESULTS.md) · [실험 계획](docs/NEMOTRON-BENCHMARK-PLAN.md).
+
+## 네 모델을 같은 프로토콜로 다시 측정했다
+
+2026년11월10일, Qwen·GLM·DeepSeek·Nemotron을 모두 새로 실행해 비교했다. 속도는 각각 새 서버3회·18요청, 정확도는 Chat18, 코딩은 같은3과제다.
+
+| 구성 | E2E tok/s | 정답·형식 | 추출 | 코딩 | 코딩 총시간 |
+|---|---:|---:|---:|---:|---:|
+| Qwen IQ3 + DFlash Q8 n2 | 24.66 | 12/12 | 2/2 | 3/3 | 86.93초 |
+| GLM IQ1 + DFlash Q8 n5 | 17.02 | 6/12 | 1/2 | 3/3 | 107.14초 |
+| DeepSeek IQ1 + DSpark Q8 n5 + 캐시2GiB | 10.05 | 11/12 | 2/2 | 3/3 | 293.07초 |
+| Nemotron Lightning NVFP4, 초안 없음 | 57.34 | 9/12 | 0/2 | 2/3 | 32.51초·실패1개 포함 |
+
+이번 고정 과제에서도 **Qwen이 속도와 정확도의 균형이 가장 좋았다.** DeepSeek은 최초 로딩에서 메모리 가드에 걸린 뒤 같은 설정의 재시도로 평가를 완료했다. Nemotron은 이전과 다른 코딩 과제에서 실패했다. 전체21시도 메모리 반환과 OOM 증가 없음을 확인했다. [TTFT·반복 범위·메모리·실패 원문·검증 범위](docs/FOUR-MODEL-BENCHMARK-RESULTS.md) · [재측정 계획](docs/FOUR-MODEL-BENCHMARK-PLAN.md).
+
+## Codex / Claude Code에서도 Qwen 연결 확인
+
+2026년11월12일, `scripts/codex-local.sh qwen`과 `scripts/claude-local.sh qwen`을 추가했다. 기존 Qwen 서버의 native API에 연결해 두 CLI 모두 파일 읽기·실제 수정·Python 테스트4개 통과를 확인했다. Codex는 이 호스트의 Bubblewrap 오류 때문에 프로젝트 폴더를 마운트한 Docker에서 실행한다. Claude Code는16K에서 자동 압축 반복이 발생해 로컬 모드의 자동 압축을 끄고 수동 `/compact`를 유지한다.
+
+[서버 시작·클라이언트 실행법·검증 기록과 제한 사항](docs/LOCAL-CLIENTS.md). 기존 전역 로그인·설정 파일을 수정하지 않으며, 이번 실검증 모델은 Qwen이다.
 
 ## Round7: SGLang으로도 실행했다
 
@@ -139,3 +174,14 @@ Round6 실행 후 GPU·CPU·메모리 정책을 복원했고 해당 벤치 컨�
 지금까지는 실행 설정을 비교하고 도구 연결을 확인하는 데 집중해 코딩 평가를 작은 로컬 3과제로 제한했다. EvalPlus나 SWE-bench를 실행하다 디스크 부족으로 실패한 것은 아니다. 공개 평가까지 진행하지 않은 범위 선택이었다.
 
 Round7 종료 뒤 디스크 여유는 약 51.1GB(47.6GiB)다. SWE-bench가 안내하는 여유 공간 120GB에는 못 미치지만, 기존 모델 서버를 쓰는 EvalPlus까지 같은 공간이 필요한 것은 아니다. 데이터셋보다 저장소별 테스트 이미지와 캐시가 공간을 많이 쓴다. Thor의 ARM64 환경도 함께 확인해야 한다. 다음 공개 평가는 작은 호환성 검사 후 고정한 전체 HumanEval+ 과제로 진행하는 것이 현실적이다. [벤치별 자원·이전 미실행 이유·재현 조건](docs/PUBLIC-BENCHMARK-RESOURCES.md)에 근거를 정리했다.
+
+## 이미지 입력과 생성
+
+- [Qwen·ComfyUI 동시 운영과 메모리 회수](docs/QWEN-COMFY-MEMORY.md): 재시작 전후 측정과 최신 서비스 상태.
+
+- [Qwen 이미지 입력](docs/QWEN-VISION.md): mmproj 설정, 브라우저 첨부, 텍스트 DFlash 모드 전환.
+- [로컬 이미지 생성](docs/IMAGE-GENERATION.md): ComfyUI + FLUX.2 Klein 4B, 8188 포트에서 실행.
+- [Moody Gal 이미지·Wan 영상·후처리](docs/MOODY-GAL.md): 사용자 워크플로를 적용한 생성 결과와 Qwen 동시 사용 메모리 측정.
+- [MiniMax H3 로컬 영상·음성](docs/H3-LOCAL.md): Qwen 동시 실행과 실제 오디오 트랙, 통합 메모리 측정.
+- [이전 Wan 동시 사용 기록](docs/VIDEO-GENERATION.md): 레슬링 출력·워크플로는 사용자 요청으로 삭제, 측정 기록만 보존.
+- [Moody-Moss 모델 구성과 이전 시험](docs/MOODY-MOSS.md): 모델 핀과 과거 측정 기록.
