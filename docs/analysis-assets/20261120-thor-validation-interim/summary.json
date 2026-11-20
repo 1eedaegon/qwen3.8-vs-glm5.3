@@ -1,0 +1,28 @@
+{
+  "captured_at": "2026-11-20T18:02:11+09:00",
+  "campaign_status": "running",
+  "expected_server_starts": 93,
+  "group_status_counts": {
+    "ok": 52,
+    "invalid": 14,
+    "running": 1
+  },
+  "expected_condition_runs": 246,
+  "condition_status_counts": {
+    "ok": 144,
+    "invalid": 28,
+    "running": 2,
+    "pending": 72
+  },
+  "trace_source": "synthetic",
+  "requested_restarts": 3,
+  "memory_guard_aborts_completed": 0,
+  "cleanup_failures_completed": 0,
+  "min_host_available_gib_completed": 15.463703155517578,
+  "source_state_sha256": "b29da1e76a03b37b6e64686cb902b268d77ee51916c242822aa92cd857b2c699",
+  "source_manifest_sha256": "bff95deafb13654ee555236fc501a36f606fe33b04c8693599f7a22460d2de88",
+  "source_fingerprint": "5e7aa37d918c9eb2943898548a1cf8c0809272d39802063e4a51932579a2b3d1",
+  "model_revision": "b9ce18a6887e18c089fdea8509a33e63429a3300",
+  "engine_image_id": "sha256:a0dfdeea1d42d4201c82d9bb44f2f4bb1ac2ef5aea196e9e0d1007a2834d2f70",
+  "scope": "Immutable interim snapshot. Incomplete; no default promotion. Raw local run and engine overlays are not included in this result-only publication."
+}
