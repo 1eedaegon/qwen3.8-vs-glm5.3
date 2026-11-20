@@ -1,5 +1,7 @@
 # Jetson Thor: Qwen / GLM / DeepSeek / Nemotron 벤치마크
 
+> **11월20일 중간 결과:** [Thor 반복 검증 고정 스냅샷·CSV·그래프](docs/THOR-VALIDATION-INTERIM.md). 18:02 KST 기준66/93기동 완료, 144/246조건 채택. 동시성4·1초 도착의 겹침 미충족14묶음을 제외했으며 전체 검증과 최종 설정 선정은 진행 중이다.
+
 > **실험 전체 정리:** [Qwen·GLM·DeepSeek — 가설·검증·측정 지표·결과·주의사항](docs/MODEL-EXPERIMENTS-SUMMARY.md). 같은 프로토콜의 대표 비교와 과거 최적화 이력, KV·통합 메모리·컨텍스트 실패의 구분을 한 문서에 모았다.
 
 저는 엣지 머신의 통합 메모리에서 추론이 실제로 어떻게 돌아가는지 들여다보는 데 꽤 많은 시간을 썼습니다. CPU와 GPU가 같은 물리 메모리를 공유할 때의 실행을 다룬 [Ghidorah](https://arxiv.org/abs/2505.23219), 모델 적재 비용을 줄이는 [UMLoad](https://arxiv.org/abs/2611.04253), prefill과 decoding의 간섭을 분석한 [DistServe](https://arxiv.org/abs/2401.09670)를 함께 읽었습니다. 이 논문들의 실험 장비와 조건은 아래 Thor 측정과 다릅니다.

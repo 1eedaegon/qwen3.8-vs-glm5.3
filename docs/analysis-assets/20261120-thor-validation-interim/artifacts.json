@@ -1,0 +1,80 @@
+{
+  "scope": "interim result publication; excludes this self-referential hash manifest and README pointer",
+  "files": [
+    {
+      "path": "docs/THOR-VALIDATION-INTERIM.md",
+      "bytes": 6532,
+      "sha256": "7e1c993f9706811cd0529c1b972db24d1900914defaa6e7637c555b3a62cab7f"
+    },
+    {
+      "path": "docs/analysis-assets/20261120-thor-validation-interim/conditions.csv",
+      "bytes": 51177,
+      "sha256": "44036929235a19b541f510170cc93719d212f7742b9c693c83e0c1f01479ef05"
+    },
+    {
+      "path": "docs/analysis-assets/20261120-thor-validation-interim/mixed-completion.png",
+      "bytes": 284460,
+      "sha256": "5d05000dc6999fd6737722daefb6a6068ec34dccea936d828f99444cf76b7b9f"
+    },
+    {
+      "path": "docs/analysis-assets/20261120-thor-validation-interim/mixed-completion.svg",
+      "bytes": 157622,
+      "sha256": "9a7600903e45aa1ebc02d1746105976f00c7b7f9e50b01e93e224c03971631ed"
+    },
+    {
+      "path": "docs/analysis-assets/20261120-thor-validation-interim/mixed-gap.png",
+      "bytes": 245373,
+      "sha256": "680b75977f646bfbab2e4c7b59331b33d2d02ac0de8e7b58411010dc2c31ee98"
+    },
+    {
+      "path": "docs/analysis-assets/20261120-thor-validation-interim/mixed-gap.svg",
+      "bytes": 170016,
+      "sha256": "35eef45a75f51e7206db6aa797227e72155b2ae0895dabcae35445cabd00a831"
+    },
+    {
+      "path": "docs/analysis-assets/20261120-thor-validation-interim/mixed-long-ttft.png",
+      "bytes": 281928,
+      "sha256": "efe975ffd6f740ef3828f86154cb6e892432b74f976a1f27c244370f3353ef01"
+    },
+    {
+      "path": "docs/analysis-assets/20261120-thor-validation-interim/mixed-long-ttft.svg",
+      "bytes": 159062,
+      "sha256": "0559ba5f99c5181f516b20dac75eec6fed292383e2bb4f469df42363ae92c8b0"
+    },
+    {
+      "path": "docs/analysis-assets/20261120-thor-validation-interim/mtp-throughput.png",
+      "bytes": 110124,
+      "sha256": "a26927b46961eb5d3993ac144598d0adc7ac1d69a0160bd236901499294fab8e"
+    },
+    {
+      "path": "docs/analysis-assets/20261120-thor-validation-interim/mtp-throughput.svg",
+      "bytes": 64993,
+      "sha256": "4d8933dfebc78cc51d9b79a7d22073f5c3159823c7e5b5743957a144c95e647b"
+    },
+    {
+      "path": "docs/analysis-assets/20261120-thor-validation-interim/prefix-ttft.png",
+      "bytes": 119205,
+      "sha256": "12bc7cf96f1580daefbb0ea48f63b82ceb11409bbfe5ca5b29ec92851fe30ed7"
+    },
+    {
+      "path": "docs/analysis-assets/20261120-thor-validation-interim/prefix-ttft.svg",
+      "bytes": 76385,
+      "sha256": "57f3e3e446d3b3baafeb6bcfda41c9d06d0a9a6f9e9f9be90f8238235b34293b"
+    },
+    {
+      "path": "docs/analysis-assets/20261120-thor-validation-interim/stability-memory.png",
+      "bytes": 180202,
+      "sha256": "a042db45af88373972074a824ccd225f1ce6777a2de452f98b1dd4769919c3e2"
+    },
+    {
+      "path": "docs/analysis-assets/20261120-thor-validation-interim/stability-memory.svg",
+      "bytes": 145206,
+      "sha256": "5a34570d8318647686f78f569e05affbfdd25c2cd72bc46cef913eb6baf1e632"
+    },
+    {
+      "path": "docs/analysis-assets/20261120-thor-validation-interim/summary.json",
+      "bytes": 1125,
+      "sha256": "4e5cf649aee7d4d35ce7d9fa0d84c2096122e083dca9d21b6ca89618cb6de8a3"
+    }
+  ]
+}
