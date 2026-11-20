@@ -1,4 +1,4 @@
-# Jetson Thor: Qwen / GLM / DeepSeek / Nemotron 벤치마크
+# Jetson Thor: Qwen / GLM / DeepSeek and Nemotron
 
 > **11월20일 중간 결과:** [Thor 반복 검증 고정 스냅샷·CSV·그래프](docs/THOR-VALIDATION-INTERIM.md). 18:02 KST 기준66/93기동 완료, 144/246조건 채택. 동시성4·1초 도착의 겹침 미충족14묶음을 제외했으며 전체 검증과 최종 설정 선정은 진행 중이다.
 
