@@ -1,0 +1,7 @@
+{
+  "exit_code": 0,
+  "seconds": 0.28109410405158997,
+  "stdout": "{\"prepared\": \"/data/models/b9ce18a6887e18c089fdea8509a33e63429a3300/text\", \"revision\": \"b9ce18a6887e18c089fdea8509a33e63429a3300\"}\n",
+  "stderr": "",
+  "scope": "real full-model prepared volume; network disabled; no weights downloaded"
+}

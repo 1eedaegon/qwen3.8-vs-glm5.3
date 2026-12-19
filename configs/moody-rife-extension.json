@@ -1,0 +1,42 @@
+{
+  "upstream_revision": "26545cc2dd95bc3d27f056016300673bdeee78f5",
+  "changes": [
+    "RIFE-only registration",
+    "relative utility import",
+    "weights_only=True"
+  ],
+  "files": [
+    {
+      "path": "vfi_utils.py",
+      "source": "https://raw.githubusercontent.com/Fannovel16/ComfyUI-Frame-Interpolation/26545cc2dd95bc3d27f056016300673bdeee78f5/vfi_utils.py",
+      "upstream_sha256": "078d1c7fbc9a4914527f19c1b61c35af31cb5b4754b15dc3d0e50195ab9b889a",
+      "sha256": "078d1c7fbc9a4914527f19c1b61c35af31cb5b4754b15dc3d0e50195ab9b889a"
+    },
+    {
+      "path": "rife/__init__.py",
+      "source": "https://raw.githubusercontent.com/Fannovel16/ComfyUI-Frame-Interpolation/26545cc2dd95bc3d27f056016300673bdeee78f5/vfi_models/rife/__init__.py",
+      "upstream_sha256": "416616e737e6bafb62b6df83eeb9829377fa45a2e2c403f4d818d8ce9dd9b11d",
+      "sha256": "b460d180ac3eecdf58c703b494b5414fe79237497c26c77bb6bad41e5baae322"
+    },
+    {
+      "path": "rife/rife_arch.py",
+      "source": "https://raw.githubusercontent.com/Fannovel16/ComfyUI-Frame-Interpolation/26545cc2dd95bc3d27f056016300673bdeee78f5/vfi_models/rife/rife_arch.py",
+      "upstream_sha256": "1cb6a4ef8f38b12cbfc260df4f8656a92e5c89f0e764b8f2339beb411147311c",
+      "sha256": "1cb6a4ef8f38b12cbfc260df4f8656a92e5c89f0e764b8f2339beb411147311c"
+    },
+    {
+      "path": "LICENSE",
+      "source": "https://raw.githubusercontent.com/Fannovel16/ComfyUI-Frame-Interpolation/26545cc2dd95bc3d27f056016300673bdeee78f5/LICENSE",
+      "upstream_sha256": "229c606f2589aca9b452bb4483390076eb0fbdb4885a57208d0ca7736fb3ad5d",
+      "sha256": "229c606f2589aca9b452bb4483390076eb0fbdb4885a57208d0ca7736fb3ad5d"
+    },
+    {
+      "path": "__init__.py",
+      "sha256": "c7000504d8e2d7da3c1e70bf21d7f1300d737c3ab9826dd56f1ba5a30bab71b7"
+    },
+    {
+      "path": "config.yaml",
+      "sha256": "2f1e278ba531f193be04cb401d63d46802ac3aaa684bf42d012e64c33a715234"
+    }
+  ]
+}

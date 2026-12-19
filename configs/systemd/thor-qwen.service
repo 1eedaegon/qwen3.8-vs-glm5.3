@@ -1,0 +1,17 @@
+[Unit]
+Description=Qwen candidate with monitored memory and scoped cleanup
+
+[Service]
+Type=exec
+WorkingDirectory=%h/workspace/qwen3.8-vs-glm5.3
+Environment=PYTHONPATH=%h/workspace/qwen3.8-vs-glm5.3
+Environment=THORBENCH_SERVICE_SCOPE=thor-qwen
+Environment=PATH=%h/.nix-profile/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+ExecStart=/nix/store/jfx4azjqw2faq3fqdxn18nz6llbcj5pf-python3-3.13.12-env/bin/python -m thorbench.qwen_service start
+ExecStopPost=/nix/store/jfx4azjqw2faq3fqdxn18nz6llbcj5pf-python3-3.13.12-env/bin/python -m thorbench.qwen_service cleanup
+KillMode=mixed
+TimeoutStopSec=750
+Restart=no
+
+[Install]
+WantedBy=default.target

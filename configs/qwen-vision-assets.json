@@ -1,0 +1,16 @@
+[
+  {
+    "model": "qwen",
+    "quant": "mmproj-f16",
+    "repo": "unsloth/Qwen3.8-Flash-Next-GGUF",
+    "revision": "766911a6b7369840a91dbcd95f9f997acaab6cd6",
+    "files": [
+      {
+        "path": "mmproj-F16.gguf",
+        "size": 904004000,
+        "sha256": "1f7b7f0b984cf065c604360c29c8098362ed61b290db0ff12c6f360bb1a8a980"
+      }
+    ],
+    "bytes": 904004000
+  }
+]

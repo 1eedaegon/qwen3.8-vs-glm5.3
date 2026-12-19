@@ -1,0 +1,5 @@
+{
+  "samples": 323,
+  "minimum_host_available_gib": 21.994735717773438,
+  "scope": "host MemAvailable during the second acceptance run; not per-process VRAM"
+}

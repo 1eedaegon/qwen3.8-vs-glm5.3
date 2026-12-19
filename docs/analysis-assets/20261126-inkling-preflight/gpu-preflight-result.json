@@ -1,0 +1,11 @@
+{
+  "exit_code": 125,
+  "elapsed_s": 0.7928211791440845,
+  "image_id": "sha256:decf6c553c4877475eb0b95c62c9d48ab5e9e844a6ad9a8927d31f643bed9469",
+  "scope": "NVIDIA runtime requirement check only; rejected",
+  "phase": "container creation rejected before Python execution",
+  "gpu_tests_executed": false,
+  "model_weights_downloaded": false,
+  "inference_benchmark_executed": false,
+  "planned_scope": "no model loaded; registry, patch markers and small BF16 CUDA matmul only"
+}

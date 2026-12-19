@@ -1,0 +1,11 @@
+{
+  "boot_id": "28faae79-8afe-4f6f-9802-88afee9cf924",
+  "prior_completed_groups": 4,
+  "gpu_power_control": "on",
+  "min_free_kbytes": 2097152,
+  "kernel_fault_action": "stop current container and do not advance",
+  "post_reboot_groups": [
+    5,
+    6
+  ]
+}

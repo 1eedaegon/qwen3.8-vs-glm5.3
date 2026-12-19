@@ -1,0 +1,28 @@
+{
+  "order": [
+    "qwen",
+    "inkling",
+    "inkling",
+    "qwen",
+    "qwen",
+    "inkling"
+  ],
+  "common": {
+    "--max-model-len": "32768",
+    "--max-num-seqs": "1",
+    "--max-num-batched-tokens": "2048",
+    "--kv-cache-memory-bytes": "8589934592",
+    "--kv-cache-dtype": "bfloat16",
+    "--gpu-memory-utilization": "0.1"
+  },
+  "prefix_cache": false,
+  "output_tokens": 256,
+  "restarts_per_model": 3,
+  "samples_per_case_per_restart": 3,
+  "speculation": {
+    "qwen": "MTP3",
+    "inkling": "DSpark7"
+  },
+  "runtime_versions_differ": true,
+  "input_text_is_identical_but_tokenizers_differ": true
+}

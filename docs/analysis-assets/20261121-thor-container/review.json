@@ -1,0 +1,40 @@
+{
+  "scope": "Inline code/security review and CPU regression; GPU follow-up and real model checks are separate",
+  "test_count": 39,
+  "failures": 0,
+  "coverage_percent": 90.74803149606299,
+  "review": {
+    "critical": [],
+    "high": [],
+    "checks": [
+      "argv arrays avoid shell interpretation",
+      "only owned containers removed after identity checks",
+      "generated source restricted to stats.py; tests run with no network or writable host mount",
+      "timeouts and cancellation preserve request evidence",
+      "existing services restored by established lifecycle",
+      "new generation-relative protocol does not overwrite original failed results"
+    ],
+    "limits": [
+      "small tool probe is not adversarial code correctness evaluation",
+      "actual application client integration not included",
+      "runtime packaging requires existing local model and prepared assets"
+    ]
+  },
+  "source_sha256": {
+    "thorbench/validation/gated.py": "8c0b63bb321e65c6fd633d62d34017930dde7a1caade319233e06a41f7cf694d",
+    "thorbench/validation/gated_campaign.py": "5da440739729f670ff5cef92cc4bd297c774040f5c643fdf91f0cffc378074bf",
+    "thorbench/packaged_qwen.py": "602cf04e373c081fa944c947d856a513dd79a758a47f9ad671a507f976a36bac",
+    "thorbench/packaged_entry.py": "335172170ff817ee6f03fdcf7c85b05bb455ecbc98a331f357623025e51889f3",
+    "thorbench/agent_smoke.py": "9dcd1237fb28482c24dbf186301b59ed24068a3ef0c8f36d011b8ac61ccd8d0c",
+    "thorbench/release_check.py": "1dcbd90975e0d867478b3e544f6455bd2825dd30fa0a101d48f976c1c7e2e3ed",
+    "scripts/qwen-container.sh": "afb01805760dbafc87828c73eb2a4e695f5b190c6da490c245ed900b60e0d8f3"
+  },
+  "coverage_modules": [
+    "validation.gated",
+    "validation.gated_campaign",
+    "packaged_qwen",
+    "packaged_entry",
+    "agent_smoke",
+    "release_check"
+  ]
+}

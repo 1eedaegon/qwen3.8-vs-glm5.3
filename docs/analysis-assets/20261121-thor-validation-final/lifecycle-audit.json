@@ -1,0 +1,776 @@
+{
+  "scope": "Original93start lifecycle audit; follow-up excluded",
+  "group_status": {
+    "ok": 75,
+    "invalid": 18
+  },
+  "startup_s": {
+    "n": 93,
+    "median": 333.01561909681186,
+    "min": 329.22650759201497,
+    "max": 338.5011538108811
+  },
+  "memory_guard_aborts": 0,
+  "unverified_shutdowns": 0,
+  "cleanup_error_groups": 0,
+  "restoration": {
+    "verified": true,
+    "http": {
+      "qwen": 200,
+      "chat": 200,
+      "comfy": 200
+    },
+    "qwen_reply": "4",
+    "verified_at": 1795182814.6557431
+  },
+  "source_records": [
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b4096-p131072-d1-c2/ready.json",
+      "sha256": "32b2070b8e9b45f70c3cb96eb7e72f944d4b5fb6394750a30303de771a8000c4"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b4096-p131072-d1-c4/ready.json",
+      "sha256": "24d16094e3a917d98b24ee3a63701b357f9aafc4bed54c94f45f93f26eb8a308"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b4096-p131072-d3-c2/ready.json",
+      "sha256": "3ca93e053daf916194e83d99454c4c1cff10d9926f24fcf399a68991c0a1a8e4"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b4096-p131072-d3-c4/ready.json",
+      "sha256": "d731be7fb37eb741c50208166554f0512133f92fff5fe044926c22237a819f5e"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b4096-p32768-d1-c2/ready.json",
+      "sha256": "404df561c56354dd6ce8401ecf84be54818d86588c33eac0c4dc04d965e08ea3"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b4096-p32768-d1-c4/ready.json",
+      "sha256": "2031a1bd4cff0f60f047a6007282346037063cc28d2d9e5f74dc5eaeb0071af7"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b4096-p32768-d3-c2/ready.json",
+      "sha256": "e4999fbfa72417e765cf8eaae78c4529d0a2a6404f979d9f14ed857af98ed70b"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b4096-p32768-d3-c4/ready.json",
+      "sha256": "013cb078c5c42e7e1cd74404d9a81ecc4ac053802a67ec8f43749473c1e9051d"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b4096-p8192-d1-c2/ready.json",
+      "sha256": "187fc8f347e511d9f2243318dfe8dbc3caa09c0ee3d1ddeea7f9481c6bd4aa14"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b4096-p8192-d1-c4/ready.json",
+      "sha256": "b50b3c1a1463f71063b356aaca844abca101ed679e357121a9d7d150c80f628a"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b4096-p8192-d3-c2/ready.json",
+      "sha256": "6a654f5670a840b16ab6b13bacbaebd7a023cb9414d6ca992a3948a9775f01d0"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b4096-p8192-d3-c4/ready.json",
+      "sha256": "d4f9ecee6eb7eb34aa8030e7d2a61bddea4b0fddcf49bae9afd97c8733c42a8d"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b8192-p131072-d1-c2/ready.json",
+      "sha256": "22f0175466531983793367ef0526d79e40045836e318e667f49855e343d749f0"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b8192-p131072-d1-c4/ready.json",
+      "sha256": "0efb82ec278222b5dc5cf3d9b025ee2a5cd3d4abea85724f8c90126e592c6d6d"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b8192-p131072-d3-c2/ready.json",
+      "sha256": "895287a874baa3b70bbdb07699bc5705ed177e0987d7e8b1bc91a7280d47c1bf"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b8192-p131072-d3-c4/ready.json",
+      "sha256": "404b3ae47fd115c14dd8ea86ff46eaaa282a82f952c743eb7b2270ce8066379a"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b8192-p32768-d1-c2/ready.json",
+      "sha256": "38dd5b7271f90b64aad4ff69f66483bed422340d1d1790fd15e836ed94177cd9"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b8192-p32768-d1-c4/ready.json",
+      "sha256": "8c40c36d7104eec53bc1c0f1bed3ad7f6e83b1d721b46e92fa72fe596d437f7a"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b8192-p32768-d3-c2/ready.json",
+      "sha256": "62ef3bd5015c171781ab22fc6b619f093e34b1128cd7aabbe512e9bd7c3e8acf"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b8192-p32768-d3-c4/ready.json",
+      "sha256": "84373418a51f4400711c15bb54dac17163578b34027a3d0d5be363f7ea864505"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b8192-p8192-d1-c2/ready.json",
+      "sha256": "f19f8cce5deeae50cf2306d10c050a879c7739a2647f3d30c1a17b037c6efbf6"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b8192-p8192-d1-c4/ready.json",
+      "sha256": "2d702734565a44413fcad4da9af11839eb6755e7122adf94ed198169ab6eb102"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b8192-p8192-d3-c2/ready.json",
+      "sha256": "07144fc5338e3b209023d9940edd3ce70e865f7803d104702e47a02135f7ad8c"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b8192-p8192-d3-c4/ready.json",
+      "sha256": "ba64a127af59ef3404ad61a8d1954583390ad7fe55351febbe5cc0b817edc6e5"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mtp-k3/ready.json",
+      "sha256": "a4e0a2ec6c18424259eb7262d16515d9161980cb64a87858239795c1a5d23700"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mtp-k4/ready.json",
+      "sha256": "f3d0be65a44fc5bb683f477ffe7ccb947e85f00dbc5d86ef74738d0bcd37856e"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-prefix-off/ready.json",
+      "sha256": "92347c2d712863d3156cf46d205fbc6fce83f4f4d391d71c1efff6e84e771b46"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-prefix-on/ready.json",
+      "sha256": "b0b1a653e210097b76aee46e12163770ab58a72a4e55184d4fd446079081406e"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-soak-m3-b4096/ready.json",
+      "sha256": "26ed79d73bdd00d64326b6ddc74c1f16c105add4244b001471d93959ab30bf48"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-soak-m3-b8192/ready.json",
+      "sha256": "06cf2fda06bd09665c8ace494b14f1a5ca779a14a4ac17529f1cdc36091ab90d"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-soak-m4-b8192/ready.json",
+      "sha256": "154505b37292c0a84ac38b3bfb5e311b5aae4bfb6abda39e247e9cef52631cc0"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b4096-p131072-d1-c2/ready.json",
+      "sha256": "785b26ae1a6f1fd0a46a38712006f673fc504c48070f1a772fd0d740492685e3"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b4096-p131072-d1-c4/ready.json",
+      "sha256": "fe2f6eb74066fbc0eb45c2d2c168ff35d9aab6f688249497f5ba83bbd26edd8f"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b4096-p131072-d3-c2/ready.json",
+      "sha256": "73aa60456c00eeac1a3c1dca4ce287653548dccd73805de8fe95b66bad27dcae"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b4096-p131072-d3-c4/ready.json",
+      "sha256": "2d78767e9b8c07ec27f1a1159b183de12d6b067d1a0efca102aa93bb6ea646db"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b4096-p32768-d1-c2/ready.json",
+      "sha256": "4ee217058c7ef36a2f632406abc2d887e6702d998c36036bdce45f1c5cf0cb0d"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b4096-p32768-d1-c4/ready.json",
+      "sha256": "23d6bea20c2ef27ddfa705354e084ace588cd10d46eb0b6c1be081e8d3edd86f"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b4096-p32768-d3-c2/ready.json",
+      "sha256": "306dfced1935fa1730fe3f00dcd210da24851cc7cfbf574a421745a770ee1bd3"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b4096-p32768-d3-c4/ready.json",
+      "sha256": "ad998ebee31497623c3bb041d466386fd0205bb96e7956db60d2ba47b7076b6e"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b4096-p8192-d1-c2/ready.json",
+      "sha256": "baa8ec37a2103c7d4fee9300153ddb4e25e4c17da55d37070fcff8f01dab5683"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b4096-p8192-d1-c4/ready.json",
+      "sha256": "2ed821219eefb4fc8340aa3d741a0a6184460f61691a97f4c7dd87bb55984445"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b4096-p8192-d3-c2/ready.json",
+      "sha256": "d0e52da81408436256c66b00d4d93f3463cb3cb1e0e69409716497b800c0cf20"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b4096-p8192-d3-c4/ready.json",
+      "sha256": "ff27fbb4b739129c2df3442e6c268965a5100a22243fca1a122153d83111e96a"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b8192-p131072-d1-c2/ready.json",
+      "sha256": "a93125b687c0b84aac08f736db291ac71ed44f68e654324a35a7de0f022f465c"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b8192-p131072-d1-c4/ready.json",
+      "sha256": "2a4291dca8ab0762a080931926aac0f42a8d44a936784f831afc7903eb2392ba"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b8192-p131072-d3-c2/ready.json",
+      "sha256": "7a3aed2e6acc7e8ab88bccd497a184a58f7a5dabdbd241ecbf8ff8a4141fd344"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b8192-p131072-d3-c4/ready.json",
+      "sha256": "bad059ac268dbd509d12748aaad009e69d530dc807a02d8420b9cb88539aa592"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b8192-p32768-d1-c2/ready.json",
+      "sha256": "24ec6021fc4c1faa88a8e3257318d20b2c721c92d45153bd0053fdca913e5b15"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b8192-p32768-d1-c4/ready.json",
+      "sha256": "e608dc48b8671908909f2647fd040e731d879d7f6cfe1673ff9b8b32bc6d4325"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b8192-p32768-d3-c2/ready.json",
+      "sha256": "ecca48758185e5b5c1643e9f5c6708718bf03b71b51e7d09826acdfca3549fcb"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b8192-p32768-d3-c4/ready.json",
+      "sha256": "f27bde939e3835c3dd9850fafb7fc515236906a4a11c47ae5eefb03f29bdc228"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b8192-p8192-d1-c2/ready.json",
+      "sha256": "cc08ec8a62db6d71d7a5cacfd4c38b2903cf339ef9777997f6504d98f56cc256"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b8192-p8192-d1-c4/ready.json",
+      "sha256": "4201131bf9a9e474e1fef72dc7e15e19b9bb37a95572ecc3c258fdd6c89859c3"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b8192-p8192-d3-c2/ready.json",
+      "sha256": "e53fef3518044d15e326d0df0421eac33048b013ab84d3790cfc0cf1ad348ab1"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b8192-p8192-d3-c4/ready.json",
+      "sha256": "4368162f56d65b0d5efd42de5cb35a2833c68e7b114c8b8e1874ed8c7406b8b7"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mtp-k3/ready.json",
+      "sha256": "65bc95d63b179cc0b54f1b731f1e24dfedb2c56171f0706f3abb34556bc5d7b0"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mtp-k4/ready.json",
+      "sha256": "28601a666e374c16e4c55665e9ead0d8990a6d2ac58472f0e7382b8f1b97c0b5"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-prefix-off/ready.json",
+      "sha256": "35b096326b4f61273791fa72f0bdd11089ed8fa556f32db1ccd60a2b7e2c2e14"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-prefix-on/ready.json",
+      "sha256": "2129d6972e557f888f4943315a764d14abbb09ca74309b51c80c5b42c08a0e01"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-soak-m3-b4096/ready.json",
+      "sha256": "6cc3a4ddee7795d29fc248a72058f50e80654bf3dc4bb26d4d2336bd9ee7f651"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-soak-m3-b8192/ready.json",
+      "sha256": "71bbdb287b9292f9f50b1e1299d0ea1adf83921f13b23348e4ba2b36cdf8cbd0"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-soak-m4-b8192/ready.json",
+      "sha256": "f87c0c22a6cabd29bbf7c6105a6daa2134a2f3cf3a12415c9fc7fbf6be13f4c3"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b4096-p131072-d1-c2/ready.json",
+      "sha256": "cc03d25aa95486942e6caf8501f0e01a5835afd3e5c6580eaf4f6e5a94795155"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b4096-p131072-d1-c4/ready.json",
+      "sha256": "d1be18086edc9880d23226d179b218e316645c1dab3f75c6ff6afd2054d491e3"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b4096-p131072-d3-c2/ready.json",
+      "sha256": "942ef6fc4f655dacf21d1425b52775df0e35647be8f6fe7e5ba10ffc3b198aec"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b4096-p131072-d3-c4/ready.json",
+      "sha256": "66935f8f6a4776dd818eb8fb53f72d11da65735436b014beddec40fe178bcf07"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b4096-p32768-d1-c2/ready.json",
+      "sha256": "81db0c549fc1270ba28771ccdb654049b64c067c4d4692df39dd434624111ab3"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b4096-p32768-d1-c4/ready.json",
+      "sha256": "a7c84f6d97c4008d1e805650a1429785e84feef2bad54c8bb6ac433b21368b30"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b4096-p32768-d3-c2/ready.json",
+      "sha256": "60c8e3a3d477451ef09b2cdd5e0db15955a7b0230fe9cfccf1ae81eec549a24c"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b4096-p32768-d3-c4/ready.json",
+      "sha256": "7bb39381bb1fa39029a63535e9904464c81fc387e467841e2cfa37589cd9289c"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b4096-p8192-d1-c2/ready.json",
+      "sha256": "7dbeafb594b27880b31804a5d4fe78c85ab487d91e9e6170ed30f3a39ecae490"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b4096-p8192-d1-c4/ready.json",
+      "sha256": "7885c0a3cb8b52391d6d07b16bed5bf4a28ca64f2996aca9a6143049b10c8dd8"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b4096-p8192-d3-c2/ready.json",
+      "sha256": "4a055c7d241a34d8d58f7d8dd910e705c2b9b509c1357dd5dd3b2d2f0ee17d69"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b4096-p8192-d3-c4/ready.json",
+      "sha256": "75f905b10942735746911a8d7ff6eb0d04d6ed46ed06565359e438661823570f"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b8192-p131072-d1-c2/ready.json",
+      "sha256": "7f0e6baf6bd26d51a2aee8a83a89b6b7f49fab50b2eb64f768699bba0086f39c"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b8192-p131072-d1-c4/ready.json",
+      "sha256": "cbbe220e07c0bfcc93accdbab0c526c1a21c5a63399c436514a7a11edf167775"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b8192-p131072-d3-c2/ready.json",
+      "sha256": "a72573edbcf70be77e01773ca50e83f092a64ae0e4b1411f2987cc351d0b1f54"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b8192-p131072-d3-c4/ready.json",
+      "sha256": "2ac860972a51e6a41a1973735da96f57ce691573679b1363496f7a9b2b0b1291"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b8192-p32768-d1-c2/ready.json",
+      "sha256": "6b99255f514fe7a053dff310c9c94f36ce1ce5b4fd76564ac48824388df29ec2"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b8192-p32768-d1-c4/ready.json",
+      "sha256": "a3ae7631c0861f9458fa6fd45ca032f7d27c20adcbae190653c4e4ba39bd7377"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b8192-p32768-d3-c2/ready.json",
+      "sha256": "a1cd12be216f958f0a0158ccf59149939a2162c496c9d49dc11fda0e2de6d40b"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b8192-p32768-d3-c4/ready.json",
+      "sha256": "96d368921880f5ac07fa30ad59362979e33a1c67b9a2e04546497439e15028dc"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b8192-p8192-d1-c2/ready.json",
+      "sha256": "9e5109bc5b72f35ba7e39b0abd7dfb916d2b49fcfc383e8b59b52be8b107694e"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b8192-p8192-d1-c4/ready.json",
+      "sha256": "7e1b793149f425f4a83261086d119fc579d5d6b51ecacba8da66e22192ab5137"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b8192-p8192-d3-c2/ready.json",
+      "sha256": "6cba3ed580416e9baadfb4c7f64d342269c3721470b07a230d75d3221672e5ac"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b8192-p8192-d3-c4/ready.json",
+      "sha256": "19f655d75e953f93319389b76a37ca814bafbc471aa9dad88bcf48448aefaa80"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mtp-k3/ready.json",
+      "sha256": "2ee1b818d9d8bf5397521ea06337783b55dd4b7d930b7efaa9788468352a88df"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mtp-k4/ready.json",
+      "sha256": "4b7dc43db3c828b018cc0cc0c6133af9aedfadc1228e0d5ec5ff588fad2e9107"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-prefix-off/ready.json",
+      "sha256": "84827a58bcc0db51f46ae6eb436079eceaae280c7c1ee31793f7258ed18bfdea"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-prefix-on/ready.json",
+      "sha256": "2f1bd0a4322138538c52e53dc17eee27963e143c93fb47cacf518e6c0006a788"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-soak-m3-b4096/ready.json",
+      "sha256": "4caee6abeed172d1ad7c049f1b57ef4fc1387344c2fa104a7f889dd648e305d8"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-soak-m3-b8192/ready.json",
+      "sha256": "5afd3cee4637a4e18bfc537185df636320696f610692d2d0c28eb6009a15ba68"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-soak-m4-b8192/ready.json",
+      "sha256": "fb7aff1aadbe3cf72802589da7ab51e4bd2bde02128fa070b3eb82f1584ff3fa"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b4096-p131072-d1-c2/completion.json",
+      "sha256": "e9304ef056f9c035d2bac8540d30acceadefec41c587f2e356c15883415b0d5d"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b4096-p131072-d1-c4/completion.json",
+      "sha256": "3c222c6d4cecfbc2e3de639603872f1d4071e630c2f44d1c3f2cfb64e7c2f9b8"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b4096-p131072-d3-c2/completion.json",
+      "sha256": "f0dea2a161c65bd62b83bec758859d1b9b96ee13338f06ade69c8d1c8c5a7b85"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b4096-p131072-d3-c4/completion.json",
+      "sha256": "d4a9e30c344e09dbf631c39199da32fab6c3e97aba79d6564aa6392134a090aa"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b4096-p32768-d1-c2/completion.json",
+      "sha256": "1947b831b670b01ce83b8843eaf29ec87017cc69d733cad2b8302749b6db84c1"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b4096-p32768-d1-c4/completion.json",
+      "sha256": "d530de3c4eb7fe8dcb597787440362d561619fddbc1a082b12845d59716540b2"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b4096-p32768-d3-c2/completion.json",
+      "sha256": "b8ef94d5c21795f2eb58bbf54b75f542f58770455407784c7c84364b082ef60b"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b4096-p32768-d3-c4/completion.json",
+      "sha256": "11d1896cf9ac08b94655762d5ecb1fde33ae4c1b634643862d4aa8437ce0dc6e"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b4096-p8192-d1-c2/completion.json",
+      "sha256": "0c277108f1580cc7044296663b6e4be744ec09bf0d7e57897ed85222263193e2"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b4096-p8192-d1-c4/completion.json",
+      "sha256": "b7dcadad8b968f54f73891dd1ae92c8d9d02b4a35a18f698b3315b1500845459"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b4096-p8192-d3-c2/completion.json",
+      "sha256": "58e6642fbc63ab6f57f81b4a3b2db533d2a1b8b8ea01b17b39bf5f4236e73cea"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b4096-p8192-d3-c4/completion.json",
+      "sha256": "8ce1aef39f9b9f3a3f0ab471fd2fa1819173985b89c62e605bde409ee65f8652"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b8192-p131072-d1-c2/completion.json",
+      "sha256": "c22ce08ac19061c3ba05baf565489bf5cf5befd51d8bb415199539e67b3089a0"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b8192-p131072-d1-c4/completion.json",
+      "sha256": "b4c7c1ff27f4b5854fcd5afee7e7cb2e0e640a95e66870a828a1803a25faeb15"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b8192-p131072-d3-c2/completion.json",
+      "sha256": "49e76e9d7d456a212688aae59d93bf1caab7e8cd5f0c5829477145a32799c8e9"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b8192-p131072-d3-c4/completion.json",
+      "sha256": "94142126454a8d556322af719ab58b23669bc4342d4fd7f923d23bf890bfbf64"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b8192-p32768-d1-c2/completion.json",
+      "sha256": "c8b14e1eb07acfa978a544d02b90077eb117dde0fe2ed2460b256efea8dfbcce"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b8192-p32768-d1-c4/completion.json",
+      "sha256": "d1388fbf03241f3f328c53d24a5352d9a5398d8a534189bf02d239e091d76118"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b8192-p32768-d3-c2/completion.json",
+      "sha256": "eb29497680764735c9364e3865dea24929a1fb8110bd113b32d6acceea5540b6"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b8192-p32768-d3-c4/completion.json",
+      "sha256": "49fbe0b3d329fc1330adf4944676c3662dff7e03403b35f4dd6718b135bb977e"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b8192-p8192-d1-c2/completion.json",
+      "sha256": "785b4ce4a72bdaebe170fe0c8d178b6e151cbd1483146ca94aa85dad0041439a"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b8192-p8192-d1-c4/completion.json",
+      "sha256": "feb16f755219ae097f29b88fe2171b0dbf41fd452bafbd9189da85b56a0bcf7a"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b8192-p8192-d3-c2/completion.json",
+      "sha256": "e3c57531498c24025420b1cb3dbbf545c977ba126a6e49a34fe4b32d92275e46"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mix-b8192-p8192-d3-c4/completion.json",
+      "sha256": "83acf0f5e302e9d438552b8ef0fd9536f5bbfb9b8aef14686a715c70b0efbe17"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mtp-k3/completion.json",
+      "sha256": "7ee1705db926acc9b61b1154a45a2d225c8911272a2bbf14575b9da6be072c33"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-mtp-k4/completion.json",
+      "sha256": "dacce8b5adbd9d7c67974147a87caf62c849a3ae642ead8ca031537a6d4f5549"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-prefix-off/completion.json",
+      "sha256": "9612904b9a1c7d2803ff09213090af9ee7cda1d64a892cd206bd17c1a83fc019"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-prefix-on/completion.json",
+      "sha256": "835ef0e161979a16943311da07cf545e655b4fe4357f6d81f3b70288b4cceece"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-soak-m3-b4096/completion.json",
+      "sha256": "7a6c9eab75bf56973fda9305752178018bf320cb27e0840ffd28a3f277b0a74f"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-soak-m3-b8192/completion.json",
+      "sha256": "745d70d224153a5135078b572a284f067b769a77cfcb44695c2fb1b0fe9e4cc9"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r1-soak-m4-b8192/completion.json",
+      "sha256": "bf0824428bbefc2065a4526f8d959078dab5f53ff905489f4620294776852981"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b4096-p131072-d1-c2/completion.json",
+      "sha256": "417f79d2b306459ded8f09e28d7dc47c58ff88b0ac419656c93e62037d462279"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b4096-p131072-d1-c4/completion.json",
+      "sha256": "7e954caa7f537c13c5102f0f4f78e3a990cdb4093e0f8c1a29241df0c6a7bf74"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b4096-p131072-d3-c2/completion.json",
+      "sha256": "71c146e76723732cd2c2b422787a71d9f6139658f3c9f5f29b67c034e8bb8e1e"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b4096-p131072-d3-c4/completion.json",
+      "sha256": "dc3dbd31a9d9b0d85adb26555e3a7f83db64af46a1c504b0537b9ec7aea84c3e"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b4096-p32768-d1-c2/completion.json",
+      "sha256": "0bb6d15a242e983300058ae5bcb3cc39c76ac1ea672a9aa543245c72dca42f98"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b4096-p32768-d1-c4/completion.json",
+      "sha256": "aa05d3832c36c8b35bb681773761b97d70380bba7d1f95afaba7ce67c6cac318"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b4096-p32768-d3-c2/completion.json",
+      "sha256": "c2c0c81b63c34c3f345289f8b61e08477dc824ceac0d401456b35ac6ef6a9a1b"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b4096-p32768-d3-c4/completion.json",
+      "sha256": "4f8863855f4dc76a80c648afad72f7179906336b1ef3ebfd8518ccd44a93ade8"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b4096-p8192-d1-c2/completion.json",
+      "sha256": "1ce1dd033639efd4dbbd7290330f23beb46b26b028f3e30f2b29fe2eb3ccdeaa"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b4096-p8192-d1-c4/completion.json",
+      "sha256": "eee4a71871e2efb55df84260c786897851e015e9ca7b7c29d7e767487ca5cc64"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b4096-p8192-d3-c2/completion.json",
+      "sha256": "285d5b951dffaad655af1ec87312a81d09ee62de131d7f1024551d123178ab83"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b4096-p8192-d3-c4/completion.json",
+      "sha256": "796821e8015abe17fe27b2967477eeb77a5ef1a3ef15adc700054cf0d5a1ddef"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b8192-p131072-d1-c2/completion.json",
+      "sha256": "f4b7b76d9b2d320c473c3970d55da64f3c31623302436fb2d310ee052bd557b3"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b8192-p131072-d1-c4/completion.json",
+      "sha256": "0237c964ecb165ceb0a0cb2a91cf5f340bfb6caabd67c156ef48ae31e69bb9db"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b8192-p131072-d3-c2/completion.json",
+      "sha256": "ff773a6eed13e435f724a0717d79dcfa85d80357ea6c1e47087851f88beac01a"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b8192-p131072-d3-c4/completion.json",
+      "sha256": "7aedcc1aa9360559e7a522bcfcba29cc2dacd231f89cb551a48efc3424eeeeed"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b8192-p32768-d1-c2/completion.json",
+      "sha256": "ec01f9f8dde46b6a985f749cc5ebcdffda9ced7439420f06e4c320d22bee2387"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b8192-p32768-d1-c4/completion.json",
+      "sha256": "f0903fb7d218969e8851418dabc682c9590ffac1e8a5dac641d33efd7c9ab051"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b8192-p32768-d3-c2/completion.json",
+      "sha256": "8917bc3409b4709e4586b26ca0ef3957abc683e36ac7dea357e78fd87941716e"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b8192-p32768-d3-c4/completion.json",
+      "sha256": "e666396e04b0ff8ae486ef2c280d3e8575de172cbc3f25af102b7c5679fd658e"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b8192-p8192-d1-c2/completion.json",
+      "sha256": "f0403fba73377e1024e6afb8580ed5b4a9ce7fc8e668e7ddba4bffc94e899bfd"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b8192-p8192-d1-c4/completion.json",
+      "sha256": "ddda478723e14f364596200bb04c4367d814fc11390b7dc0ae2da38d13dbf363"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b8192-p8192-d3-c2/completion.json",
+      "sha256": "4939c80e0d8e6987f044805807537ff69eb8026048d0a3a92b0152bb8532781c"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mix-b8192-p8192-d3-c4/completion.json",
+      "sha256": "a29457e08307e403debd2d3627c85c5240767df1d062296afcb511708b186bf1"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mtp-k3/completion.json",
+      "sha256": "93530cabdcbb4a296be4853a34b115b3a13a660f146c97a5b91ae8adcd1adf80"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-mtp-k4/completion.json",
+      "sha256": "4930655b51547e3dbba1773ccac06653e590f04c388faeb97f55a8d1513a5c50"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-prefix-off/completion.json",
+      "sha256": "bcc1ae8f939c100eff02df9ca2a42f5b00bba1ce994dc35dd91b4760b31372b8"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-prefix-on/completion.json",
+      "sha256": "fb564f14046a6b2654b86b798012a33b6a1e88698147d44dd5d18ee19bd09ea5"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-soak-m3-b4096/completion.json",
+      "sha256": "a92c65029550629aa4eb604989f627833f1bb0ed4c2d51d7bc7d5a3566a02d1e"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-soak-m3-b8192/completion.json",
+      "sha256": "353d7ff7d9a291f32269b00b2f72a6c71c35d2509c74673fdc70c95dc840fcdb"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r2-soak-m4-b8192/completion.json",
+      "sha256": "0b9dee70b026c9c162a55a477f1b8c998e3e6a6e4fd7dc054b36c98fadbafffd"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b4096-p131072-d1-c2/completion.json",
+      "sha256": "e74d2aedf5eaf7933568ed74d6c7520a5b059586048a8a10e44153e206d57ffc"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b4096-p131072-d1-c4/completion.json",
+      "sha256": "6df383afdec9dd1cd4672accb7b3d8a4c85aeecc062415d69fcd53e5deb894ab"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b4096-p131072-d3-c2/completion.json",
+      "sha256": "b99dc869885fa75416d174a381459230d445e91598960c024b34a7d05d6696ae"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b4096-p131072-d3-c4/completion.json",
+      "sha256": "0e61c46d3fa6c90e4b0b0dcdab75b40b50a51b9486b2a2a5e644627507240b9e"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b4096-p32768-d1-c2/completion.json",
+      "sha256": "befd9ead0f795ea00a80ef0b21a547720ee4f79f0a13260db8901f3e3f6203c4"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b4096-p32768-d1-c4/completion.json",
+      "sha256": "3cf47a1a057f0646af239af83aac803d6a79600f8bbb338cb21814e6bf2b8a37"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b4096-p32768-d3-c2/completion.json",
+      "sha256": "879e04d41232eba620674298f36ab209197710b4b108c4f28cd837fce15a5176"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b4096-p32768-d3-c4/completion.json",
+      "sha256": "8799ea3fc8ec1b88d76a9040dfbf215749146cd1de51b5e25a197af058341737"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b4096-p8192-d1-c2/completion.json",
+      "sha256": "db1877cf9033efe55435f2085f1fc2162a1644c12ac1f88f279cb63380bd9c62"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b4096-p8192-d1-c4/completion.json",
+      "sha256": "75f62a3f47a2dbefa55ceccb4b5831062a89b32de89ef9e4f216e6321023f378"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b4096-p8192-d3-c2/completion.json",
+      "sha256": "0985ab806df361141cd61399cec2d91725ed9fc97cb7321ca71c7958b6e72dc7"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b4096-p8192-d3-c4/completion.json",
+      "sha256": "c26aeea61395c9f68598eeee1c1b43cfec83fc256ef20b21074b803972246feb"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b8192-p131072-d1-c2/completion.json",
+      "sha256": "787fe12651d5e085715866a45e0ea6dc389db511113a9b788206dfb99641e9e2"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b8192-p131072-d1-c4/completion.json",
+      "sha256": "49674449847311a40adee849bce9d53b84e43b2518275ce85e39486a7f146f04"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b8192-p131072-d3-c2/completion.json",
+      "sha256": "3b177a5e76c97c1189649494f477429d5dde05ece5dd1eab0faca5b1a559129f"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b8192-p131072-d3-c4/completion.json",
+      "sha256": "fa968f278f83e8b853ffba39feb17ce9f124f9527aeab589a681a2905721cb72"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b8192-p32768-d1-c2/completion.json",
+      "sha256": "7c107b917f058feaf3ca96a8e132f80d31f1edba5e6a76ccdc011569ec9c88b7"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b8192-p32768-d1-c4/completion.json",
+      "sha256": "9d8dc3579b8d99ad9946713a74d3ceb1650945c813366ef88cf3dc1461660d8c"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b8192-p32768-d3-c2/completion.json",
+      "sha256": "30fc667d41dce0e90fcff22a3fa434c1444f4386308831df0bda5352e215429e"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b8192-p32768-d3-c4/completion.json",
+      "sha256": "6b4b101117ce365418a12ba2c9832bab0de7b771d417dc90461ef1669fcb615f"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b8192-p8192-d1-c2/completion.json",
+      "sha256": "e64ee5a704d469a5d4554c6467aa3434a0b03a8f4c5fffd79d171d72e9676ed7"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b8192-p8192-d1-c4/completion.json",
+      "sha256": "b7c6b0de69f775ff5112c5bcf2283af6506aed14482684c75374be887df561ef"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b8192-p8192-d3-c2/completion.json",
+      "sha256": "16a2b0895869f0ccbcccab310f02d921da046b6116a74d0e64b98299bf5bed52"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mix-b8192-p8192-d3-c4/completion.json",
+      "sha256": "28d0e9f3d07709d19487bb32ecd18320eef7ef08b5792bc8f03ae54a7748e7a7"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mtp-k3/completion.json",
+      "sha256": "fc007be27063d1e3559f6372a4537729aaf58e1cef7973933adfaa4aa9711874"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-mtp-k4/completion.json",
+      "sha256": "35b45c3223bcaedb0b3d7091ed85dd3c404e6f85b28e47c8b90098a919fe9690"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-prefix-off/completion.json",
+      "sha256": "b1e2ef81a7b3a9859f822b2ff49d72c537b4ab32a3561dba37fa98c08396e4b4"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-prefix-on/completion.json",
+      "sha256": "ebd00b34c679221f573eeab5c5360502f3a82c844bfc65a54802642a106959ac"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-soak-m3-b4096/completion.json",
+      "sha256": "82d682f0166d3d62c768cb166291921967c33f889bc100d13d47b9020d3c118a"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-soak-m3-b8192/completion.json",
+      "sha256": "44ebac3378b4dec254e4d62cd59817d7647559834d7186d8db521c7ec7b1e8bb"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/explore-v82-r3-soak-m4-b8192/completion.json",
+      "sha256": "acc1c654e50519d8f363c32d88d8c20999a37b6fcc71df5fa462a0f587f49a3f"
+    },
+    {
+      "path": "runs/thor-validation-20261120/invocations/0001/restoration.json",
+      "sha256": "14c2c753641d99ef8aaf89a59e082d1acacd870985894fcd613c6cbe547874fa"
+    }
+  ]
+}

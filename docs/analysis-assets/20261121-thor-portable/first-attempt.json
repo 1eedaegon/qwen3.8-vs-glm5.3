@@ -1,0 +1,5 @@
+{
+  "status": "failed",
+  "image_id": "sha256:f64c37e73343e887b7ac4ea056d30838167b70fcfe8fca3ad512c83a7f032335",
+  "error": "RuntimeError: cannot verify portable container identity"
+}

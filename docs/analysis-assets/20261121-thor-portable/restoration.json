@@ -1,0 +1,10 @@
+{
+  "verified": true,
+  "http": {
+    "qwen": 200,
+    "chat": 200,
+    "comfy": 200
+  },
+  "qwen_reply": "4",
+  "verified_at": 1795248208.8193946
+}

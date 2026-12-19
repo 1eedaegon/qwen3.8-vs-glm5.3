@@ -1,0 +1,39 @@
+[
+  {
+    "model": "qwen",
+    "quant": "iq3",
+    "repo": "unsloth/Qwen3.8-Flash-Next-GGUF",
+    "revision": "766911a6b7369840a91dbcd95f9f997acaab6cd6",
+    "files": [
+      {
+        "path": "UD-IQ3_XXS/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00003.gguf",
+        "size": 10946624,
+        "sha256": "268f81fdedf3149a538f252308927a4d5d1f6e062c178568a51e3b519744f8a8"
+      },
+      {
+        "path": "UD-IQ3_XXS/Qwen3.8-Flash-Next-UD-IQ3_XXS-00002-of-00003.gguf",
+        "size": 49567921344,
+        "sha256": "cfe600b236b88c7fad1613a5ca5e83b9f2beb63cbd44c32b2be50a44747c695f"
+      },
+      {
+        "path": "UD-IQ3_XXS/Qwen3.8-Flash-Next-UD-IQ3_XXS-00003-of-00003.gguf",
+        "size": 32382955968,
+        "sha256": "f1912ba34c79427d2295a58dcb2b732b5931af5bef7a373c60557a57d9ee7250"
+      }
+    ]
+  },
+  {
+    "model": "qwen",
+    "quant": "dflash-q8",
+    "repo": "incoai/Qwen3.8-Flash-Next-DFlash2-GGUF",
+    "revision": "4f5a39be8f0a9e9a573ac9824251830a8f4096d9",
+    "files": [
+      {
+        "path": "Qwen3.8-Flash-Next-DFlash2-Q8_0.gguf",
+        "size": 652101024,
+        "sha256": "541f4d6ee230747a34d4a2c6890e6e08cc8b19c461226dc1829701a544e46e8a"
+      }
+    ],
+    "bytes": 652101024
+  }
+]

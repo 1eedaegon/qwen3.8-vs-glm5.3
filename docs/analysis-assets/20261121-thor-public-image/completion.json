@@ -1,0 +1,10 @@
+{
+  "cleanup_verified": true,
+  "memory_abort": false,
+  "release": {
+    "available_bytes": 124203036672,
+    "baseline_bytes": 123935756288,
+    "driver_held_bytes": 1374121984,
+    "forced_container_removal": []
+  }
+}

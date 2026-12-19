@@ -1,0 +1,11 @@
+[
+  {
+    "repo": "catlover1937/moody-moss-mix",
+    "revision": "000e790fa249431477f505ee1f8e2fa6857dce31",
+    "path": "Moody-Moss-Mix-V4.1_00001__clean-fp8.safetensors",
+    "size": 5082776746,
+    "sha256": "533e723efe96626c9cd180920be7c557a85c8969ab15ee182496bdcc89116bcf",
+    "install_path": "split_files/diffusion_models/Moody-Moss-Mix-V4.1_00001__clean-fp8.safetensors",
+    "requested_source": "https://civitai.com/models/3007871/moody-moss-mix-free-download"
+  }
+]

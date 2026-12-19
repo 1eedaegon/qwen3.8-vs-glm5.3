@@ -1,0 +1,6 @@
+{
+  "exit_code": 0,
+  "stdout": "Verified public patches; no image build performed.\n",
+  "stderr": "",
+  "scope": "same self-contained shell heredoc; GPU and port disabled for patch-only CPU check"
+}

@@ -1,0 +1,25 @@
+[
+  {
+    "model": "qwen",
+    "artifact": "iq3",
+    "kv": "f16",
+    "load": "mmap",
+    "lazy": "off",
+    "flash": "on",
+    "moe": "gpu",
+    "ubatch": 512,
+    "threads": 14,
+    "mtp": 0,
+    "id": "qwen-local-vision",
+    "spec_method": "none",
+    "reasoning_parser": "template-native",
+    "tool_call_parser": "template-native",
+    "server_args": [
+      "--jinja",
+      "--reasoning",
+      "off",
+      "--mmproj",
+      "/home/benchmark/.cache/thorbench/models/qwen/mmproj-f16/766911a6b7369840a91dbcd95f9f997acaab6cd6/mmproj-F16.gguf"
+    ]
+  }
+]

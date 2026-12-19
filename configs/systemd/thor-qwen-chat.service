@@ -1,0 +1,13 @@
+[Unit]
+Description=Plain Qwen browser chat
+
+[Service]
+Type=exec
+WorkingDirectory=%h/workspace/qwen3.8-vs-glm5.3
+Environment=PATH=%h/.nix-profile/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/bin/sh %h/workspace/qwen3.8-vs-glm5.3/scripts/browser-chat.sh
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

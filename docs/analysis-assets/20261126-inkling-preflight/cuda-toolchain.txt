@@ -1,0 +1,10 @@
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2026 NVIDIA Corporation
+Built on Fri_May_08_10:52:52_AM_PDT_2026
+Cuda compilation tools, release 13.2, V13.2.86
+Build cuda_13.2.r13.2/compiler.37953736_0
+lrwxrwxrwx 1 root root   22 Apr 17  2026 /usr/local/cuda -> /etc/alternatives/cuda
+lrwxrwxrwx 1 root root   25 Apr 17  2026 /usr/local/cuda-13 -> /etc/alternatives/cuda-13
+drwxr-xr-x 1 root root 4096 Nov 22 06:04 /usr/local/cuda-13.2
+/usr/local/cuda/bin/ptxas
+/usr/local/lib/python3.14/dist-packages/torch/__init__.py

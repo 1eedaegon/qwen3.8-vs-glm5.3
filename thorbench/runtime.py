@@ -1,3 +1,4 @@
+import json
 import os
 import platform
 import shutil
@@ -438,19 +439,29 @@ class Server:
             log.flush()
 
     def watch_memory(self):
-        with (self.directory / "memory.jsonl").open("w") as output:
-            while not self.stopped.is_set():
-                available = available_memory()
-                output.write(f'{{"time":{time.time()},"available_bytes":{available}}}\n')
-                output.flush()
-                if available < self.min_available_bytes:
-                    self.memory_abort = True
+        try:
+            with (self.directory / "memory.jsonl").open("w") as output:
+                while not self.stopped.is_set():
                     try:
-                        os.killpg(self.proc.pid, signal.SIGTERM)
-                    except ProcessLookupError:
-                        pass
-                    return
-                self.stopped.wait(1)
+                        available = available_memory()
+                    except (OSError, ValueError, StopIteration) as exc:
+                        output.write(json.dumps({'time': time.time(), 'monitor_error': type(exc).__name__}) + '\n')
+                        raise
+                    output.write(f'{{"time":{time.time()},"available_bytes":{available}}}\n')
+                    output.flush()
+                    if available < self.min_available_bytes:
+                        self.abort_for_memory()
+                        return
+                    self.stopped.wait(1)
+        except (OSError, ValueError, StopIteration):
+            self.abort_for_memory()
+
+    def abort_for_memory(self):
+        self.memory_abort = True
+        try:
+            os.killpg(self.proc.pid, signal.SIGTERM)
+        except ProcessLookupError:
+            pass
 
     def wait_ready(self):
         deadline = time.monotonic() + self.startup_timeout

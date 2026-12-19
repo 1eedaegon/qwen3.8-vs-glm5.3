@@ -1,0 +1,15 @@
+{
+  "campaign_status": "complete",
+  "expected_condition_runs": 18,
+  "source_fingerprint": "76920f1fe2d46beb14056a9ef18de4961c0aff402cbdb83919f0ef1d7b87c17c",
+  "state_sha256": "41deef68049b787d834e9d52a80f22e1e97129c2ea731efe2fc843158f1edd0a",
+  "successful_condition_runs": 18,
+  "status_counts": {
+    "ok": 18
+  },
+  "trace_source": "synthetic",
+  "execution_mode": "thor",
+  "requested_restarts": 3,
+  "note": "No automatic promotion. Small-sample p95 is withheld. Missing/failed observations are not zero.",
+  "protocol": "generation-relative-v1"
+}

@@ -1,0 +1,40 @@
+{
+  "overlays_matched": 24,
+  "receipt": {
+    "public_image": "vllm/vllm-openai@sha256:d825baf9ce4b1b6bfc5ecc7b79880c7e6748c65a72d697ce3d47607aafa84c6e",
+    "files_sha256": {
+      "packages/vllm/v1/worker/gpu/model_runner.py": "ca64fbac4b4fbbc9bdfc0fc884574ee6c04f9380a04ac46f355971d38990ed18",
+      "packages/vllm/v1/worker/gpu/spec_step_timing.py": "ec5957e073d0d448a2a16073a2082fdfb7c843a813516f4c11830e47af535fbc",
+      "packages/vllm/v1/worker/gpu/spec_decode/target_dependent_ar/speculator.py": "de3e57cc11a3269c3c771228564141aff804e8ac24e51886ed8948ec13e08a32",
+      "packages/vllm/models/qwen4_exp/nvidia/ngram_embedding.py": "215d468eabf7221e114a14df43fad17ccebdcdd2fefade746518e76677c06506",
+      "packages/vllm/models/qwen4_exp/common/ple_disk_cache.py": "f5aa7bba6ac682c7fc6cf7b243bd6c3a84ce779f765633fd3322aaaede351fc2",
+      "packages/vllm/models/qwen4_exp/common/ple_disk.py": "000d061224dd6252952eddb58fd3423b552830d3792fe0e9c6fca3beea1e31b4",
+      "packages/vllm/models/qwen4_exp/common/ple_disk_table.py": "8214e38f2d8e1fb4158a63086dc249de0b3c592e35c921ee3aba329688451760",
+      "packages/vllm/model_executor/layers/fused_moe/experts/flashinfer_cutedsl_moe.py": "84e2b37b62b279766d2a0c081b4fcb8c11639d2968b33512d7335783149473ba",
+      "packages/flashinfer/jit/moe_utils.py": "2161225294cfe59256051676a9d920155c575515bfe6bcd0106b3d0d0f00b24d",
+      "packages/flashinfer/fused_moe/cute_dsl/blockscaled_contiguous_gather_grouped_gemm_act_fusion.py": "fe56f9b805033a78abaec639e682727fa3073df1139362fef68bab99f98efabd",
+      "packages/flashinfer/fused_moe/cute_dsl/blockscaled_contiguous_grouped_gemm_finalize_fusion.py": "c2b02be348898e883fdc1451a821aeeb07ace4b67c80a0f4a3e25dd8c1fe49b5",
+      "packages/vllm/model_executor/kernels/linear/mxfp8/flashinfer.py": "cd19d5dd464c728bc3b8245ed76b81d0b8ee68b3f054e25b2a76e4018aa1fe85",
+      "packages/vllm/models/qwen4_exp/nvidia/mtp.py": "286e240122f410981e05fa643419aa419323d2fa67ab4efcea6107678ec9daee",
+      "packages/vllm/models/qwen4_exp/nvidia/screened_head.py": "bdb7711c9b8d255680b5f992ebae18d5dbb403ab9c7fdaddc2353c93abf62ee9",
+      "packages/vllm/models/qwen4_exp/nvidia/draft_head.py": "35fb435977b5844ad3610b91893960b3f482e85a1feaab531f597bcb05905762",
+      "packages/vllm/models/qwen4_exp/nvidia/model.py": "0a02c6b41e16ead819ff730a10ce3b4631d300c9350ba24a4080f745eef8e8fe",
+      "packages/vllm/models/qwen4_exp/nvidia/hc_fp8.py": "ee215532023687c00b40ff848b654797afac345cbb9e9e3572fb1b7538b835ac",
+      "packages/vllm/models/qwen4_exp/nvidia/hyperconnection.py": "671328b77a6f66ec477b307cac66db227ee4fd878782ae49105601722dac3561",
+      "packages/vllm/model_executor/layers/fused_moe/experts/flashinfer_cutlass_moe.py": "cd55fb81e310552a647071767f54b95c23f495811b82212142fb37e6bcf91bf2",
+      "packages/vllm/model_executor/models/whisper.py": "2c8496c898189bd14cef1329bf72c29b0f9cadde519c99dba4e7ea89144b3d6d",
+      "assets/upstream-utils.py": "6925c1f0a36a010b76982e061056c908186b4d62f46529c995c1bebc5abab8f2",
+      "assets/upstream-modelopt.py": "dd12c5ccedd6c02f178cc8aed9a2abf5b08df4e8ed2852c90aa1f9711ec8ddf8",
+      "packages/vllm/model_executor/layers/quantization/utils/nvfp4_utils.py": "98819dda43ab69a58d58bc35a7dff2ba0b5ad8404ac28fa028ade746e1f3ea84",
+      "assets/draft_vocab_code_47149.npy": "36cd2455dadd4f8362c1137a6e4b54305adb5fd640fc7653cfb3815584177a37",
+      "licenses/NemoClaw-Thor-LICENSE": "a85b89cd952f231d0de9df8939294340bf9edfa85d61021a2d951afe360f12ac"
+    },
+    "qsa_sha256": "122b17a8adeb00d4d915dfb605043f7d86cd8785bcbbd361fb13f528b885edc6",
+    "build_required": false,
+    "backports_sha256": {
+      "vllm/model_executor/models/utils.py": "e9d7417719df4605be5a310dc6bef9260c8e15d5bf1a2b8a73dd1b13ce731fa6",
+      "vllm/model_executor/layers/quantization/modelopt.py": "0f414545da8e28b3ab720c099ff757c89f2fa2125af2a13e9a51532b89e7be7a"
+    }
+  },
+  "scope": "actual upstream CPU container, public downloads and exact final patch hashes"
+}

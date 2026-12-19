@@ -1,0 +1,19 @@
+{
+  "image": "thor-qwen:portable-20261121",
+  "image_id": "sha256:f64c37e73343e887b7ac4ea056d30838167b70fcfe8fca3ad512c83a7f032335",
+  "parent_image_id": "sha256:5d3fcb8d1e759f0be5632644056a5a18aa51b4bbd339b230781c7b5d8581092f",
+  "model_repo": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
+  "model_revision": "b9ce18a6887e18c089fdea8509a33e63429a3300",
+  "model_bytes": 102262281102,
+  "files": {
+    "Dockerfile": "47f6efdc8ef5252a5179b6937a3c4f11a962d1f71a4012534432dbed044f6283",
+    "licenses/NemoClaw-Thor-LICENSE": "a85b89cd952f231d0de9df8939294340bf9edfa85d61021a2d951afe360f12ac",
+    "portable/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "portable/container_bootstrap.py": "689ff7e11c2f3432238786ccd8ebab886ae3924327bc6fb75f01886d8f6a4cd9",
+    "portable/defaults.json": "86471ff8dc339e55c20fa355eadfb80d80b65db0ff088544442c07d828a7d2f7",
+    "portable/model-lock.json": "a21307c144b01a4117bc780bc4b0ed3e47cb4798e85e25137c2536274af18652",
+    "portable/packaged_entry.py": "335172170ff817ee6f03fdcf7c85b05bb455ecbc98a331f357623025e51889f3",
+    "portable/portable_entry.py": "cb93964650678718370d118eb16f40a28bb543c42bbc802682c143de356d6fdf"
+  },
+  "registry_status": "local only; not published"
+}

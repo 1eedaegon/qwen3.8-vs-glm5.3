@@ -1,0 +1,12 @@
+{
+  "status": "complete",
+  "public_image": "vllm/vllm-openai@sha256:d825baf9ce4b1b6bfc5ecc7b79880c7e6748c65a72d697ce3d47607aafa84c6e",
+  "build_required": false,
+  "overlays_sha256_matched": 24,
+  "startup_s": 306.67427602992393,
+  "minimum_host_available_gib": 21.996490478515625,
+  "cpu_tests": 21,
+  "coverage_percent": 98.87640449438203,
+  "scope": "balanced integration, prepared model/cache reused; not fresh95GiB download, new-device trial or performance benchmark",
+  "memory_note": "host MemAvailable, not per-process VRAM"
+}
