@@ -1,0 +1,22 @@
+{
+  "scope": "inline code/security review plus CPU tests; GPU acceptance recorded separately",
+  "tests": 36,
+  "failures": 0,
+  "coverage_percent": 95.17241379310344,
+  "critical": [],
+  "high": [],
+  "review": [
+    "pinned revision and full initial file SHA256",
+    "relative links and root-contained paths",
+    "atomic readiness and interrupted download resume",
+    "volume lock held through serving",
+    "disk reserve and existing8GiB memory guard",
+    "no checkpoint included in image",
+    "cached receipts are local reuse hints, not protection against malicious volume modification"
+  ],
+  "source_sha256": {
+    "thorbench/container_bootstrap.py": "689ff7e11c2f3432238786ccd8ebab886ae3924327bc6fb75f01886d8f6a4cd9",
+    "thorbench/portable_entry.py": "cb93964650678718370d118eb16f40a28bb543c42bbc802682c143de356d6fdf",
+    "thorbench/portable_image.py": "b887e98edcf37a4e0233b24b11807a463bd19bd9ce961d261dbbf6c2b49c3864"
+  }
+}

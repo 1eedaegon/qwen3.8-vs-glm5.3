@@ -1,0 +1,14 @@
+{
+  "flux_image": {
+    "file": "flux-klein-image.api.json",
+    "sha256": "2a7e06093d78187cf90de4405e24e49309d21cef1dd418a478087e6b98e5d821"
+  },
+  "moody_image": {
+    "file": "moody-gal-image.api.json",
+    "sha256": "b61425b77006707703db71c0ba66a29028beb3b87589701a41b88de94242e651"
+  },
+  "h3_video": {
+    "file": "h3-moody-gal.api.json",
+    "sha256": "0f820565a07249efabf26ba97a99df54a7860314b9205c9dc714aa118ff78b2e"
+  }
+}

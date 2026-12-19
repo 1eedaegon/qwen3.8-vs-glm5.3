@@ -1,5 +1,7 @@
 # Qwen·GLM·DeepSeek 실험 종합 — 가설, 검증, 지표, 결과와 주의사항
 
+후속 갱신(2026-11-21): 동일 Qwen FP4-Local의 [93기동 반복 검증·최적 후보·그래프](THOR-VALIDATION-FINAL.md)와 [간결한 속도 요약표](THOR-BENCHMARK-TABLE.md)를 추가했다. 아래11월12일 모델 간 비교와 최신 FP4 레시피 비교는 모델·정밀도·부하가 달라 직접 합산하지 않는다.
+
 작성 기준: **2026-11-12 KST**. Jetson AGX Thor 한 대에서 수행한 기존 실험과 원자료를 정리한 문서다. 이번 문서 작성에서 새 모델 벤치를 실행하지 않았다. 성능 비교의 대표값은 **2026-11-10 동일 프로토콜 재측정**으로 통일하고, 이전 탐색·최적화·실사용 관측은 별도로 표시한다.
 
 이 문서는 아래 질문에 답한다.
@@ -60,7 +62,7 @@ DeepSeek 본체는 디스크216.98GiB, DSpark 초안은 약7.43GiB다. 본체의
 | 서버 종료 뒤 낮은 MemAvailable은 영구 누수다 | Qwen 정상 종료·기존 캐시 정리·같은 설정 재시작 | 여유25.92→종료 후115.88→Qwen+ComfyUI 대기59.84GiB | **해당 관측만으로 누수 단정 불가.** Qwen 할당·드라이버 보유·캐시의 원인은 이 시험에서 분리하지 않음 |
 | Qwen의 한 토큰 종료가 홑낱말 이해 실패를 증명한다 | 당시 서버·프록시·새 브라우저 채팅 점검 | 서버는 정상, 해당 요청은1.67초·출력1토큰으로 종료; 진단 채팅은 정상 응답 | **미검증 가설.** 원래 입력·응답과 사용자 브라우저 상태를 확보한 반복 최소쌍 평가가 필요 |
 
-근거: [요인별 실제 검증 범위](BENCHMARK-FACTOR-COVERAGE.md), [Round4](ROUND4-RESULTS.md), [Round6](ROUND6-RESULTS.md), [DeepSeek 최적화](DEEPSEEK-OPTIMIZATION-RESULTS.md), [동일 프로토콜 재측정](FOUR-MODEL-BENCHMARK-RESULTS.md), [메모리 회수](QWEN-COMFY-MEMORY.md), [대화 진단 원자료](../runs/qwen-chat-check-20261112/summary.json).
+근거: [요인별 실제 검증 범위](BENCHMARK-FACTOR-COVERAGE.md), [Round4](ROUND4-RESULTS.md), [Round6](ROUND6-RESULTS.md), [DeepSeek 최적화](DEEPSEEK-OPTIMIZATION-RESULTS.md), [동일 프로토콜 재측정](FOUR-MODEL-BENCHMARK-RESULTS.md), [메모리 회수](QWEN-COMFY-MEMORY.md), 대화 진단 원자료.
 
 ## 4. 측정 표준: 지표의 정의와 분모
 
@@ -128,7 +130,7 @@ DeepSeek 본체는 디스크216.98GiB, DSpark 초안은 약7.43GiB다. 본체의
 
 보조 비교인 Nemotron Lightning NVFP4는 같은 캠페인에서57.34 tok/s였지만 정답9/12·추출0/2·코딩2/3이었다. 32.51초에는 실패 과제가 포함돼 성공3과제 시간과 동일하게 순위를 매기지 않는다. 네 모델 전체 캠페인은 완료20회+DeepSeek 로딩 실패1회였으며, 이21회를 위 세 모델만의 실행 수로 쓰지 않는다.
 
-근거: [전체 결과](FOUR-MODEL-BENCHMARK-RESULTS.md), 로컬 원자료 [screen](../runs/four-models-20261110/screen-summary.json) · [chat](../runs/four-models-20261110/chat-summary.json) · [coding](../runs/four-models-20261110/coding-summary.json) · [memory](../runs/four-models-20261110/memory-summary.json).
+근거: [전체 결과](FOUR-MODEL-BENCHMARK-RESULTS.md), 로컬 원자료 screen · chat · coding · memory.
 
 ## 6. 최적화 이력: 대표 비교와 섞지 않을 값
 
@@ -207,7 +209,7 @@ DeepSeek CPU8 실패의 최소 여유는1.17GiB, 최신 CPU12 구성의 최초 �
 
 2026-11-12 Qwen 이미지 입력 모드를 유지한 채 Wan·H3 생성도 완료했다. Wan704×1056/49프레임의 최대 시스템 사용량93.82GiB, 후처리101.71GiB였다. H3는512×768/107프레임·음성 포함 첫 실행106.19GiB/최소 여유16.64GiB, 재시작 후 추가 실행102.73GiB/최소 여유20.10GiB였고 두 실행 모두 OOM 증가0이었다.
 
-이는 **Qwen과 생성 작업 하나의 공존** 검증이다. Qwen·GLM·DeepSeek 세 LLM 동시 상주, 모든 이미지·영상 가중치 GPU 고정 상주, 복수 영상 병렬 생성, 최대 해상도·길이의 안전성 검증이 아니다. 이 실행 시간과 메모리를 독립 LLM 속도 표에 합치지 않는다. [Wan 파이프라인](MOODY-GAL.md), [H3 시험](H3-LOCAL.md), [H3 추가 실행 원자료](../runs/h3-repeat-20261112/summary.json).
+이는 **Qwen과 생성 작업 하나의 공존** 검증이다. Qwen·GLM·DeepSeek 세 LLM 동시 상주, 모든 이미지·영상 가중치 GPU 고정 상주, 복수 영상 병렬 생성, 최대 해상도·길이의 안전성 검증이 아니다. 이 실행 시간과 메모리를 독립 LLM 속도 표에 합치지 않는다. [Wan 파이프라인](MOODY-GAL.md), [H3 시험](H3-LOCAL.md), H3 추가 실행 원자료.
 
 ## 8. 다음 실험의 공통 실행·보고 규칙
 

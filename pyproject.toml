@@ -5,6 +5,9 @@ description = "One-shot Jetson Thor llama.cpp benchmark"
 requires-python = ">=3.11"
 dependencies = ["httpx==0.28.1", "huggingface-hub"]
 
+[project.optional-dependencies]
+validation = ["matplotlib>=3.10,<4"]
+
 [project.scripts]
 thorbench-oneshot = "thorbench.oneshot:main"
 

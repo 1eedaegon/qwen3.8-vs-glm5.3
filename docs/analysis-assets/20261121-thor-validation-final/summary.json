@@ -1,0 +1,15 @@
+{
+  "campaign_status": "invalid",
+  "expected_condition_runs": 246,
+  "source_fingerprint": "5e7aa37d918c9eb2943898548a1cf8c0809272d39802063e4a51932579a2b3d1",
+  "state_sha256": "b64c2bf833d5f3ab5995023b81b4b626ef3c80e9645a29650b607c3e173bcc3c",
+  "successful_condition_runs": 210,
+  "status_counts": {
+    "ok": 210,
+    "invalid": 36
+  },
+  "trace_source": "synthetic",
+  "execution_mode": "thor",
+  "requested_restarts": 3,
+  "note": "No automatic promotion. Small-sample p95 is withheld. Missing/failed observations are not zero."
+}

@@ -1,0 +1,197 @@
+{
+  "image": "narandill/mjolnir-vllm@sha256:d29566a9b783a846b79ee01b62b427d0976e9c4235ed2dff1b190125a28d57ca",
+  "upstream_revision": "3d9c0f1b89f212767a9300f101bf9aec82742d0a",
+  "runtime_versions": {
+    "torch": "2.14.0+cu130",
+    "torch_cuda": "13.0",
+    "vllm": "0.34.0rc1.dev1133+g647a76866"
+  },
+  "observed_nvcc": "13.2.86",
+  "nvidia_requirement": "cuda>=13.0",
+  "host_driver_tested": "580.00",
+  "runtime_probe": {
+    "exit_code": 0,
+    "elapsed_s": 5.733122910838574,
+    "requirement": "cuda>=13.0",
+    "no_host_changes": true
+  },
+  "jit_probe": {
+    "exit_code": 0,
+    "elapsed_s": 9.40283074695617
+  },
+  "full_model_validation": "baseline and DSpark API integration passed; full host-memory recovery unresolved",
+  "image_uncompressed_bytes": 27722253437,
+  "model_download_verified": true,
+  "model_download_bytes": 20191586893,
+  "tests": 64,
+  "new_code_coverage_percent": 96.33,
+  "additional_compatibility_patch": "Thor-only Humming bandwidth fallback; source SHA256 guarded",
+  "status": "functional_smoke_passed_with_limitations",
+  "profiles": {
+    "baseline-initial": {
+      "startup": {
+        "status": "ready",
+        "profile": "baseline",
+        "startup_s": 204.1224886579439,
+        "exit_code": null,
+        "minimum_host_available_gib": 79.8784065246582,
+        "scope": "startup; full checkpoint downloaded with verified hashes; no inference yet"
+      },
+      "acceptance": {
+        "passed": true,
+        "korean_reply": true,
+        "conversation_history": true,
+        "automatic_tool_call": true,
+        "tool_result_roundtrip": true,
+        "request_elapsed_s": [
+          11.26571446401067,
+          10.299993920139968,
+          1.5974267590790987,
+          1.6802492050919682
+        ],
+        "scope": "API integration only; no filesystem execution or coding-quality benchmark"
+      },
+      "shutdown": {
+        "stopped": true,
+        "container_absent": true,
+        "available_before_stop_gib": 79.79923629760742,
+        "available_after_stop_gib": 84.39997863769531,
+        "qwen_restored": false
+      }
+    },
+    "dspark": {
+      "startup": {
+        "status": "ready",
+        "profile": "dspark",
+        "startup_s": 291.1958943561185,
+        "exit_code": null,
+        "minimum_host_available_gib": 78.58014678955078,
+        "scope": "startup; full checkpoint downloaded with verified hashes; no inference yet"
+      },
+      "acceptance": {
+        "passed": true,
+        "korean_reply": true,
+        "conversation_history": true,
+        "automatic_tool_call": true,
+        "tool_result_roundtrip": true,
+        "request_elapsed_s": [
+          6.345533421961591,
+          5.432951026130468,
+          0.8818103079684079,
+          0.7102605609688908
+        ],
+        "scope": "API integration only; no filesystem execution or coding-quality benchmark"
+      },
+      "shutdown": {
+        "stopped": true,
+        "container_absent": true,
+        "available_before_stop_gib": 78.62300109863281,
+        "available_after_stop_gib": 83.49346542358398,
+        "qwen_restored": false,
+        "settle_seconds": 45,
+        "settle_available_gib": [
+          83.52374649047852,
+          83.52376174926758,
+          83.52376556396484,
+          83.52377700805664,
+          83.5237808227539,
+          83.52379989624023,
+          83.52359008789062,
+          83.51969146728516,
+          83.51946640014648,
+          83.51945877075195,
+          83.51142501831055,
+          83.51144027709961,
+          83.51121520996094,
+          83.51369857788086,
+          83.51323699951172
+        ]
+      }
+    },
+    "baseline": {
+      "startup": {
+        "status": "ready",
+        "profile": "baseline",
+        "startup_s": 147.0759578330908,
+        "exit_code": null,
+        "minimum_host_available_gib": 79.68629837036133,
+        "scope": "startup; full checkpoint downloaded with verified hashes; no inference yet"
+      },
+      "acceptance": {
+        "passed": true,
+        "korean_reply": true,
+        "conversation_history": true,
+        "automatic_tool_call": true,
+        "tool_result_roundtrip": true,
+        "request_elapsed_s": [
+          8.34242215193808,
+          8.098135157022625,
+          1.5935909980908036,
+          0.9623269219882786
+        ],
+        "scope": "API integration only; no filesystem execution or coding-quality benchmark"
+      },
+      "shutdown": {
+        "stopped": true,
+        "container_absent": true,
+        "available_before_stop_gib": 79.63405227661133,
+        "available_after_stop_gib": 83.68255615234375,
+        "qwen_restored": false,
+        "settle_seconds": 45,
+        "settle_available_gib": [
+          83.69205474853516,
+          83.69187927246094,
+          83.69187545776367,
+          83.69144821166992,
+          83.69145965576172,
+          83.69121932983398,
+          83.69123458862305,
+          83.69124221801758,
+          83.69102478027344,
+          83.69102478027344,
+          83.6910285949707,
+          83.69082641601562,
+          83.69082260131836,
+          83.69036102294922,
+          83.69036865234375
+        ]
+      }
+    }
+  },
+  "chunked_prefill": {
+    "passed": true,
+    "usage": {
+      "prompt_tokens": 8839,
+      "total_tokens": 8936,
+      "completion_tokens": 97,
+      "completion_tokens_details": {
+        "reasoning_tokens": 87
+      }
+    },
+    "elapsed_s": 5.545668903039768,
+    "content": "READY_742",
+    "scope": "one input exceeding the2048-token prefill batch; not full32K capacity or performance benchmark"
+  },
+  "runtime_patch": {
+    "patch": "thor-humming-bandwidth-fallback",
+    "source_sha256": "76157b39ef2cdfa12eb3146023d8a7753d7a68d3a5eb8ac14f6f46db3a7aabb1",
+    "patched_sha256": "6f68391efd0450eb3a74c40bacdd1d43d7a82c60d034fb17b203b41e7ccdce1c",
+    "fallback_gbps": 273.0,
+    "scope": "only zero/negative reports on SM110 devices named Thor"
+  },
+  "memory_recovery": {
+    "complete_recovery_verified": false,
+    "pre_experiment_available_gib_approx": 111.5,
+    "final_after_45s_available_gib": 83.68255615234375,
+    "cause": "unresolved; unrelated services left running"
+  },
+  "scope_limitations": [
+    "not a full32K capacity test",
+    "no sustained concurrency or endurance test",
+    "no vision validation",
+    "no coding-quality benchmark",
+    "no comparable throughput benchmark",
+    "no second/factory-new Thor test"
+  ],
+  "baseline_initial_note": "Before explicit persistent Humming/Triton cache settings. DSpark and final baseline use final launcher."
+}

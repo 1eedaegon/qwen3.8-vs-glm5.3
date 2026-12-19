@@ -1,0 +1,10 @@
+{
+  "archive": "jetson-thor-recipes-20261126.tar.gz",
+  "files": 16,
+  "bytes": 36474,
+  "sha256": "83ec24f1b2f629e8d04c2647e4f6a3e96be30446d68db48ea3dc99306d08270f",
+  "archive_checksum_verification": true,
+  "relative_markdown_links": true,
+  "credential_and_personal_path_scan": true,
+  "external_publication_performed": false
+}

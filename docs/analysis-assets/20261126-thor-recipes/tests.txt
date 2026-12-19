@@ -1,0 +1,13 @@
+................................................................         [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.12-final-0 _______________
+
+Name                           Stmts   Miss  Cover   Missing
+------------------------------------------------------------
+thorbench/inkling_patches.py      24      1    96%   29
+thorbench/inkling_recipe.py       62      2    97%   76, 93
+thorbench/recipe_bundle.py        23      1    96%   57
+------------------------------------------------------------
+TOTAL                            109      4    96%
+Required test coverage of 80.0% reached. Total coverage: 96.33%
+64 passed in 0.34s

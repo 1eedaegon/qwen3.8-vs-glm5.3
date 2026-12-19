@@ -1,0 +1,28 @@
+{
+  "source": "runs/thor-public-image-20261121",
+  "review": {
+    "critical": [],
+    "high": [],
+    "method": "inline code/security review, CPU tests, actual container and GPU checks"
+  },
+  "source_sha256": {
+    "thorbench/public_bootstrap.py": "db09148df8a4e75bc0f56cc4763b63bed2950d3634f1243916d30a848bbb7c25",
+    "tests/test_public_bootstrap.py": "50e888fba7a2966ee92cf1b4f9a0be36092bc929cd6f56c98a2e407b8fc8a486",
+    "scripts/qwen-public-image.sh": "443739546c93ce111c351a963dfb1855c2b5718ab01ce25deddb5d80da1c6398"
+  },
+  "files_sha256": {
+    "acceptance.json": "cd69b8357ea2291cc00d925b1468fe73b86c624654ddbfb30ee95000148974ec",
+    "command-cpu.json": "f5eba97ea145c91710d0776604d4a9ff791104634d76d1ffd206871c8f5176eb",
+    "completion.json": "fafdb9b4aff53afe53ad7e0f416c17a04ba2a13ef951e28d412f447804f7d9b9",
+    "image.json": "a2555c36d423935357c61d4bb140b8780cc05ac2df8eeb3a35b5df1b0a218d69",
+    "loader-evidence.json": "83f36d570c64ac992e640155e8ea0474d538b879d43f6e43d02337c137794fd9",
+    "offline-patches.log": "1a5ab363edf7242e0169c3d4c0146fc0e09d4948813b8958a0febb1f44c1c6f5",
+    "patch-download-failure.log": "00a4b504ad5f83e2d09e0257b1afb858e9bb6fc638e10fddfda4468a30aa09ab",
+    "patch-download-success.log": "b64b7b7cc83c8cd9e444b8935e37823d106c9f8444c3cc1d6a461e20bde4e09b",
+    "patch-verification.json": "64311405a5111351d13f1cd7ddc2cff0a6a9c10290aa26d3df6b4a295d376d5a",
+    "ready.json": "32de3903718429da778b37752795df250bbe4a2e4d8779c4beff26f1d48031c8",
+    "restoration.json": "17310422becd4f3d7e3e8d788f18c824bec711508205e7e02598afd0fb627992",
+    "summary.json": "ffec47de5603d9c9ffcbefdea6c2d07d104355e2d75a8a262a357110b5b87ce5",
+    "tests.xml": "ba8b2b9f4bee3eaba64823258a9f36ef41c8fdb90e4778b840a6164a299a513c"
+  }
+}

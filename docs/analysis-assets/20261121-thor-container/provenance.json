@@ -1,0 +1,90 @@
+{
+  "scope": "Local pinned image, CPU checks, both actual chat/tool probes and verified restoration; not general coding quality",
+  "files": [
+    {
+      "path": "Dockerfile",
+      "bytes": 377,
+      "sha256": "eb70b784c2a08050aac76eaac87bfb92884c10fec1869e718479158a73650e88"
+    },
+    {
+      "path": "agent-checks.json",
+      "bytes": 7117,
+      "sha256": "ba0a9bdaae913a7a3506c22e187c71c6f1e528cd055f1f6e8c0ea45a83f34629"
+    },
+    {
+      "path": "balanced/chat-result.json",
+      "bytes": 109,
+      "sha256": "fb536dbe1e6e93561dec0f6f70ab5b6cb9ca623cf213c684740417a89ac3a31a"
+    },
+    {
+      "path": "balanced/completion.json",
+      "bytes": 318,
+      "sha256": "16842eea5348da084a6167b81da725b83a64b28daf8b619b2c3d956a4a6dc4cc"
+    },
+    {
+      "path": "balanced/result.json",
+      "bytes": 2546,
+      "sha256": "0c5e0f37870b6b2f12b6b8b2f26556f75828785b78ae6cd708a5549ba30be9e3"
+    },
+    {
+      "path": "balanced/stats.py",
+      "bytes": 179,
+      "sha256": "553a2a7d63cbf369542fc3bf526f7095fd1fe8b9149bc9858312aa8db84c8d8b"
+    },
+    {
+      "path": "balanced/test_stats.py",
+      "bytes": 538,
+      "sha256": "7c0b28695c3856a781d184c421e1802ef39d00f54f628c5b8a58c3007be05392"
+    },
+    {
+      "path": "defaults.json",
+      "bytes": 1744,
+      "sha256": "a6b8c1799ae26756a27933a3fe727100aba65c699715e47715a1e247ce7e6284"
+    },
+    {
+      "path": "image.json",
+      "bytes": 4037,
+      "sha256": "6da77299aa48ebb10c4e6a5d3e3972b584402b991d4787cf5844d802fb3da391"
+    },
+    {
+      "path": "overlays.json",
+      "bytes": 5046,
+      "sha256": "a08be4fc136207099149d7c91bf58d591d83f0d1bd63ff602c1d303b5be10d7b"
+    },
+    {
+      "path": "responsive/chat-result.json",
+      "bytes": 109,
+      "sha256": "fb536dbe1e6e93561dec0f6f70ab5b6cb9ca623cf213c684740417a89ac3a31a"
+    },
+    {
+      "path": "responsive/completion.json",
+      "bytes": 318,
+      "sha256": "0ce3d53830b87e560dcb1c4836208cb851d62c1f4d88bde610063b2a6e4b55f7"
+    },
+    {
+      "path": "responsive/result.json",
+      "bytes": 2546,
+      "sha256": "0c5e0f37870b6b2f12b6b8b2f26556f75828785b78ae6cd708a5549ba30be9e3"
+    },
+    {
+      "path": "responsive/stats.py",
+      "bytes": 179,
+      "sha256": "553a2a7d63cbf369542fc3bf526f7095fd1fe8b9149bc9858312aa8db84c8d8b"
+    },
+    {
+      "path": "responsive/test_stats.py",
+      "bytes": 538,
+      "sha256": "7c0b28695c3856a781d184c421e1802ef39d00f54f628c5b8a58c3007be05392"
+    },
+    {
+      "path": "restoration.json",
+      "bytes": 148,
+      "sha256": "1346bdbb48fc3c5b5cee1f0276dcb91aebf942fcb78b0e6df8d2d4ecba1951ac"
+    },
+    {
+      "path": "review.json",
+      "bytes": 1835,
+      "sha256": "61dc08d21a5919b5fbb0d65247b034f509d279b00691fa858f2ba19852b7e010"
+    }
+  ]
+}

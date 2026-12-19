@@ -1,0 +1,7 @@
+{
+  "patch": "thor-humming-bandwidth-fallback",
+  "source_sha256": "76157b39ef2cdfa12eb3146023d8a7753d7a68d3a5eb8ac14f6f46db3a7aabb1",
+  "patched_sha256": "6f68391efd0450eb3a74c40bacdd1d43d7a82c60d034fb17b203b41e7ccdce1c",
+  "fallback_gbps": 273.0,
+  "scope": "only zero/negative reports on SM110 devices named Thor"
+}

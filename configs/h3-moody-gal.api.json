@@ -1,0 +1,234 @@
+{
+  "1": {
+    "inputs": {
+      "image": "Moody-Gal-HD.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Image"
+    }
+  },
+  "2": {
+    "inputs": {
+      "unet_name": "minimax_h3_fl2va_pruned_w6a8.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model"
+    }
+  },
+  "3": {
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Load CLIP"
+    }
+  },
+  "4": {
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "5": {
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "6": {
+    "inputs": {
+      "lora_name": "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+      "strength_model": 1,
+      "model": [
+        "2",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "Load LoRA"
+    }
+  },
+  "7": {
+    "inputs": {
+      "prompt": "subject_definitions:\n<Picture 1> is the generated Moody Gal portrait used as the first frame, showing one adult woman seated beside the passenger window of a parked car.\n<Subject 1> is the adult woman in <Picture 1>, in her late twenties, with long black hair and bangs, natural makeup, an opaque ivory blouse and a small silver necklace.\n<Subject 2> is the parked car interior and the softly blurred green trees outside the window in <Picture 1>.\n\nsummary:\n[keyframe completion] Starting from <Picture 1>, <Subject 1> makes a small natural smile and a subtle head tilt in <Subject 2>. Preserve one continuous, quiet portrait shot with the original framing, daylight and appearance. The target is a short native H3 video with synchronized Korean speech and quiet car ambience.\n\nretention_analysis:\n<Picture 1> ([Shot 1] first frame): fully_preserved - use the actual generated portrait as the image-to-video starting frame.\n<Subject 1> (appears in [Shot 1]): fully_preserved - retain adult identity, face, hairstyle, blouse, necklace and screen position throughout the natural movement.\n<Subject 2> (appears in [Shot 1]): fully_preserved - retain the parked interior, window, trees and lighting direction with no scene change.\n\ndetailed_description:\nThe target video has a candid, photorealistic smartphone-portrait look, with gentle window daylight, restrained contrast and visible natural skin texture. It follows a single uninterrupted moment; the frame remains steady and the scene contains one adult person.\n\n[Shot 1] The shot begins from <Picture 1>. <Subject 1>, an adult woman in her late twenties, is seated comfortably beside the passenger-side window in <Subject 2>. Her long black hair and soft bangs frame the same face established by the reference. The opaque ivory blouse keeps its original neckline and folds, and the small silver necklace rests naturally without changing shape. Her shoulders are relaxed. The hand already visible near her shoulder remains in that general position, with its original number of fingers and consistent proportions; no new hand enters the frame. Her other hand remains outside the composition. The gray interior and green trees beyond the window stay softly out of focus.\n\nDuring this brief continuous moment, she maintains a gentle gaze toward the camera. Her restrained opening smile gradually becomes slightly warmer, with a small natural change at the corners of her mouth rather than an exaggerated grin. She briefly parts her lips to deliver a warm greeting, with natural synchronized mouth movement. Her head tilts only a few degrees toward the window and settles smoothly, while her seated torso stays almost still. A subtle breath produces a small rise and fall in her shoulders. The movement unfolds gradually within the short clip and finishes in a comfortable, believable pose; it does not reset to a different posture or jump between expressions.\n\nIndividual hair strands move only slightly with the head tilt. The necklace and blouse follow the small bodily motion without floating, melting or changing design. Facial proportions, eye direction and skin texture remain consistent. Window light continues from the same direction, keeping soft cheek highlights and gentle shadows under the chin. The background trees do not slide past because the car is parked. The camera does not pan, zoom, orbit or cut away. There is no sudden change in perspective, focal length, framing or exposure. Keep the same waist-up portrait composition from the beginning through the final frame. The visual action is limited to the smile, tiny head tilt and breathing so that the short duration remains natural. <Subject 1> (S1), using a clear, warm adult female voice at an unhurried conversational pace, says, <d>[Korean] 안녕하세요. 좋은 하루 보내세요.</d> She finishes the greeting and returns to a relaxed smile before the final frame. Preserve natural breathing and quiet ambience; do not add captions, singing or a second speaker.\n\noverall_soundscape:\nA quiet parked-car interior with faint distant outdoor ambience and subtle clothing rustle. Speech is close and clear, with no engine revving or sudden sound effects.\n\nnon_diegetic_music:\nN/A\n",
+      "width": 512,
+      "height": 768,
+      "length": 107,
+      "clip": [
+        "3",
+        0
+      ],
+      "vae": [
+        "4",
+        0
+      ],
+      "first_frame": [
+        "1",
+        0
+      ]
+    },
+    "class_type": "MiniMaxH3ImageToVideo",
+    "_meta": {
+      "title": "MiniMax H3 Image to Video"
+    }
+  },
+  "8": {
+    "inputs": {
+      "model": [
+        "6",
+        0
+      ],
+      "conditioning": [
+        "7",
+        0
+      ]
+    },
+    "class_type": "BasicGuider",
+    "_meta": {
+      "title": "Basic Guider"
+    }
+  },
+  "9": {
+    "inputs": {
+      "noise_seed": 420
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "RandomNoise"
+    }
+  },
+  "10": {
+    "inputs": {
+      "sampler_name": "res_multistep"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "KSamplerSelect"
+    }
+  },
+  "11": {
+    "inputs": {
+      "scheduler": "simple",
+      "steps": 8,
+      "denoise": 1,
+      "model": [
+        "6",
+        0
+      ]
+    },
+    "class_type": "BasicScheduler",
+    "_meta": {
+      "title": "BasicScheduler"
+    }
+  },
+  "12": {
+    "inputs": {
+      "noise": [
+        "9",
+        0
+      ],
+      "guider": [
+        "8",
+        0
+      ],
+      "sampler": [
+        "10",
+        0
+      ],
+      "sigmas": [
+        "11",
+        0
+      ],
+      "latent_image": [
+        "7",
+        1
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "SamplerCustomAdvanced"
+    }
+  },
+  "13": {
+    "inputs": {
+      "samples": [
+        "12",
+        0
+      ],
+      "vae": [
+        "4",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "14": {
+    "inputs": {
+      "samples": [
+        "12",
+        0
+      ],
+      "vae": [
+        "5",
+        0
+      ]
+    },
+    "class_type": "VAEDecodeAudio",
+    "_meta": {
+      "title": "VAE Decode Audio"
+    }
+  },
+  "15": {
+    "inputs": {
+      "fps": 24,
+      "bit_depth": 8,
+      "color_space": "sRGB",
+      "chroma_subsampling": "auto",
+      "codec": "none",
+      "images": [
+        "13",
+        0
+      ],
+      "audio": [
+        "14",
+        0
+      ]
+    },
+    "class_type": "CreateVideo",
+    "_meta": {
+      "title": "Create Video"
+    }
+  },
+  "16": {
+    "inputs": {
+      "filename_prefix": "video/Moody-Gal-H3",
+      "format": "auto",
+      "format.codec": "auto",
+      "codec": "auto",
+      "video": [
+        "15",
+        0
+      ]
+    },
+    "class_type": "SaveVideo",
+    "_meta": {
+      "title": "Save Video"
+    }
+  }
+}

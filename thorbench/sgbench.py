@@ -23,6 +23,11 @@ def read_prompts(script):
 
 
 def parse_prompts(text):
+    return [{'category': pool['category'], 'prompt': pool['prompts'][0],
+             'max_tokens': pool['max_tokens']} for pool in parse_pools(text)]
+
+
+def parse_pools(text):
     prompts = []
     for name, category, cap in CATEGORIES:
         pattern = rf"^{name}_prompts=\(\s*\n(.*?)^\s*\)\s*$"
@@ -32,7 +37,7 @@ def parse_prompts(text):
         values = shlex.split(matches[0], comments=True, posix=True)
         if not values or not values[0].strip():
             raise ValueError(f"empty {name}_prompts array")
-        prompts = prompts + [{"category": category, "prompt": values[0], "max_tokens": cap}]
+        prompts = prompts + [{"category": category, "prompts": values, "max_tokens": cap}]
     return prompts
 
 

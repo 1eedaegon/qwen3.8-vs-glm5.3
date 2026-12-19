@@ -1,0 +1,94 @@
+{
+  "scope": "Completed original request-start-relative campaign; follow-up excluded",
+  "source_directory": "runs/thor-validation-20261120",
+  "source_fingerprint": "5e7aa37d918c9eb2943898548a1cf8c0809272d39802063e4a51932579a2b3d1",
+  "source_records": {
+    "manifest.json": "bff95deafb13654ee555236fc501a36f606fe33b04c8693599f7a22460d2de88",
+    "state.json": "b64c2bf833d5f3ab5995023b81b4b626ef3c80e9645a29650b607c3e173bcc3c",
+    "invocations/0001/restoration.json": "14c2c753641d99ef8aaf89a59e082d1acacd870985894fcd613c6cbe547874fa"
+  },
+  "image_id": "sha256:a0dfdeea1d42d4201c82d9bb44f2f4bb1ac2ef5aea196e9e0d1007a2834d2f70",
+  "model_revision": "b9ce18a6887e18c089fdea8509a33e63429a3300",
+  "trace_source": "synthetic",
+  "restarts": 3,
+  "samples": 3,
+  "soak_seconds": 300,
+  "image_transformation": "PNG copied unchanged; SVG trailing whitespace stripped only",
+  "artifacts": [
+    {
+      "path": "conditions.csv",
+      "bytes": 58603,
+      "sha256": "093a0c2b1e9281933c60ff1c5a1d0de06c4c0dd7b41c1cbbf555644528349559"
+    },
+    {
+      "path": "lifecycle-audit.json",
+      "bytes": 39564,
+      "sha256": "c2b2d6c07647072c28d862c56d347fbda0523cfbde2b51e3e32ccec9ffb21247"
+    },
+    {
+      "path": "mixed-completion.png",
+      "bytes": 288260,
+      "sha256": "2577ea3dc917e3224dfbfabe0d9f59fc684217aea31852c64ace88d2befce442"
+    },
+    {
+      "path": "mixed-completion.svg",
+      "bytes": 159483,
+      "sha256": "b4e6351276e1aa66863e57e66a10dc84a12cdd68a0eb432085f20dfe3f4b45a3"
+    },
+    {
+      "path": "mixed-gap.png",
+      "bytes": 237931,
+      "sha256": "b2471473e097d7d118bc5d87eec06b14a3fab63ddd2266e23e3158d6ce5dd90d"
+    },
+    {
+      "path": "mixed-gap.svg",
+      "bytes": 169089,
+      "sha256": "6c66ff97f0f0a0859e6283e490e4c954cff78e7257a223db5af864e4719cfc9d"
+    },
+    {
+      "path": "mixed-long-ttft.png",
+      "bytes": 284204,
+      "sha256": "2c77f142b2ef30f14bd02080c566a2889a13d51c2aa22bfd35f1eb1a734ac074"
+    },
+    {
+      "path": "mixed-long-ttft.svg",
+      "bytes": 159557,
+      "sha256": "e2b2b7ad57cfea3243ad855bffa320dc6710020695c887c82e80e9f5934ca5f2"
+    },
+    {
+      "path": "mtp-throughput.png",
+      "bytes": 109479,
+      "sha256": "e664d1a399341ea23c0445b843731e1939bec0a508d3683fb88eaac8bc4e5b04"
+    },
+    {
+      "path": "mtp-throughput.svg",
+      "bytes": 65313,
+      "sha256": "b299520988fe5856622f2f70aa2c13515d693fa0de581b8c8345d4a1b29949cc"
+    },
+    {
+      "path": "prefix-ttft.png",
+      "bytes": 119088,
+      "sha256": "0ad2d3cbf470b7e38930c2927ba17894666b14967abf9d29ee6db9fa707b662a"
+    },
+    {
+      "path": "prefix-ttft.svg",
+      "bytes": 75014,
+      "sha256": "fc2383fd899af05e53159a197f56198b1e1079f37d70abb6f39c020fa0656727"
+    },
+    {
+      "path": "stability-memory.png",
+      "bytes": 197056,
+      "sha256": "52df13883aca2e90ac5f95e4c6b40b3ebfcba0a423ea8e3936910f32af71d279"
+    },
+    {
+      "path": "stability-memory.svg",
+      "bytes": 157836,
+      "sha256": "bab0eca795df10c66b8a00ac4303f6623c18c972e4401d30683157faba24ae6c"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 537,
+      "sha256": "57fbf77562893473c61ac7595e56e8f108d93bce073d7ec8be6fb7c272f91af9"
+    }
+  ]
+}

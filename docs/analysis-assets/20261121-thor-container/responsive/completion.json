@@ -1,0 +1,14 @@
+{
+  "ready": true,
+  "failure": null,
+  "release": {
+    "available_bytes": 123690029056,
+    "baseline_bytes": 123721445376,
+    "driver_held_bytes": 2059350016,
+    "forced_container_removal": []
+  },
+  "memory_abort": false,
+  "finished_at": 1795216061.271204,
+  "shutdown_complete": true,
+  "cleanup_errors": []
+}

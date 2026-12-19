@@ -1,0 +1,18 @@
+[
+  {
+    "repo": "Isi99999/Frame_Interpolation_Models",
+    "revision": "bfbc870b7155e71d1ec2255f8dd800d065650e3d",
+    "path": "rife49.pth",
+    "size": 21345274,
+    "sha256": "e55fd00f3cc184e3c65961f4bb827a9da022e78eed36b055242c0ac30000d533",
+    "install_path": "split_files/frame_interpolation/rife49.pth"
+  },
+  {
+    "repo": "panosgr/Upscaler",
+    "revision": "54e0f49ff283a45a3701a73b864626e3ab3a1716",
+    "path": "4xNomosWebPhoto_RealPLKSR.pth",
+    "size": 29683482,
+    "sha256": "a9db66c9b674c6a5025b6ef3bee71a57c33b8605d8a2de0980470f89002efbbe",
+    "install_path": "split_files/upscale_models/4xNomosWebPhoto_RealPLKSR.pth"
+  }
+]

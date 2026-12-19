@@ -5,7 +5,7 @@
     let
       system = "aarch64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
-      python = pkgs.python3.withPackages (p: [ p.httpx p.huggingface-hub p.tokenizers p.pytest p.pytest-cov ]);
+      python = pkgs.python3.withPackages (p: [ p.httpx p.huggingface-hub p.tokenizers p.pytest p.pytest-cov p.matplotlib ]);
       source = pkgs.lib.cleanSourceWith {
         src = ./.;
         filter = path: type: !(builtins.elem (baseNameOf path)

@@ -1,0 +1,18 @@
+{
+  "models": {
+    "qwen": {
+      "artifacts": {
+        "fp4": "/home/benchmark/.cache/thorbench/models/qwen/fp4-local/b9ce18a6887e18c089fdea8509a33e63429a3300-flat-aligned-text"
+      }
+    }
+  },
+  "limits": {
+    "drop_caches": true,
+    "release_tolerance_gib": 3,
+    "release_timeout_s": 600,
+    "release_settle_s": 20,
+    "idle_unaccounted_bytes": 1993289728
+  },
+  "idle_reference_source": "runs/round7-20261109-radixark/configs/sglang-fp4local-off-agent.chat.config.json",
+  "memory_note": "reusable nvmap cache credited only with no managed server; live guard uses MemAvailable"
+}

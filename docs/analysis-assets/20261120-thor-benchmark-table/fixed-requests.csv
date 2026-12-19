@@ -1,0 +1,43 @@
+model,recipe,test,context_limit,startup_count,request_index,input_tokens,output_tokens,cached_tokens,e2e_tps,decode_est_tps,ttft_ms,source
+Qwen3.8-Flash-Next FP4-Local,MTP3,P512/O256/C1,262144,1,0,512,256,0,54.84711296593398,61.55926079051821,523.8007709849626,runs/thor-exploration-20261119/measurements/explore-baseline/fixed.json
+Qwen3.8-Flash-Next FP4-Local,MTP3,P512/O256/C1,262144,1,1,512,256,0,59.02033668499326,66.2627743707841,488.0274678580463,runs/thor-exploration-20261119/measurements/explore-baseline/fixed.json
+Qwen3.8-Flash-Next FP4-Local,MTP3,P512/O256/C1,262144,1,2,512,256,0,60.57995990715857,67.98247397315151,473.4680831898004,runs/thor-exploration-20261119/measurements/explore-baseline/fixed.json
+Qwen3.8-Flash-Next FP4-Local,MTP3,P512/O256/C1,262144,1,3,512,256,0,45.11794664339759,49.13573571521384,483.0113430507481,runs/thor-exploration-20261119/measurements/explore-baseline/fixed.json
+Qwen3.8-Flash-Next FP4-Local,MTP3,P512/O256/C1,262144,1,4,512,256,0,46.93512540127991,51.12608377255517,465.67761804908514,runs/thor-exploration-20261119/measurements/explore-baseline/fixed.json
+Qwen3.8-Flash-Next FP4-Local,MTP3,P512/O256/C1,262144,1,5,512,256,0,55.60920710850074,61.45915215508441,453.40591785497963,runs/thor-exploration-20261119/measurements/explore-baseline/fixed.json
+Qwen3.8-Flash-Next FP4-Local,MTP1,P512/O256/C1,262144,1,0,512,256,0,42.32788434163699,46.13552165148853,519.7183368727565,runs/thor-exploration-20261119/measurements/explore-mtp1/fixed.json
+Qwen3.8-Flash-Next FP4-Local,MTP1,P512/O256/C1,262144,1,1,512,256,0,43.63535370944694,47.33552632655473,478.37114706635475,runs/thor-exploration-20261119/measurements/explore-mtp1/fixed.json
+Qwen3.8-Flash-Next FP4-Local,MTP1,P512/O256/C1,262144,1,2,512,256,0,40.26027027469864,43.39458417067207,481.22547497041523,runs/thor-exploration-20261119/measurements/explore-mtp1/fixed.json
+Qwen3.8-Flash-Next FP4-Local,MTP1,P512/O256/C1,262144,1,3,512,256,0,41.06729327136204,44.41251872878284,490.9590040333569,runs/thor-exploration-20261119/measurements/explore-mtp1/fixed.json
+Qwen3.8-Flash-Next FP4-Local,MTP1,P512/O256/C1,262144,1,4,512,256,0,39.403648613205455,42.29639028882736,466.81681205518544,runs/thor-exploration-20261119/measurements/explore-mtp1/fixed.json
+Qwen3.8-Flash-Next FP4-Local,MTP1,P512/O256/C1,262144,1,5,512,256,0,39.962169113993106,42.78625753407214,445.1213888823986,runs/thor-exploration-20261119/measurements/explore-mtp1/fixed.json
+Qwen3.8-Flash-Next FP4-Local,MTP2,P512/O256/C1,262144,1,0,512,256,0,51.285474639651646,57.064509687079045,521.6816798783839,runs/thor-exploration-20261119/measurements/explore-mtp2/fixed.json
+Qwen3.8-Flash-Next FP4-Local,MTP2,P512/O256/C1,262144,1,1,512,256,0,51.83191313289994,57.38857916920046,494.3120840471238,runs/thor-exploration-20261119/measurements/explore-mtp2/fixed.json
+Qwen3.8-Flash-Next FP4-Local,MTP2,P512/O256/C1,262144,1,2,512,256,0,52.4865346976278,58.07739906113487,485.4799860622734,runs/thor-exploration-20261119/measurements/explore-mtp2/fixed.json
+Qwen3.8-Flash-Next FP4-Local,MTP2,P512/O256/C1,262144,1,3,512,256,0,45.39598194489985,49.52465897188127,489.2660330515355,runs/thor-exploration-20261119/measurements/explore-mtp2/fixed.json
+Qwen3.8-Flash-Next FP4-Local,MTP2,P512/O256/C1,262144,1,4,512,256,0,46.21428573052494,50.26845337191382,465.19576595164835,runs/thor-exploration-20261119/measurements/explore-mtp2/fixed.json
+Qwen3.8-Flash-Next FP4-Local,MTP2,P512/O256/C1,262144,1,5,512,256,0,46.57739890866088,50.55534612495736,450.3791581373662,runs/thor-exploration-20261119/measurements/explore-mtp2/fixed.json
+Qwen3.8-Flash-Next FP4-Local,MTP4,P512/O256/C1,262144,1,0,512,256,0,64.16875033727193,73.54322049830058,520.9258729591966,runs/thor-exploration-20261119/measurements/explore-mtp4/fixed.json
+Qwen3.8-Flash-Next FP4-Local,MTP4,P512/O256/C1,262144,1,1,512,256,0,64.67845355048763,73.76436274277314,499.8703368473798,runs/thor-exploration-20261119/measurements/explore-mtp4/fixed.json
+Qwen3.8-Flash-Next FP4-Local,MTP4,P512/O256/C1,262144,1,2,512,256,0,48.02885585987259,52.68227558285364,488.5374109726399,runs/thor-exploration-20261119/measurements/explore-mtp4/fixed.json
+Qwen3.8-Flash-Next FP4-Local,MTP4,P512/O256/C1,262144,1,3,512,256,0,57.95986624847227,64.87345669116173,484.37839304096997,runs/thor-exploration-20261119/measurements/explore-mtp4/fixed.json
+Qwen3.8-Flash-Next FP4-Local,MTP4,P512/O256/C1,262144,1,4,512,256,0,63.3329848857517,71.51282744052112,475.16927612014115,runs/thor-exploration-20261119/measurements/explore-mtp4/fixed.json
+Qwen3.8-Flash-Next FP4-Local,MTP4,P512/O256/C1,262144,1,5,512,256,0,49.2721980626186,53.880188676201215,461.19453595019877,runs/thor-exploration-20261119/measurements/explore-mtp4/fixed.json
+Qwen3.8-Flash-Next FP4-Local,MTP3 / batch4096,P512/O256/C1,262144,1,0,512,256,0,54.66463441836849,61.34031400639007,524.5338119566441,runs/thor-exploration-20261119/measurements/explore-batch4096/fixed.json
+Qwen3.8-Flash-Next FP4-Local,MTP3 / batch4096,P512/O256/C1,262144,1,1,512,256,0,58.25567858270452,65.26348606878129,485.6598530896008,runs/thor-exploration-20261119/measurements/explore-batch4096/fixed.json
+Qwen3.8-Flash-Next FP4-Local,MTP3 / batch4096,P512/O256/C1,262144,1,2,512,256,0,60.74293863523321,68.09579358570295,468.27241498976946,runs/thor-exploration-20261119/measurements/explore-batch4096/fixed.json
+Qwen3.8-Flash-Next FP4-Local,MTP3 / batch4096,P512/O256/C1,262144,1,3,512,256,0,45.15185734451671,49.09316563637749,474.46283092722297,runs/thor-exploration-20261119/measurements/explore-batch4096/fixed.json
+Qwen3.8-Flash-Next FP4-Local,MTP3 / batch4096,P512/O256/C1,262144,1,4,512,256,0,46.49527125267494,50.56813196062668,462.189702084288,runs/thor-exploration-20261119/measurements/explore-batch4096/fixed.json
+Qwen3.8-Flash-Next FP4-Local,MTP3 / batch4096,P512/O256/C1,262144,1,5,512,256,0,55.50511590806122,61.29721350021191,450.5714008118957,runs/thor-exploration-20261119/measurements/explore-batch4096/fixed.json
+Qwen3.8-Flash-Next FP4-Local,MTP3 / PLE1GiB,P512/O256/C1,262144,1,0,512,256,0,55.317646458426175,61.91914074395889,507.9940869472921,runs/thor-exploration-20261119/measurements/explore-ple1/fixed.json
+Qwen3.8-Flash-Next FP4-Local,MTP3 / PLE1GiB,P512/O256/C1,262144,1,1,512,256,0,58.99764896120111,66.15811484052897,483.6757068987936,runs/thor-exploration-20261119/measurements/explore-ple1/fixed.json
+Qwen3.8-Flash-Next FP4-Local,MTP3 / PLE1GiB,P512/O256/C1,262144,1,2,512,256,0,61.009211136208414,68.54998337406847,474.8923790175468,runs/thor-exploration-20261119/measurements/explore-ple1/fixed.json
+Qwen3.8-Flash-Next FP4-Local,MTP3 / PLE1GiB,P512/O256/C1,262144,1,3,512,256,0,45.48219404169114,49.513381004982904,477.24064998328686,runs/thor-exploration-20261119/measurements/explore-ple1/fixed.json
+Qwen3.8-Flash-Next FP4-Local,MTP3 / PLE1GiB,P512/O256/C1,262144,1,4,512,256,0,47.468453790517984,51.71314414597076,460.8947590459138,runs/thor-exploration-20261119/measurements/explore-ple1/fixed.json
+Qwen3.8-Flash-Next FP4-Local,MTP3 / PLE1GiB,P512/O256/C1,262144,1,5,512,256,0,56.0607837080064,61.852648601176504,442.1581900678575,runs/thor-exploration-20261119/measurements/explore-ple1/fixed.json
+Qwen3.8-Flash-Next FP4-Local,MTP3 재확인,P512/O256/C1,262144,1,0,512,256,0,55.21124176532165,61.85634019154393,512.6474068965763,runs/thor-exploration-20261119/measurements/explore-baseline-repeat/fixed.json
+Qwen3.8-Flash-Next FP4-Local,MTP3 재확인,P512/O256/C1,262144,1,1,512,256,0,58.64222581598237,65.91995021689378,495.91325083747506,runs/thor-exploration-20261119/measurements/explore-baseline-repeat/fixed.json
+Qwen3.8-Flash-Next FP4-Local,MTP3 재확인,P512/O256/C1,262144,1,2,512,256,0,60.35102543120187,68.31672173243979,508.1361779011786,runs/thor-exploration-20261119/measurements/explore-baseline-repeat/fixed.json
+Qwen3.8-Flash-Next FP4-Local,MTP3 재확인,P512/O256/C1,262144,1,3,512,256,0,45.348409725575074,49.46704920820193,489.09089295193553,runs/thor-exploration-20261119/measurements/explore-baseline-repeat/fixed.json
+Qwen3.8-Flash-Next FP4-Local,MTP3 재확인,P512/O256/C1,262144,1,4,512,256,0,47.11249442131781,51.39337402336911,471.070476109162,runs/thor-exploration-20261119/measurements/explore-baseline-repeat/fixed.json
+Qwen3.8-Flash-Next FP4-Local,MTP3 재확인,P512/O256/C1,262144,1,5,512,256,0,55.86754689060048,61.73704380615819,449.825526913628,runs/thor-exploration-20261119/measurements/explore-baseline-repeat/fixed.json

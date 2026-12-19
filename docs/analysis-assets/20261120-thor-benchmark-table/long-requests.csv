@@ -1,0 +1,5 @@
+model,recipe,test,context_limit,input_tokens,output_tokens,cached_tokens,prefill_est_tps,decode_est_tps,ttft_ms,source
+Qwen3.8-Flash-Next FP4-Local,MTP4,P2048/O128/C1,262144,2048,128,0,1351.5372439857963,53.752401319910014,1515.3115529101342,runs/thor-aligned-20261117/measurements-isolated/r8b-mtp4-long/history.json
+Qwen3.8-Flash-Next FP4-Local,MTP4,P8192/O128/C1,262144,8192,128,0,2112.388108607313,37.019002530599096,3878.075229935348,runs/thor-aligned-20261117/measurements-isolated/r8b-mtp4-long/history.json
+Qwen3.8-Flash-Next FP4-Local,MTP4,P32768/O128/C1,262144,32768,128,0,2663.728241648893,57.742193995801486,12301.55519908294,runs/thor-aligned-20261117/measurements-isolated/r8b-mtp4-long/history.json
+Qwen3.8-Flash-Next FP4-Local,MTP4,P131072/O128/C1,262144,131072,128,0,3032.3745755950786,64.63804834288604,43224.21149909496,runs/thor-aligned-20261117/measurements-isolated/r8b-mtp4-long/history.json

@@ -1,0 +1,41 @@
+{
+  "scope": "Completed Nov17 long-context and Nov19 fixed-token exploration; not the ongoing82-condition validation. Warmups and cached long-input requests excluded.",
+  "sources": [
+    {
+      "path": "runs/thor-exploration-20261119/measurements/explore-baseline/fixed.json",
+      "sha256": "9a196fa023bb261df9f952b7fbd7e658dc9485dddfdfb7fd80a80ad166c3b01c"
+    },
+    {
+      "path": "runs/thor-exploration-20261119/measurements/explore-mtp1/fixed.json",
+      "sha256": "4c6e564eee8cef0502c82972aaf065f0f5ee24a6e906f69e32c3a74206c8f8e7"
+    },
+    {
+      "path": "runs/thor-exploration-20261119/measurements/explore-mtp2/fixed.json",
+      "sha256": "da443339ee1a8f14bef8ed4104217fdf246149bbfd7c3cc82e0cd34aed2ccca5"
+    },
+    {
+      "path": "runs/thor-exploration-20261119/measurements/explore-mtp4/fixed.json",
+      "sha256": "5b585b399f6a2ce5736d9d89bb3ccbae23cb78db352f6005398fc31bec40fe44"
+    },
+    {
+      "path": "runs/thor-exploration-20261119/measurements/explore-batch4096/fixed.json",
+      "sha256": "4294f8c0242cdf9cda6ebd47a24d09fddd6aceab5722c5004ace5686fde19315"
+    },
+    {
+      "path": "runs/thor-exploration-20261119/measurements/explore-ple1/fixed.json",
+      "sha256": "ba5c297022993f029dd692cb2445460d8f7a9b5c1eb05047bec76b735f82c4cb"
+    },
+    {
+      "path": "runs/thor-exploration-20261119/measurements/explore-baseline-repeat/fixed.json",
+      "sha256": "80959b7dbe43cc944d0e2d5808bc370f3f7524f3445ddce2b1b05d610fd6f98b"
+    },
+    {
+      "path": "runs/thor-aligned-20261117/measurements-isolated/r8b-mtp4-long/history.json",
+      "sha256": "0dedc4212f46adcce1495fbd4bf4523ac00a47dade482e2391597e80b2a9d19d"
+    }
+  ],
+  "fixed_samples_per_recipe": 6,
+  "fixed_startups_per_recipe": 1,
+  "long_samples_per_length": 1,
+  "dispersion": "sample standard deviation (ddof=1); not confidence interval"
+}

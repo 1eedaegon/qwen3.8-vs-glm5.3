@@ -1,0 +1,5 @@
+{
+  "verified": true,
+  "log_match": "Using 'FLASHINFER_CUTEDSL' NvFp4 MoE backend",
+  "vision_source_contract": "preparation/vision-exclusion-evidence.json; config and vLLM CLI language_model_only=true"
+}

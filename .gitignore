@@ -20,6 +20,8 @@ node_modules/
 
 # New experiments stay local. Only explicitly reviewed historical files are tracked.
 /runs/
+/qwen-data/
+/inkling-data/
 
 # Credentials and machine-local configuration; keep safe examples usable.
 .env
@@ -65,3 +67,13 @@ credentials.json
 *.cid
 *.pid
 *.log
+
+# Local dependencies, workflow exports and machine state
+/vendor/
+/workflow.json
+/video-v5-workflow.json
+*.bundle
+*.sudoers
+*.stderr
+*.trace
+**/__pycache__/

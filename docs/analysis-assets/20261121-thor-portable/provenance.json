@@ -1,0 +1,32 @@
+{
+  "source": "runs/thor-portable-20261121",
+  "image_id": "sha256:f64c37e73343e887b7ac4ea056d30838167b70fcfe8fca3ad512c83a7f032335",
+  "registry_status": "local only; not published",
+  "first_attempt_note": "Chat and tool probe passed, but case-sensitive Docker absence matching failed cleanup verification; retained as failed. Exact-name case-insensitive matching passed seven regression tests before the second run.",
+  "scope": "balanced portable entrypoint integration; not a new performance or general coding benchmark; fresh weight download was not repeated",
+  "files_sha256": {
+    "Dockerfile": "47f6efdc8ef5252a5179b6937a3c4f11a962d1f71a4012534432dbed044f6283",
+    "acceptance-check-tests.py": "282e15de2f2a84eb080657057dff727c4794dfbd1b799ce20e59896bf79e0401",
+    "acceptance-check.py": "626fb881787bede948d306f5a11084ec7df6a82336857ababf70f42183cbb2f1",
+    "acceptance.json": "a1952ef8d8713fdba6cbc8d85f916478ee77a56f800733b47570cdcd8b008dde",
+    "cleanup-tests.xml": "567254b7f469a3a4324b78e5b319ca8e440eb5395965b3551d827448d80ca650",
+    "completion.json": "307f9fb9a8df8b4af5b75b124b23414955b99ec8327bc90213644a50b5daba65",
+    "defaults.json": "86471ff8dc339e55c20fa355eadfb80d80b65db0ff088544442c07d828a7d2f7",
+    "disk-preflight.json": "f0286e2bf34a8e6533ea705cf4d3fb1903f1b5a11e11e993c0f701c54e0296f3",
+    "first-attempt.json": "f55d58fd00319edb1c5937def5e588490a2594b8f81b80e81e76356093d50d7a",
+    "first-probe.json": "ad2a44ce88fdde9ae3e8a091d4b56aaaf1edefbb312e65de21829656a2389b3c",
+    "first-ready.json": "0a1f054604a44ce0d5056917aee5c9c958d0bfcfa033da11cd8a3a7f14ada530",
+    "first-restoration.json": "43574d026d7124666dbe5d7772f2047c964855b7b8c13bc568b6212c9c8e60d0",
+    "image.json": "8da9c0c47dde2757446fd424b4a39dce133bbf8e60bb76ab9463a2be037441c7",
+    "loader-evidence.json": "83f36d570c64ac992e640155e8ea0474d538b879d43f6e43d02337c137794fd9",
+    "memory-summary.json": "49eafeeb8712d740a8b918283cdb48d428ae2e473a7e5252d2686e5ffa4c5cd9",
+    "metadata-download.json": "8590e1cf96b121ec9b411fde8a9c27b3529b5478c0dd62c0b794137117d6aafa",
+    "model-lock.json": "a21307c144b01a4117bc780bc4b0ed3e47cb4798e85e25137c2536274af18652",
+    "network-smoke.json": "07b72e036c52d8a5824a01c4b186f27f6056cc2f5d6748f1e7a8a8c7728ae147",
+    "offline-reuse.json": "077fb9b1d1990ee3d7d545869dc04c54c1e7dd87d53f9300081729b1ac3f5ad0",
+    "ready.json": "499f2c815a6c02f72ac1b0d57a3c1e770dbb716c57e09e4d1b0456630794bd88",
+    "restoration.json": "9d8417069e742ea1326893483f53741e2deffe33c14357852f32a15da640f1f3",
+    "review.json": "ff9dfbdfef737fc48ffc2705602d7523f00a7753c024e972458b621d5886b971",
+    "tests.xml": "8586a7953ae61ffa056db3d130bfacd9030409fc769139163beb0496b0b9c046"
+  }
+}

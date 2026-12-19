@@ -1,0 +1,107 @@
+{
+  "status": "complete",
+  "image_id": "sha256:5d3fcb8d1e759f0be5632644056a5a18aa51b4bbd339b230781c7b5d8581092f",
+  "profiles": [
+    {
+      "valid": true,
+      "chat": {
+        "valid": true,
+        "replies": [
+          "청록도토리42 확인했습니다.",
+          "청록도토리42"
+        ]
+      },
+      "agent": {
+        "valid": true,
+        "turns": 4,
+        "tools": [
+          {
+            "name": "read_file",
+            "result": {
+              "content": "def average(values):\n    return sum(values) / (len(values) + 1)\n"
+            }
+          },
+          {
+            "name": "write_file",
+            "result": {
+              "written": "stats.py"
+            }
+          },
+          {
+            "name": "run_tests",
+            "result": {
+              "passed": true,
+              "exit_code": 0,
+              "output": "test_empty (test_stats.TestAverage.test_empty) ... ok\ntest_generator (test_stats.TestAverage.test_generator) ... ok\ntest_negative (test_stats.TestAverage.test_negative) ... ok\ntest_none (test_stats.TestAverage.test_none) ... ok\ntest_only_none (test_stats.TestAverage.test_only_none) ... ok\ntest_positive (test_stats.TestAverage.test_positive) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK\n"
+            }
+          }
+        ],
+        "independent_tests": {
+          "passed": true,
+          "exit_code": 0,
+          "output": "test_empty (test_stats.TestAverage.test_empty) ... ok\ntest_generator (test_stats.TestAverage.test_generator) ... ok\ntest_negative (test_stats.TestAverage.test_negative) ... ok\ntest_none (test_stats.TestAverage.test_none) ... ok\ntest_only_none (test_stats.TestAverage.test_only_none) ... ok\ntest_positive (test_stats.TestAverage.test_positive) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK\n"
+        },
+        "file_changed": true,
+        "final": "수정 완료했습니다. 테스트 6개 모두 통과했습니다.\n\n**변경 내용:**\n\n기존 코드의 문제점:\n1. `len(values)` 사용 → 제너레이터 등 iterable에서 동작하지 않음\n2. `None` 값 필터링 없음 → `None`이 섞이면 합산 시 오류 발생\n3. 분모에 `+ 1`을 더해 결과가 틀림\n4. 빈 입력에 대한 `ValueError` 처리 없음\n\n수정된 코드:\n\n```python\ndef average(values):\n    filtered = [v for v in values if v is not None]\n    if not filtered:\n        raise ValueError(\"no valid values\")\n    return sum(filtered) / len(filtered)\n```\n\n- iterable 전체를 순회하며 `None`을 제외해 리스트로 만듭니다(제너레이터도 지원).\n- 유효한 값이 없으면 `ValueError`를 발생시킵니다.\n- 나머지 값들의 산술평균을 반환합니다.\n\n**테스트 결과:** `test_empty`, `test_generator`, `test_negative`, `test_none`, `test_only_none`, `test_positive` 전부 통과 (OK).",
+        "scope": "small tool integration probe, not general coding quality benchmark"
+      },
+      "profile": "balanced",
+      "cleanup_verified": true,
+      "directory": "/home/benchmark/workspace/qwen3.8-vs-glm5.3/runs/thor-followup-20261121/agent-checks/explore-release-balanced-1795215308757894926"
+    },
+    {
+      "valid": true,
+      "chat": {
+        "valid": true,
+        "replies": [
+          "청록도토리42 확인했습니다.",
+          "청록도토리42"
+        ]
+      },
+      "agent": {
+        "valid": true,
+        "turns": 4,
+        "tools": [
+          {
+            "name": "read_file",
+            "result": {
+              "content": "def average(values):\n    return sum(values) / (len(values) + 1)\n"
+            }
+          },
+          {
+            "name": "write_file",
+            "result": {
+              "written": "stats.py"
+            }
+          },
+          {
+            "name": "run_tests",
+            "result": {
+              "passed": true,
+              "exit_code": 0,
+              "output": "test_empty (test_stats.TestAverage.test_empty) ... ok\ntest_generator (test_stats.TestAverage.test_generator) ... ok\ntest_negative (test_stats.TestAverage.test_negative) ... ok\ntest_none (test_stats.TestAverage.test_none) ... ok\ntest_only_none (test_stats.TestAverage.test_only_none) ... ok\ntest_positive (test_stats.TestAverage.test_positive) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK\n"
+            }
+          }
+        ],
+        "independent_tests": {
+          "passed": true,
+          "exit_code": 0,
+          "output": "test_empty (test_stats.TestAverage.test_empty) ... ok\ntest_generator (test_stats.TestAverage.test_generator) ... ok\ntest_negative (test_stats.TestAverage.test_negative) ... ok\ntest_none (test_stats.TestAverage.test_none) ... ok\ntest_only_none (test_stats.TestAverage.test_only_none) ... ok\ntest_positive (test_stats.TestAverage.test_positive) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK\n"
+        },
+        "file_changed": true,
+        "final": "수정 완료했습니다. 테스트 6개 모두 통과했습니다.\n\n**변경 내용:**\n\n기존 코드의 문제점:\n1. `len(values)` 사용 → 제너레이터 등 iterable에서 동작하지 않음\n2. `None` 값 필터링 없음 → `None`이 섞이면 합산 시 오류 발생\n3. 분모에 `+ 1`을 더해 결과가 틀림\n4. 빈 입력에 대한 `ValueError` 처리 없음\n\n수정된 코드:\n\n```python\ndef average(values):\n    filtered = [v for v in values if v is not None]\n    if not filtered:\n        raise ValueError(\"no valid values\")\n    return sum(filtered) / len(filtered)\n```\n\n- iterable 전체를 순회하며 `None`을 제외해 리스트로 만듭니다(제너레이터도 지원).\n- 유효한 값이 없으면 `ValueError`를 발생시킵니다.\n- 나머지 값들의 산술평균을 반환합니다.\n\n**테스트 결과:** `test_empty`, `test_generator`, `test_negative`, `test_none`, `test_only_none`, `test_positive` 전부 통과 (OK).",
+        "scope": "small tool integration probe, not general coding quality benchmark"
+      },
+      "profile": "responsive",
+      "cleanup_verified": true,
+      "directory": "/home/benchmark/workspace/qwen3.8-vs-glm5.3/runs/thor-followup-20261121/agent-checks/explore-release-responsive-1795215684631444696"
+    }
+  ],
+  "source_sha256": {
+    "/home/benchmark/workspace/qwen3.8-vs-glm5.3/thorbench/agent_smoke.py": "9dcd1237fb28482c24dbf186301b59ed24068a3ef0c8f36d011b8ac61ccd8d0c",
+    "/home/benchmark/workspace/qwen3.8-vs-glm5.3/thorbench/packaged_entry.py": "335172170ff817ee6f03fdcf7c85b05bb455ecbc98a331f357623025e51889f3",
+    "/home/benchmark/workspace/qwen3.8-vs-glm5.3/thorbench/packaged_qwen.py": "602cf04e373c081fa944c947d856a513dd79a758a47f9ad671a507f976a36bac",
+    "/home/benchmark/workspace/qwen3.8-vs-glm5.3/thorbench/release_check.py": "1dcbd90975e0d867478b3e544f6455bd2825dd30fa0a101d48f976c1c7e2e3ed"
+  },
+  "finished_at": 1795216134.1695132
+}

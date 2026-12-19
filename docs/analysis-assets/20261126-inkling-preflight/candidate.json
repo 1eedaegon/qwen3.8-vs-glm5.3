@@ -1,0 +1,7 @@
+{
+  "image": "narandill/mjolnir-vllm@sha256:d29566a9b783a846b79ee01b62b427d0976e9c4235ed2dff1b190125a28d57ca",
+  "compressed_bytes": 11440884498,
+  "model": "thinkingmachines/Inkling-2-Mini",
+  "revision": "c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+  "phase": "runtime preflight, no model weights downloaded"
+}

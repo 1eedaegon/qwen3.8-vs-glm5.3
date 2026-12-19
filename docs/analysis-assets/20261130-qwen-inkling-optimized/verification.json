@@ -1,0 +1,9 @@
+{
+  "boot_id": "28faae79-8afe-4f6f-9802-88afee9cf924",
+  "kernel_alerts": [],
+  "kernel_journal_lines_checked": 836,
+  "bootstrap_hashes_verified": true,
+  "local_doc_links_verified": true,
+  "tests_passed": 46,
+  "optimized_compare_coverage_percent": 98.21
+}

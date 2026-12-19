@@ -1,2 +1,6 @@
 # Preserve benchmark evidence bytes and recorded SHA256 values on every platform.
 * -text
+
+# Preserve generated SVG paths and unified diff context lines.
+*.svg -whitespace
+*.patch -whitespace
