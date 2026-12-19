@@ -6,7 +6,7 @@ I’ve spent a lot of time trying to understand how inference works on edge devi
 
 I was especially curious about how [Qwen3.8](https://qwen.ai/blog?id=qwen3.8) and DeepSeek handle knowledge across different fields. I followed DeepSeek’s work from the way [DeepSeekMoE](https://arxiv.org/abs/2401.06066) splits experts into smaller units to the KV compression described in the [V4.1 Flash technical report](https://arxiv.org/abs/2609.19969). The attention design and N-gram embeddings in [Qwen3.8-Flash-Next](https://github.com/QwenLM/Qwen3.8-Flash-Next) gave me a lot of ideas for my own work.
 
-I’ve been measuring prefill and decoding separately on a single Jetson AGX Thor, using [NemoClaw-Thor](https://github.com/pastoriomarco/NemoClaw-Thor) as a reference for the settings. I’m sketching out a new tool based on what I’ve learned. I’ll share it here when it’s ready.
+I’ve been measuring prefill and decoding separately on a single Jetson AGX Thor, using [NemoClaw-Thor](https://github.com/pastoriomarco/NemoClaw-Thor) as a reference for the settings. I’m sketching out a new tool based on what I’ve learned. I’ll share it separately when it’s ready.
 
 Prefill went much as I expected. What surprised me was how many things could affect decoding, and how little some of them mattered in practice. With the draft length fixed at three tokens, switching the DFlash draft from Q4 to Q8 barely changed the speed.
 
